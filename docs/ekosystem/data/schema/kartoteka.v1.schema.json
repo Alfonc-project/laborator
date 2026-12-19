@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/kartoteka.v1",
+ "title": "kartoteka",
+ "description": "Lístky dokumentů ekosystému (jen privacy plne, bez textu). Tvar podle návrhu K26.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "scope",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "kartoteka"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "scope": {
+   "const": "ecosystem"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "project",
+     "location",
+     "origin",
+     "title",
+     "kind",
+     "status",
+     "status_from",
+     "superseded_by",
+     "note",
+     "version",
+     "updated",
+     "tags",
+     "sections",
+     "copies"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^D-[0-9a-f]{12}$"
+     },
+     "project": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "location": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "kind": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status_from": {
+      "type": "string"
+     },
+     "superseded_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sections": {
+      "type": "integer"
+     },
+     "copies": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

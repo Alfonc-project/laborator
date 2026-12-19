@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/llm_usage.v2.schema.json",
+  "title": "LlmUsage",
+  "description": "Per-call záznam o volání LLM, Ústava §4.5. Producent nepočítá cenu. total_tokens je autoritativní; pole tokens se NIKDY nesčítají (aditivní × vnořená rodina). Pole, které poskytovatel nedává, je null, nevypouští se. Pro retenci je to paměť (§4.7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type", "schema_version", "timestamp", "provider", "registry_entry", "model", "requested_model",
+    "fallback_level", "tokens", "total_tokens", "latency_ms", "result", "error_class", "context"
+  ],
+  "properties": {
+    "type": { "const": "llm_usage" },
+    "schema_version": { "const": 2 },
+    "timestamp": { "$ref": "common.defs.schema.json#/$defs/timestamp" },
+    "provider": { "$ref": "common.defs.schema.json#/$defs/identifier", "description": "Kanonické id výrobce (openai, google, deepseek, groq, anthropic…), ne klíč registru projektu." },
+    "registry_entry": { "type": ["string", "null"], "description": "Klíč z registru projektu; jen pro dohledatelnost, konzument na něm nesmí záviset." },
+    "model": { "type": ["string", "null"], "description": "Model, který volání reálně obsloužil (null při selhání všech)." },
+    "requested_model": { "type": ["string", "null"], "description": "První volba." },
+    "fallback_level": { "type": ["integer", "null"], "minimum": 0, "description": "Kolikátý v pořadí uspěl (0 = první volba)." },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "cached_input", "output", "reasoning"],
+      "description": "Informativní rozpad; vztah k celku se liší podle výrobce — nesčítat.",
+      "properties": {
+        "input": { "type": ["integer", "null"], "minimum": 0 },
+        "cached_input": { "type": ["integer", "null"], "minimum": 0 },
+        "output": { "type": ["integer", "null"], "minimum": 0 },
+        "reasoning": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "total_tokens": { "type": ["integer", "null"], "minimum": 0, "description": "Autoritativní celek; null, když ho poskytovatel nedá (nedopočítávat)." },
+    "latency_ms": { "type": ["number", "null"], "minimum": 0, "description": "Latence logického volání včetně neúspěšných pokusů." },
+    "result": { "enum": ["ok", "error"] },
+    "error_class": {
+      "enum": ["rate_limit", "billing_permanent", "model", "other", null],
+      "description": "Jen při result=error, jinak null. Musí odpovídat tomu, co reálně emituje klasifikátor chyb."
+    },
+    "context": {
+      "type": "object",
+      "required": ["project", "caller", "request_id"],
+      "properties": {
+        "project": { "$ref": "common.defs.schema.json#/$defs/identifier" },
+        "caller": { "type": ["string", "null"], "description": "Komponenta, která volání vyvolala — jediný zdroj spotřeby per komponenta." },
+        "request_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

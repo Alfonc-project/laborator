@@ -1,0 +1,160 @@
+---
+type: document
+schema_version: 1
+kind: stav_ekosystemu
+project: knihovna
+version: null
+updated: 2026-10-23
+status: active
+superseded_by: null
+ustava: 0.6.0
+---
+
+# Stav ekosystému z Knihovny
+
+*Poslední slovo o celém systému. Vydává Knihovna, projekty ho čtou na začátku session (Řád dokumentace §5, §7).*
+*Revize 8 (2026-10-23): §0–§3 generované z dat (K3.3). Obnova: `node synchronizace/kontrola.mjs` (nebo `npm run obnov`).*
+
+> **Tohle je pohled (vrstva 2).** Nic tu není jen tady: každý řádek má zdroj v projektu (profil, deskriptor,
+> changelog), v registru nebo ve vyhlášce. Smí se kdykoli celý přepsat; **při rozporu platí zdroj**.
+> **§0–§3 se generují** (K3.3, S15: `synchronizace/stav_ekosystemu.mjs` z kontroly projektů, profilů, registru a vývěsky —
+> mezi značkami GENEROVANO nic ručně neupravovat). Ručně je jen neodvoditelné: části bez repa, rizika (§4), směr (§5).
+>
+> Primární soubory vedle: **`SYNC_BODY_A_RIZIKA.md`** (registr, vrstva 1) · **`HISTORIE_STAVU_EKOSYSTEMU.md`**
+> (historie revizí, vrstva 0) · **`vyhlasky/`** (rozhodnutí oznámená projektům, vrstva 3).
+
+---
+
+<!-- GENEROVANO §0: synchronizace/stav_ekosystemu.mjs — neupravovat ručně -->
+## 0. Automaticky zjištěno
+
+*Ze zdrojů projektů (NAS / Dell / lokálně), jen čtení. Platná Ústava v0.7.0, deskriptor v3. Data: `synchronizace/kontrola_projektu.json`. `!` = povinná vyhláška.*
+
+| Projekt | Poslední commit | Verze | Deskriptor | Kopie Ústavy | Vývěska | Profil | CLAUDE.md | Kandidáti | Nepotvrzené vyhlášky |
+|---|---|---|---|---|---|---|---|---|---|
+| **edo** (pozastaven) | `9f8d96a` 2026-07-14 | 0.18.0 | v1 | v0.5 (neshoduje se s žádným vydáním) | nestažena | ne | odkaz na Knihovnu | — | V0001, V0002, V0003, V0004, V0005, V0006, V0007, V0008, V0009, V0010!, V0011, V0012!, V0013, V0014, V0015!, V0016, V0017! |
+| **domov** | `b37f124` 2026-12-05 | 0.10.0 | v3 | v0.7.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 53 (44 čeká) | — |
+| **knihovna** | `8b5cd0e` 2026-12-19 | — | — | v0.7.0 (shodná s vydáním) | originál | ano | importuje základ | — | — |
+
+**Drift a chybějící věci:**
+
+- **edo** *(pozastaven)*: deskriptor v1 < v3
+- **edo** *(pozastaven)*: Ústava 0.5 < platná 0.7.0
+- **edo** *(pozastaven)*: vývěska nestažena
+- **edo** *(pozastaven)*: profil chybí
+- **edo** *(pozastaven)*: nepotvrzená povinná vyhláška
+<!-- /GENEROVANO §0 -->
+
+---
+
+<!-- GENEROVANO §1: synchronizace/stav_ekosystemu.mjs — neupravovat ručně -->
+## 1. Matice verzí
+
+*Projekty: verze z deskriptoru, fáze a hlášená Ústava z profilu (`docs/PROFIL.md`), poznámka z registru `synchronizace/projekty.json`. Normy: hlavička originálu ve vývěsce. Starý profil = starý řádek — opraví ho projekt.*
+
+| Projekt | Verze | Hlásí se k Ústavě | Kopie Ústavy | Fáze (z profilu) | Profil z | Poznámka (registr) |
+|---|---|---|---|---|---|---|
+| **edo** (pozastaven) | 0.18.0 | — (profil chybí) | v0.5 (neshoduje se s žádným vydáním) | — (profil chybí) | — | POZASTAVEN (Adam 2026-10-22, V0006): učební a referenční instance. Do odvolání zastavený (Adam 2026-10-23): jen se z něj bere a inspiruje, nic se kolem něj nedělá; předělá se podle nových standardů. Holý repozitář na NAS chybí (standard záloh). |
+| **domov** | 0.10.0 | 0.7.0 | v0.7.0 (shodná s vydáním) | F0–F9 hotové (zabezpečení DSM a ACL, noční záloha cloudu a router odložené na test ostrého provozu). Další fázi vybere Adam. Plán v `CLAUDE.md` §5. Kandidáti z F3–F9 (F9: `conversation`, `conversation_key`, `chat_message` s doplněním `attachments` a `event`; F8: retence a typy `event`, `log_entry`, `alert_policy`, `disk_health`, `backup_profile`, `backup_manifest`, události `machine.wake_*` a `machine.sleep_*`; F7: `privacy_keys`, `note` v2 a v3, `vault_node`, `vault_trash_item`, `cloud_quota` v2, `folder_key`, `notebook`, `notebook_key`; Social: `space`, `thread`, `post`, `attachment`, `link`, `inbox_entry`, rozšíření `search_result` o vlákna; `file_item`, `cloud_quota`, `file_share`, `content_item`, `progress`, `content_check`, `intake_hold`, `clip`, `note`, `search_result`, rozšíření `command` v2 o `note.delete` a další) jsou v `docs/USTAVA_KANDIDATI.md`. | 2026-12-01 | Patří pod OKO, první reálná stavba OKO. Kanonická schémata bere z vývěsky (docs/ekosystem/common/, V0011, E4 2026-10-23); v schema/ jen kandidáti a domov.defs. |
+| **knihovna** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | K0, K1, K1b (Ústava v0.7), K2 `common` hotové; **K3 synchronizace** (K3.1–K3.5 hotové, stav ekosystému generovaný z dat); **Kartotéka** (rejstřík, vazby, vztahy, stálá čísla lístků) a zadání **Čítárny** pro Domov (Č1 hotovo); K4 laboratoř K4.1–K4.4. | 2026-11-30 | Originál Ústavy a vývěska. Deskriptor zatím nemá. |
+
+| Norma | Verze | Aktualizováno | Hlásí se k Ústavě | Stav | Originál |
+|---|---|---|---|---|---|
+| **Ústava ekosystému** | 0.7.0 | 2026-10-22 | 0.7.0 | active | `vyveska/USTAVA_EKOSYSTEMU.md` |
+| **Řád dokumentace** | 0.3.1 | 2026-10-22 | 0.6.0 | active | `vyveska/RAD_DOKUMENTACE.md` |
+| **Základ pro Claude Code** | 0.2.11 | 2026-11-30 | 0.6.0 | active | `vyveska/CLAUDE_ZAKLAD.md` |
+| **`common` (JSON Schema)** | 0.7.0 | 2026-10-22 | 0.7.0 | active | `vyveska/common/README.md` |
+<!-- /GENEROVANO §1 -->
+
+**Části ekosystému bez vlastního repa** (ručně — nemají profil ani deskriptor):
+
+| Část | Stav | Zdroj |
+|---|---|---|
+| **OKO** | vlastní repo nemá; realizuje se přes Domov (shell, dlaždice, admin, Čítárna jako první virtuální kořen správce souborů) | dokumenty v artefaktech (zmrazené zadání), Knihovna `docs/PRO_OKO.md` |
+| **Laboratoř** | v Knihovně (`laborator/`): převzatý harness dekompozice běží a je deterministický, formát znalostí; fáze 2 až na žádost projektu | `laborator/README.md`, SPEC v0.2 |
+| **Výzkum** (Teorie informačního pole) | samostatný plánovaný projekt (2026-10-22); repo zatím nemá; laboratoř využívá | artefakty Knihovny, V0005 |
+| **Semínko** | jen vize (Adam 2026-10-23), staví se, až bude projekt dál | `ekosystem/SEMINKO_NAVRH.md` |
+
+<!-- GENEROVANO §2: synchronizace/stav_ekosystemu.mjs — neupravovat ručně -->
+## 2. Co projekty implementují (kanonické tvary Ústavy)
+
+*Tvary = schémata ve vývěsce `common/`; projekt podle `implements` v hlavičce profilu (bez profilu jen deskriptor z kontroly). ✓ = platná verze, ⚠ = starší.*
+
+| Tvar | Ústava v0.7.0 | **edo** (pozastaven) | **domov** |
+|---|---|---|---|
+| `descriptor` | v3 | **v1** ⚠ | v3 ✓ |
+| `event` | v1 | ? (profil chybí) | v1 ✓ |
+| `health` | v2 | ? (profil chybí) | v2 ✓ |
+| `llm_usage` | v2 | ? (profil chybí) | — |
+| `metric` | v1 | ? (profil chybí) | v1 ✓ |
+| `notification` | v1 | ? (profil chybí) | — |
+
+**Vlastní tvary čekající na Ústavu** (`candidates` v profilu; evidence a třídění `ekosystem/USTAVA_KANDIDATI.md`):
+
+- **domov:** `document_annotation/1`, `capabilities/1`, `storage_volume/1`, `layout/1`, `layout/2`, `design_profile/1`, `principal/1`, `auth_policy/1`, `trusted_device/1`, `device/1`, `invite/1`, `command/1`, `session/1`, `connection/1`, `connection/2`, `app_traffic/1`
+- **knihovna:** `document/1`, `nastenka_zaznam/1`, `message/1`, `library_index/1`, `kartoteka/2`, `document_annotation/1`, `lab_finding/1`
+<!-- /GENEROVANO §2 -->
+
+<!-- GENEROVANO §3: synchronizace/stav_ekosystemu.mjs — neupravovat ručně -->
+## 3. To-do projektů pro ekosystém
+
+*Otevřené body sekce „To-do pro ekosystém" z profilů. Pozastavený projekt se nevede (poznámka v registru).*
+
+- **edo** — pozastaven: POZASTAVEN (Adam 2026-10-22, V0006): učební a referenční instance. Do odvolání zastavený (Adam 2026-10-23): jen se z něj bere a inspiruje, nic se kolem něj nedělá; předělá se podle nových standardů. Holý repozitář na NAS chybí (standard záloh).
+- **domov:** Sessions Claude Code jako agenti s tokenem a relací přes Domov API (nástěnka z Dellu bez NAS) — jen v plánu, nestavět bez Adama (V0013, Knihovna `PRO_OKO.md` §18).
+- **domov:** Retence proudů `stav/metriky/` (zatím není, ~11 MB/den na stroj).
+- **knihovna:** Čítárna: číst proud `document_annotation` z `X:/pracovni/citarna/` (až Domov Č4) a balík textů (Č3).
+- **knihovna:** Další verze Ústavy: kandidáti s druhou instancí (`ekosystem/USTAVA_KANDIDATI.md`).
+
+**Vyhlášky a jejich potvrzení** (hlavička profilu `ecosystem.vyhlasky`):
+
+| Vyhláška | Závaznost | **edo** (pozastaven) | **domov** |
+|---|---|---|---|
+| V0001 Knihovna vystavuje Ústavu, stav ekosystému a řád dokumentace | doporučení | — (pozastaven) | provedeno |
+| V0002 Řád dokumentace 0.1.0 schválen; Domov provede V0001 po F2 | informace | — (pozastaven) | přečteno |
+| V0003 Poznámky Adama v každém projektu a společný základ pro Claude Code | doporučení | — (pozastaven) | provedeno |
+| V0004 Základ pro Claude Code 0.2.0: „Proč tak pracujeme"; výzkum jako samostatný projekt | informace | — (pozastaven) | přečteno |
+| V0005 Oprava V0004: laboratoř roste z potřeb projektů; „Proč a jak pracujeme" | informace | — (pozastaven) | přečteno |
+| V0006 Edo zatím leží; jeden projekt učí druhý | informace | — (pozastaven) | provedeno |
+| V0007 Vrstvy záznamů a ruční pohledy | doporučení | — (pozastaven) | provedeno |
+| V0008 Katalog ekosystému: co se používá a odkud to brát | doporučení | — (pozastaven) | provedeno |
+| V0009 Kam ekosystém míří; Kompas z plánu stavby | informace | — (pozastaven) | přečteno |
+| **V0010 Ústava ekosystému v0.7 (BREAKING: deskriptor v3)** | **povinné** | — (pozastaven) | provedeno |
+| V0011 `common` (JSON Schema kanonických tvarů) vydává Knihovna | doporučení | — (pozastaven) | provedeno |
+| **V0012 Nic s Google Diskem; cloud pro zálohy se teprve vybírá** | **povinné** | — (pozastaven) | provedeno |
+| V0013 Nástěnka práce: sessions se hlásí, co dělají | doporučení | — (pozastaven) | provedeno |
+| V0014 Zprávy mezi projekty a sessions (hook, skill, schránka) | doporučení | — (pozastaven) | provedeno |
+| **V0015 Ochrana záloh: strážce záloh pro každou session** | **povinné** | — (pozastaven) | provedeno |
+| V0016 Zprávy za běhu session a pojistky proti zacyklení | doporučení | — (pozastaven) | provedeno |
+| **V0017 Nástěnka a zprávy mají originál na Pi** | **povinné** | — (pozastaven) | provedeno |
+<!-- /GENEROVANO §3 -->
+
+## 4. Synchronizační body a rizika — souhrn
+
+*Zdroj: `SYNC_BODY_A_RIZIKA.md` (registr). Tady jen přehled.*
+
+- **Sleduje se (vědomě nesená rizika):** S11 žádné ovládání před gatingem (uzavře Domov F2.5) · S12 `data_safe`
+  nevynucené · S17 dva projekty na dvou verzích Ústavy · S18 tajemství v zálohách a kopiích.
+- **Otevřené:** S3, S4, S5, S6, S10, S14.
+- **Odloženo (Edo leží):** S2, S9, S13, S19 (Edova dokumentace na Dellu neúplná — úkol po obnovení).
+- **Uzavřené:** S1, S7, S8, S15 (stav generovaný z dat, 2026-10-23), S16 (pravidlo „amenduj, nedolepuj" v Ústavě v0.7 §7).
+
+## 5. Směr — souhrn
+
+*Každý bod má zdroj; tady jen přehled toho, kam ekosystém míří.*
+
+| Co | Zdroj |
+|---|---|
+| **Cíl celku:** víc projektů v synergii, univerzální pro každé zařízení, celé prostředí (projekty, stroje, Claude Code, provideři, API) ovladatelné na dálku, práce rozdělená v rámci dne | V0009; `CLAUDE_ZAKLAD.md` §1 |
+| Knihovna je domov Ústavy a dokumentace ekosystému; Ústava se navrhuje a vydává tady; jede se podle poslední schválené verze, v synergii všech projektů | V0001; `CLAUDE.md` Knihovny §1 |
+| Řád dokumentace (hlavička, povinné minimum, profil, vývěska, vyhlášky, poznámky Adama, import základu, vrstvy a ruční pohledy) | `RAD_DOKUMENTACE.md`; V0002, V0003, V0007 |
+| Principy „Proč a jak pracujeme" (včetně „Jeden projekt učí druhý", „Nástroje rostou z potřeb") | `CLAUDE_ZAKLAD.md` §8; V0004–V0006 |
+| Edo zatím leží — učební a referenční instance; až se obnoví, refaktor nebo přepis | V0006 |
+| Laboratoř = sada nástrojů a technik, kterou projekty nutí růst; výzkum je samostatný projekt, který ji využívá | V0005 |
+| Vlastní Telegram bot pro projekt, univerzální klient jako kandidát | `ekosystem/SPOLECNE_PRVKY.md` §4a (dílna, návrh) |
+| Standard záloh: GitHub + NAS, push na oba; později cold storage; offline disk ručně Adam | `CLAUDE_ZAKLAD.md` §5 |
+| Ústava v0.7 vydána (deskriptor v3, proudy §4.7, komponenty na požádání, jak se Ústava mění); další kandidáti (identita, příkazy, dokumentace, záznamy) čekají na druhou instanci | V0010; `ekosystem/USTAVA_KANDIDATI.md` (dílna) |
+
+## 6. Historie
+
+Historie revizí stavu ekosystému: **`HISTORIE_STAVU_EKOSYSTEMU.md`** (vrstva 0). Poslední: revize 8, 2026-10-23 (§0–§3 generované).

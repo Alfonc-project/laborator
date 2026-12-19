@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/library_index.v1",
+ "title": "library_index",
+ "description": "Rejstřík výdeje dat Knihovny: které soubory, jaký tvar, otisk.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "datasets"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "library_index"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "datasets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "type",
+     "schema_version",
+     "items",
+     "sha256"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "schema_version": {
+      "type": "integer"
+     },
+     "items": {
+      "type": "integer"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "scope": {
+   "enum": [
+    "ecosystem",
+    "private"
+   ],
+   "description": "Nepovinné: private = soukromý balík projektu (s owner)"
+  },
+  "owner": {
+   "type": "object",
+   "description": "Soukromý balík (Adam 2026-10-24): kdo ho smí vidět. Rozhoduje principal_id (veřejné id principalu Domova, nemění se); username jen pro čtení člověkem. Server filtruje podle vlastníka, ne podle tieru; nesedí-li, nevidí balík nikdo.",
+   "required": [
+    "principal_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "principal_id": {
+     "type": "string",
+     "pattern": "^p_[0-9a-f]{12}$"
+    },
+    "username": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "scope": {
+      "const": "private"
+     }
+    },
+    "required": [
+     "scope"
+    ]
+   },
+   "then": {
+    "required": [
+     "owner"
+    ]
+   },
+   "else": {
+    "not": {
+     "required": [
+      "owner"
+     ]
+    }
+   }
+  }
+ ]
+}

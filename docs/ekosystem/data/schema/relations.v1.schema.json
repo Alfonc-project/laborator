@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/relations.v1",
+ "title": "relations",
+ "description": "Vztahy mezi projekty po úrovních (ruční + generované z vazeb).",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "relations"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "from",
+     "to",
+     "level",
+     "direction",
+     "what",
+     "state",
+     "sources",
+     "since",
+     "basis",
+     "generated"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "level": {
+      "enum": [
+       "hranice",
+       "vzory",
+       "principy",
+       "provoz",
+       "dokumentace",
+       "dilo"
+      ]
+     },
+     "direction": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "since": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "basis": {
+      "type": "string"
+     },
+     "generated": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

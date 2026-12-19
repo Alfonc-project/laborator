@@ -1,0 +1,331 @@
+{
+ "type": "constitution_candidates",
+ "schema_version": 1,
+ "source": "knihovna",
+ "items": [
+  {
+   "id": "K1",
+   "withdrawn": true,
+   "title": "Verze ekosystému v deskriptoru",
+   "origin": "Knihovna (ADR 0001)",
+   "state": "zrušeno (ADR 0002): verze a implements jsou v hlavičce profilu projektu",
+   "triage": null,
+   "bundle": null
+  },
+  {
+   "id": "K2",
+   "withdrawn": false,
+   "title": "Proudy v metrics_path včetně eventů, JSONL po dnech a komponentách",
+   "origin": "Domov F1.1",
+   "state": "předloženo, v kódu",
+   "triage": "přijato v0.7 (§3, §4.7; streams_path)",
+   "bundle": "Deskriptor v3"
+  },
+  {
+   "id": "K3",
+   "withdrawn": false,
+   "title": "Stav „spí podle plánu\" (komponenta na požádání nesmí vypadat jako down)",
+   "origin": "Domov návrh",
+   "state": "jen návrh",
+   "triage": "přijato v0.7 (on_demand, §4.4)",
+   "bundle": "Deskriptor v3 + §4.4"
+  },
+  {
+   "id": "K4",
+   "withdrawn": false,
+   "title": "capabilities (co stroj/klient umí) + pojem machine",
+   "origin": "Domov F1.2",
+   "state": "schváleno pro Domov, v kódu",
+   "triage": "B (A, až OKO/laboratoř stroje čte)",
+   "bundle": "Stroje"
+  },
+  {
+   "id": "K5",
+   "withdrawn": false,
+   "title": "principal (člověk / agent / služba, tier, granty, omezení)",
+   "origin": "Domov F2.2",
+   "state": "schváleno, v kódu",
+   "triage": "A? — Edo má vlastní CRM s tiery 0–4 = druhá instance identity",
+   "bundle": "Identita"
+  },
+  {
+   "id": "K6",
+   "withdrawn": false,
+   "title": "invite (pozvánka s tierem a omezeními)",
+   "origin": "Domov F2.2",
+   "state": "schváleno, v kódu",
+   "triage": "B (OKO bude zvát agenty a služby)",
+   "bundle": "Identita"
+  },
+  {
+   "id": "K7",
+   "withdrawn": false,
+   "title": "auth_policy, trusted_device, device",
+   "origin": "Domov F2.2",
+   "state": "schváleno, v kódu",
+   "triage": "B",
+   "bundle": "Identita"
+  },
+  {
+   "id": "K8",
+   "withdrawn": false,
+   "title": "storage_volume",
+   "origin": "Domov F1.2",
+   "state": "schváleno, v kódu",
+   "triage": "B",
+   "bundle": null
+  },
+  {
+   "id": "K9",
+   "withdrawn": false,
+   "title": "layout (záložky, dlaždice, akce)",
+   "origin": "Domov F1.4",
+   "state": "schváleno, v kódu",
+   "triage": "B (A, až ho OKO sdílí ve shellu)",
+   "bundle": "Displej"
+  },
+  {
+   "id": "K10",
+   "withdrawn": false,
+   "title": "design_profile",
+   "origin": "Domov F1.4",
+   "state": "schváleno, v kódu",
+   "triage": "B",
+   "bundle": "Displej"
+  },
+  {
+   "id": "K11",
+   "withdrawn": false,
+   "title": "Notifikace a akce s label_key místo textu (notification v2, BREAKING)",
+   "origin": "Domov (rozhodnutí Adama)",
+   "state": "rozhodnuto, Domov notifikace zatím nemá",
+   "triage": "B — čeká na první producenta notifikací",
+   "bundle": "Displej"
+  },
+  {
+   "id": "K12",
+   "withdrawn": false,
+   "title": "task („kdy nejpozději\", „může počkat\") — fronta pro stroje a agenty",
+   "origin": "Domov návrh",
+   "state": "jen návrh",
+   "triage": "později (s OKO a Edem)",
+   "bundle": null
+  },
+  {
+   "id": "K13",
+   "withdrawn": false,
+   "title": "net.connection, dns.query",
+   "origin": "Domov F2b",
+   "state": "očekávané",
+   "triage": "později",
+   "bundle": null
+  },
+  {
+   "id": "K14",
+   "withdrawn": false,
+   "title": "Tvary F3–F8 Domova (file_item, content_item, progress, note, thread…)",
+   "origin": "Domov návrh",
+   "state": "plán",
+   "triage": "později, po fázích",
+   "bundle": null
+  },
+  {
+   "id": "K15",
+   "withdrawn": false,
+   "title": "Kanonická norma topologie (strom rozkladu úkolů)",
+   "origin": "snímek stavu S3, laboratoř",
+   "state": "nepostaveno",
+   "triage": "později — až ji vystaví druhý projekt",
+   "bundle": "Laboratoř"
+  },
+  {
+   "id": "K16",
+   "withdrawn": false,
+   "title": "Sémantika rozpadu tokenů per výrobce (token_semantics) jako pole registru poskytovatelů",
+   "origin": "Ústava §11, Edo",
+   "state": "v Edově registru, OpenAI neověřeno (S14)",
+   "triage": "mimo Ústavu (data registru), dořešit s token_tracker",
+   "bundle": null
+  },
+  {
+   "id": "K17",
+   "withdrawn": false,
+   "title": "Hranice mezi agenty („nepíše do paměti jiného agenta, nemluví jeho jménem\")",
+   "origin": "Ústava §11, revize 2026-07",
+   "state": "otevřený bod",
+   "triage": "C — až poběží druhý agent",
+   "bundle": "Identita"
+  },
+  {
+   "id": "K18",
+   "withdrawn": false,
+   "title": "Formát základních dokumentů: hlavička document/1, povinné minimum druhů (od řádu 0.2.0 i poznámky Adama a import CLAUDE_ZAKLAD.md)",
+   "origin": "Knihovna (ADR 0002, řád 0.2.0)",
+   "state": "platí jako řád Knihovny, první instance Knihovna",
+   "triage": "B → A, až ho vedou dva projekty",
+   "bundle": "Dokumentace a vývěska"
+  },
+  {
+   "id": "K19",
+   "withdrawn": false,
+   "title": "Profil projektu (docs/PROFIL.md, ecosystem.implements) jako kanál projekt → Knihovna",
+   "origin": "Knihovna (ADR 0002)",
+   "state": "návrh, první instance Knihovna",
+   "triage": "B → A",
+   "bundle": "Dokumentace a vývěska"
+  },
+  {
+   "id": "K20",
+   "withdrawn": false,
+   "title": "Vývěska a vyhlášky Knihovny, potvrzování; onboarding §9 „vede profil, čte vývěsku\"",
+   "origin": "Knihovna (ADR 0002)",
+   "state": "V0001 vydána",
+   "triage": "B → A",
+   "bundle": "Dokumentace a vývěska"
+  },
+  {
+   "id": "K25",
+   "withdrawn": false,
+   "title": "command — deklarace příkazu (noun.verb, capability, min_tier, destructive, requires_confirmation, arbitrary_input, params jako JSON Schema) + invarianty gatingu",
+   "origin": "Knihovna → podklad pro Domov F2.5 (PODKLAD_DOMOV_F2.5_REGISTR_PRIKAZU.md); instance Domov (F2.5), vzor Edo, OKO",
+   "state": "tvar schválen pro Domov 2026-10-22 (originál v Domově)",
+   "triage": "B → A, až ho použije druhý projekt",
+   "bundle": "Příkazy"
+  },
+  {
+   "id": "K22",
+   "withdrawn": false,
+   "title": "Čtečka / down-převodník starší verze se dodává současně s novou schema_version (producent, v common)",
+   "origin": "Edo (EDO_BEZPECNOST §9) → ZAZNAMY_A_PAMET.md",
+   "state": "návrh",
+   "triage": "B → A při první změně tvaru napříč projekty",
+   "bundle": "Záznamy"
+  },
+  {
+   "id": "K23",
+   "withdrawn": false,
+   "title": "Velký obsah odkazem (*_ref), záznam zůstává lehký",
+   "origin": "Edo (klíče místo dat), Domov F3",
+   "state": "návrh",
+   "triage": "B",
+   "bundle": "Záznamy"
+  },
+  {
+   "id": "K24",
+   "withdrawn": false,
+   "title": "Oprava záznamu = nový záznam (supersedes); verze producenta v záznamu",
+   "origin": "Edo (DEPRECATED append-only, system_version)",
+   "state": "návrh",
+   "triage": "C",
+   "bundle": "Záznamy"
+  },
+  {
+   "id": "K26",
+   "withdrawn": false,
+   "title": "Kartotéka projektu: lístky dokumentů v JSONL (kartoteka v1), identita z otisku obsahu, vlastník + cesta, soukromí s lístkem, štítky se základním slovníkem a předponou projektu, kartoteka_path v deskriptoru; skládání ve více oddělených OKO",
+   "origin": "Knihovna (Adam 2026-10-23) → KARTOTEKA_NAVRH_STANDARDU.md",
+   "state": "návrh, první instance Knihovna (kartoteka/)",
+   "triage": "B → A, až kartotéku povede druhý projekt",
+   "bundle": "Dokumentace a vývěska"
+  },
+  {
+   "id": "K27",
+   "withdrawn": false,
+   "title": "Nástěnka práce: nastenka_zaznam v1 (id projekt-stroj, activity, step, touches, needs, updated) — živý stav sessions jako health, každá píše jen svůj; originál NAS X:/pracovni/nastenka/, zrcadlo Pi ~/nastenka/; později přes Domov API (Dell a další stroje jako agenti s tokenem, Adam 2026-10-23)",
+   "origin": "Knihovna (Adam 2026-10-23) → synchronizace/nastenka.mjs",
+   "state": "běží, první instance Knihovna; pravidlo „čti a piš nástěnku\" do CLAUDE_ZAKLAD.md čeká na schválení",
+   "triage": "B → A, až ji použije druhá session (Domov)",
+   "bundle": "Koordinace"
+  },
+  {
+   "id": "K28",
+   "withdrawn": false,
+   "title": "session v1 — relace principalu (kind, label, app, device_id, trusted_device_id, last_path, last_seen_at, expires_at); výpis a odhlášení na dálku; později OKO „kdo je kde přihlášený, i agenti\" — a cesta pro sessions Claude Code na strojích bez NAS (nástěnka K27 přes Domov API)",
+   "origin": "Domov F2.6 (server/docs/USTAVA_KANDIDATI.md)",
+   "state": "schváleno pro Domov 2026-10-23, v kódu a otestováno na Pi (ffaa692)",
+   "triage": "B",
+   "bundle": "Identita"
+  },
+  {
+   "id": "K29",
+   "withdrawn": false,
+   "title": "Role, ne stroje (zásada Adama 2026-10-23): role (brána, OKO, úložiště, AI stroj, laboratoř, admin stanice, displej) se přiřazují zařízením podle capabilities a jdou přesunout; kód nezná konkrétní stroj; přístup (ACL, firewall, sdílení) se odvozuje z rolí a stroje do role patří podle registru zařízení. Tvar přiřazení role ↔ zařízení navrhnout až z praxe",
+   "origin": "Domov (NAVRH_DOMOV.md Ekosystém zařízení → Zásady, e27e5fa; první ruční instance docs/postupy/06-sit-a-nas.md §3)",
+   "state": "zásada zapsaná, tvar zatím ne (tabulka role → stroj ručně)",
+   "triage": "zásada: B (do Ústavy jako princip, až ji ctí druhý projekt); tvar: C — až ho někdo staví (OKO generuje pravidla z dat)",
+   "bundle": "Stroje (K4, K5 service, K7 device)"
+  },
+  {
+   "id": "K30",
+   "withdrawn": false,
+   "title": "storage_share — pojmenované sdílení úložiště (účel, příjemce = role nebo servisní účet, rozsah, platnost), přidává se a odvolává podle projektu; žádné „celá složka jednomu stroji\"",
+   "origin": "Domov (táž zásada, Adam 2026-10-23)",
+   "state": "jen zásada",
+   "triage": "C — instance-first, tvar až z první stavby (navazuje na K8 storage_volume)",
+   "bundle": "Stroje"
+  },
+  {
+   "id": "K31",
+   "withdrawn": false,
+   "title": "Výdej dat projektu: složka s JSON (type + schema_version, schéma vedle), INDEX se sha256, jen ke čtení, nic soukromého; konzument čte se staženou vývěskou nebo z repa",
+   "origin": "Knihovna (Adam 2026-10-23) → vyveska/data/",
+   "state": "běží, první instance Knihovna; první konzument appka Domova; soukromé balíky s scope: private + owner (Adam 2026-10-24, Čítárna §2a)",
+   "triage": "B → A, až data vystaví druhý projekt",
+   "bundle": "Dokumentace a vývěska"
+  },
+  {
+   "id": "K32",
+   "withdrawn": false,
+   "title": "document_annotation — štítky a poznámky k dokumentům jako append-only proud událostí (tag_add, tag_remove, note, retract); klíč dokumentu = místo zdroj:cesta + sha256 podoby (volitelně stálé číslo lístku card), autor by + by_id (id principalu, Domov); drží ho projekt, kde vznikají (appka), vlastník dokumentů si ho čte",
+   "origin": "Knihovna (Čítárna, Adam 2026-10-23) → ekosystem/CITARNA_NAVRH.md §4.2",
+   "state": "běží (Č4, 2026-10-23): Domov drží na Pi a zrcadlí na NAS X:/pracovni/citarna/, Knihovna čte při obnově; soukromé projekty zvlášť soukrome/<projekt>/",
+   "triage": "C — instance-first, tvar až po první stavbě",
+   "bundle": "Dokumentace a vývěska (K26 kartotéka, K31 výdej)"
+  },
+  {
+   "id": "K33",
+   "withdrawn": false,
+   "title": "collection v1 — sbírky napříč typy: jedna favorites na uživatele + vlastní list, vnoření parent_id, ruční position; položka = odkaz ref {kind, id, …} (první kartoteka_card se stálým číslem lístku a location jako zálohou), label z doby přidání, note; vidí a upravuje jen vlastník (owner_id), ani admin ne",
+   "origin": "Domov (Čítárna Č5, Adam 2026-10-24) → Domov docs/USTAVA_KANDIDATI.md, schema/collection.v1.schema.json",
+   "state": "schváleno pro Domov, schéma a model v kódu (1481a5f), stavba Č5 běží; osobní stav v SQLite Domova, Knihovna sbírky nečte",
+   "triage": "C — instance-first; obecný tvar převezme Domov F5 (média, knihy, soubory)",
+   "bundle": "Identita (vlastnictví jako soukromé projekty)"
+  },
+  {
+   "id": "K34",
+   "withdrawn": false,
+   "title": "Adresy stroje podle identity (rozšíření machine / K4): machine_id, role (K29), seznam adres s kind (lan/tailscale/mdns) a seen_at, klíče hostitele jako identita; adresa je jen cesta, klient jde role → stroj → první dosažitelná adresa; přepínání cesty lan / tailscale ručně i automaticky (Adam 2026-10-24: pro Eda i Semínko)",
+   "origin": "Knihovna + Domov (Adam 2026-10-24: Dell mění IP i přes rezervaci, „ať to jede i bez rezervovaných adres“)",
+   "state": "postaveno v Domově F2b.1 (machine v1, schválil Adam 2026-10-24): registr na Pi objevuje stroje z tailscale status a ip neigh, člověk je přijme; výdej pull-first X:/pracovni/stroje/machines.json (každou minutu, adresy v pořadí zkoušení lan → tailscale IP → MagicDNS), schéma Domov schema/machine.v1.schema.json. Omezení: LAN jen ze sousedů Pi, úplná až s routerem (F2b.4)",
+   "triage": "B — 1 projekt; A, až ho přečte druhý (Knihovna kontrola, OKO, Edo, Semínko)",
+   "bundle": "Stroje (K4, K29, K30)"
+  },
+  {
+   "id": "K35",
+   "withdrawn": false,
+   "title": "message v1 — zprávy mezi projekty a sessions: append-only proud událostí send / read / done / cancel / edit / reopen (poslední dvě návrh Domova, Adam 2026-10-27), každý odesílatel píše jen do svého <from>.jsonl (bez zamykání, bez hubu), adresát = projekt, session id (K27), adam nebo vsichni; stav přečteno/vyřízeno za projekt čtenáře, cancel odesílatele ruší pro všechny; text nad 500 znaků do obsah/<id>.md (ref), key = idempotence automatických zpráv; bez NAS místní odchozí fronta. Sjednocuje work_note v1 (Adam 2026-10-27: poznámka = zpráva od adam)",
+   "origin": "Knihovna (Adam 2026-10-27, poznámka W-fe7a9c416644; vzor Edovy schránky EDO_ARCHITEKTURA_v0_2 §6.1, nikdy neověřené v provozu) → ekosystem/ZPRAVY_NAVRH.md, nástroj vyveska/nastroje/zpravy.mjs, schéma vyveska/data/schema/message.v1.schema.json",
+   "state": "běží v Knihovně (hook na začátku session, upozornění na vyhlášky z kontroly), 6 testů; Domov po V0014; work_note se zatím čte převodníkem",
+   "triage": "B — 1 projekt; A, až zprávy používá druhý (Domov), pak Edo převezme a rozšíří",
+   "bundle": "Úlohy a zprávy (K12 task, K27 nástěnka, K28 session)"
+  },
+  {
+   "id": "K36",
+   "withdrawn": false,
+   "title": "Vlastní data člověka — doplnění §6: tier chrání systém a cizí data, ne člověka před ním samým. Osobní data, která si člověk nahrál na cloud Domova, mu nikdo nesmí držet proti jeho vůli (Adam 2026-10-31). Destruktivní akce nad nimi proto nevyžaduje tier 3+; platí jen pro kind: human, nikdy pro agenta nebo službu, potvrzení člověkem a audit zůstávají, jen pro příkazy povolené schématem (dnes file.trash.purge), ne pro data jen sdílená. Rozsah je jen tento případ, žádná obecná výjimka člověka z Ústavy. Do textu doplnit: kdo je vlastník položky ve sdílené složce",
+   "origin": "Domov (ADR 0019, server/docs/USTAVA_KANDIDATI.md, command v2 s own_data_only, 92c7513); dotaz M-2ed6edb20b96",
+   "state": "princip s úzkým seznamem schválen Adamem 2026-10-31, v kódu Domova, text §6 čeká na příští verzi Ústavy (rituál §7). BREAKING invariant: destruktivní příkaz už nemusí mít tier 3+ (čte OKO)",
+   "triage": "B — 1 projekt; command v2 zůstává v Domově (K25), dokud ho nepoužije druhý projekt",
+   "bundle": "Příkazy (K25 command)"
+  },
+  {
+   "id": "K21",
+   "withdrawn": false,
+   "title": "Výslovné pravidlo S16 v §7: konzument, kterému tvar nestačí, amenduje Ústavu, nedolepuje lokálně",
+   "origin": "snímek stavu S16",
+   "state": "v praxi platí, v textu chybí",
+   "triage": "přijato v0.7 (§7)",
+   "bundle": null
+  }
+ ]
+}

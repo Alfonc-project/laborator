@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/notices.v1",
+ "title": "notices",
+ "description": "Vyhlášky Knihovny (z hlaviček).",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "notices"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "number",
+     "title",
+     "severity",
+     "applies_to",
+     "issued",
+     "deadline",
+     "relates_to",
+     "path"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "number": {
+      "type": "string",
+      "pattern": "^V\\d{4}$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "informace",
+       "doporuceni",
+       "povinne"
+      ]
+     },
+     "applies_to": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "issued": {
+      "type": "string"
+     },
+     "deadline": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "relates_to": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "path": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

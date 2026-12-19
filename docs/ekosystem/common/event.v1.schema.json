@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/event.v1.schema.json",
+  "title": "Event",
+  "description": "Event / audit záznam, Ústava §4.2. Append-only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema_version", "event", "actor", "actor_tier", "timestamp", "context", "result"],
+  "properties": {
+    "type": { "const": "event" },
+    "schema_version": { "const": 1 },
+    "event": { "$ref": "common.defs.schema.json#/$defs/dotted_name" },
+    "actor": { "type": "string", "minLength": 1, "description": "Kdo akci vyvolal (principal nebo komponenta, např. 'api')." },
+    "actor_tier": {
+      "anyOf": [{ "$ref": "common.defs.schema.json#/$defs/tier" }, { "type": "null" }],
+      "description": "null u událostí systému bez principalu (start procesu)."
+    },
+    "timestamp": { "$ref": "common.defs.schema.json#/$defs/timestamp" },
+    "context": { "type": "object", "description": "Volný kontext; audit loguje akce, ne obsah." },
+    "result": { "type": ["string", "null"], "description": "Např. ok / error. Ústava hodnoty nevyjmenovává." }
+  }
+}

@@ -1,0 +1,280 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/kartoteka.v2",
+ "title": "kartoteka",
+ "description": "Lístky dokumentů ekosystému (jen privacy plne, bez textu). v2 (Čítárna Č1): id = stálé číslo lístku, content_id = otisk obsahu; jméno, přípona, velikost, datum změny, odkazy, místa kopií. Nepovinná pole štítkování (2026-10-23): tags = ruční, když jsou, jinak automatické; tags_manual, tags_auto, summary, notes.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "scope",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "kartoteka"
+  },
+  "schema_version": {
+   "const": 2
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "scope": {
+   "enum": [
+    "ecosystem",
+    "private"
+   ],
+   "description": "ecosystem = veřejný výdej; private = soukromý balík projektu (jen na NAS, s owner)"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "content_id",
+     "project",
+     "location",
+     "name",
+     "ext",
+     "size",
+     "modified",
+     "origin",
+     "title",
+     "kind",
+     "status",
+     "status_from",
+     "superseded_by",
+     "superseded_by_card",
+     "note",
+     "version",
+     "updated",
+     "tags",
+     "sections",
+     "links_out",
+     "links_in",
+     "copies"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^L-[0-9]{5}$"
+     },
+     "content_id": {
+      "type": "string",
+      "pattern": "^D-[0-9a-f]{12}$"
+     },
+     "project": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "location": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "ext": {
+      "type": "string"
+     },
+     "size": {
+      "type": "integer"
+     },
+     "modified": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "origin": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "kind": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status_from": {
+      "type": "string"
+     },
+     "superseded_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "superseded_by_card": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^L-[0-9]{5}$"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sections": {
+      "type": "integer"
+     },
+     "links_out": {
+      "type": "integer"
+     },
+     "links_in": {
+      "type": "integer"
+     },
+     "copies": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tags_manual": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "ruční štítky (hlavička dokumentu + anotace)"
+     },
+     "tags_auto": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "automatické štítky ze slovníku (návrh), bez odebraných"
+     },
+     "summary": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "popis jednou větou (anotace summary)"
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "at",
+        "by",
+        "text"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "at": {
+         "type": "string"
+        },
+        "by": {
+         "type": "string"
+        },
+        "section": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "tags_proposed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "štítky mimo slovník (návrh), čekají na Knihovnu"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "celý otisk obsahu (pro doc.sha256 v document_annotation)"
+     }
+    }
+   }
+  },
+  "owner": {
+   "type": "object",
+   "description": "Soukromý balík (Adam 2026-10-24): kdo ho smí vidět. Rozhoduje principal_id (veřejné id principalu Domova, nemění se); username jen pro čtení člověkem. Server filtruje podle vlastníka, ne podle tieru; nesedí-li, nevidí balík nikdo.",
+   "required": [
+    "principal_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "principal_id": {
+     "type": "string",
+     "pattern": "^p_[0-9a-f]{12}$"
+    },
+    "username": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "scope": {
+      "const": "private"
+     }
+    },
+    "required": [
+     "scope"
+    ]
+   },
+   "then": {
+    "required": [
+     "owner"
+    ]
+   },
+   "else": {
+    "not": {
+     "required": [
+      "owner"
+     ]
+    }
+   }
+  }
+ ]
+}

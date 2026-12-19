@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/descriptor.v2.schema.json",
+  "title": "Descriptor",
+  "description": "Deskriptor projektu, Ústava §3. Deklarovaná statická identita; pro to, co reálně běží, je autoritativní health.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type", "schema_version", "project", "version", "repo", "docs_path", "adapter_path",
+    "health_path", "metrics_path", "components", "min_tier_default"
+  ],
+  "properties": {
+    "type": { "const": "descriptor" },
+    "schema_version": { "const": 2 },
+    "project": { "$ref": "common.defs.schema.json#/$defs/identifier" },
+    "version": { "type": "string", "minLength": 1, "description": "Semver verze projektu." },
+    "repo": { "type": ["string", "null"], "minLength": 1, "description": "Adresa repozitáře; null, dokud projekt nemá vzdálený repozitář." },
+    "docs_path": { "anyOf": [{ "$ref": "common.defs.schema.json#/$defs/relative_path" }, { "type": "null" }] },
+    "adapter_path": { "anyOf": [{ "$ref": "common.defs.schema.json#/$defs/relative_path" }, { "type": "null" }], "description": "Adaptér pro OKO (§2); null, dokud neexistuje." },
+    "health_path": { "$ref": "common.defs.schema.json#/$defs/relative_path", "description": "Adresář s <component>.json (§4.4)." },
+    "metrics_path": { "$ref": "common.defs.schema.json#/$defs/relative_path", "description": "Adresář s kanonickými telemetrickými proudy." },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.defs.schema.json#/$defs/identifier" },
+      "description": "Povinné (v0.6): bez deklarace nelze odlišit mrtvou komponentu od neexistující."
+    },
+    "min_tier_default": { "$ref": "common.defs.schema.json#/$defs/tier" }
+  }
+}

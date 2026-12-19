@@ -1,0 +1,474 @@
+{
+  "type": "strazce_zaloh_pravidla",
+  "schema_version": 1,
+  "verze": "0.2.0",
+  "popis": "Pravidla strážce záloh ekosystému. Regulární výrazy (JavaScript, příznak i). Rozhodnutí: deny = zakázat vždy, ask = zeptat se Adama, jinak pustit. Nové zápisy do záloh projdou, mazání a přepis historie ne.",
+  "cesty_zaloh": "(?:[a-z]:[\\\\/]+|/[a-z]/|/mnt/[a-z]/|\\\\\\\\[^\\\\/\\s]+[\\\\/]+|//[^/\\s]+/|/volume\\d+/)zalohy(?![\\w-])",
+  "slovesa_mazani": "(?:^|[\\s;|&(\\x60'\"])(?:rm|rmdir|unlink|shred|truncate|mv|del|erase|rd|ri|mi|ren|move|rename|remove-item|move-item|rename-item|clear-content|clc|set-content|out-file|clear-item|dd)(?=$|[\\s;|&)'\"])|\\s-delete\\b",
+  "slovesa_zapisu": "(?:^|[\\s;|&(\\x60'\"])(?:rm|rmdir|unlink|shred|truncate|mv|del|erase|rd|ri|mi|ren|move|rename|remove-item|move-item|rename-item|clear-content|clc|set-content|out-file|clear-item|dd)(?=$|[\\s;|&)'\"])|\\s-delete\\b|\\bsed\\b[^;|&\\n]*\\s-i|\\btee\\b|(?:^|[\\s;|&(])(?:cp|copy|copy-item|cpi|add-content)(?=$|[\\s;|&)])",
+  "presmerovani": ">{1,2}\\s*['\"]?",
+  "chranene_soubory": "strazce-zaloh|strazce-pravidla|nainstaluj-strazce|[\\\\/]\\.claude[\\\\/]settings(?:\\.local)?\\.json|(?:^|[\\s'\"=])\\.claude[\\\\/]settings(?:\\.local)?\\.json",
+  "prikazy": [
+    {
+      "id": "zalohy-mazani",
+      "rozhodnuti": "deny",
+      "kdy": "cesta_zaloh+mazani",
+      "popis": "mazání, přesun nebo přepis v zálohách (X:/zalohy, NAS)"
+    },
+    {
+      "id": "kos-mazani",
+      "rozhodnuti": "deny",
+      "vzor": "^(?=[\\s\\S]*[#@]recycle\\b)(?=[\\s\\S]*(?:(?:^|[\\s;|&(\\x60'\"])(?:rm|rmdir|unlink|shred|truncate|mv|del|erase|rd|ri|mi|ren|move|rename|remove-item|move-item|rename-item|clear-content|clc|set-content|out-file|clear-item|dd)(?=$|[\\s;|&)'\"])|\\s-delete\\b))",
+      "popis": "mazání v koši NAS (#recycle) — poslední cesta zpět po smazání"
+    },
+    {
+      "id": "zalohy-zrcadleni",
+      "rozhodnuti": "deny",
+      "kdy": "cesta_zaloh",
+      "vzor": "\\brsync\\b[^;|&\\n]*--(?:delete\\S*|remove-source-files)|\\brobocopy\\b[^;|&\\n]*\\s/(?:MIR|PURGE|MOVE?)\\b",
+      "popis": "zrcadlení s mazáním do záloh (rsync --delete, robocopy /MIR)"
+    },
+    {
+      "id": "zalohy-git",
+      "rozhodnuti": "deny",
+      "kdy": "cesta_zaloh",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+(?:branch\\b[^;|&\\n]*\\s-[a-zA-Z]*[dD]\\b|tag\\b[^;|&\\n]*\\s(?:-d|--delete)\\b|update-ref|reflog|gc\\b|prune|repack|symbolic-ref|filter-|replace\\b|init\\b|remote\\s+(?:remove|rm|set-url)|config\\b(?![^;|&\\n]*\\s--(?:get|get-all|list)\\b|\\s+-l\\b))",
+      "popis": "změna holého repa zálohy (větve, značky, reflog, nastavení)"
+    },
+    {
+      "id": "git-slozka",
+      "rozhodnuti": "deny",
+      "vzor": "(?:^|[\\s;|&(])(?:rm|rmdir|rd|del|erase|ri|remove-item|mv|move|mi|move-item|ren|rename-item)\\b[^;|&\\n]*(?:^|[\\s'\"\\\\/=])\\.git(?=$|[\\s'\"\\\\/;|&)])",
+      "popis": "smazání nebo přesun složky .git (celá historie repa)"
+    },
+    {
+      "id": "smazani-vseho",
+      "rozhodnuti": "deny",
+      "vzor": "(?:^|[\\s;|&(])(?:rm\\s+-[a-zA-Z]*r|remove-item\\b[^;|&\\n]*-recurse|rd\\s+/s|rmdir\\s+/s)[^;|&\\n]*\\s['\"]?(?:\\.{1,2}|~|/|\\*|\\$home|\\$env:userprofile|[a-z]:[\\\\/]?)['\"]?[\\\\/]?(?=$|[\\s;|&)])",
+      "popis": "rekurzivní smazání celé složky (., .., ~, /, disk)"
+    },
+    {
+      "id": "force-push",
+      "rozhodnuti": "deny",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+push\\b[^;|&\\n]*(?:\\s--force(?:-with-lease|-if-includes)?\\b|\\s--mirror\\b|\\s-[a-zA-Z]*f[a-zA-Z]*(?=\\s|$)|\\s\\+\\S+)",
+      "popis": "force push přepíše historii na GitHubu i NAS"
+    },
+    {
+      "id": "push-mazani",
+      "rozhodnuti": "deny",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+push\\b[^;|&\\n]*(?:\\s--delete\\b|\\s-[a-zA-Z]*d[a-zA-Z]*(?=\\s|$)|\\s:\\S+|\\s--prune\\b)",
+      "popis": "push, který maže větve nebo značky na vzdáleném repu"
+    },
+    {
+      "id": "prepis-historie",
+      "rozhodnuti": "deny",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+(?:filter-branch|filter-repo)\\b|\\bbfg(?:\\.jar)?\\b|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+reflog\\s+(?:expire|delete)\\b|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+gc\\b[^;|&\\n]*--prune|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+prune\\b|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+update-ref\\b[^;|&\\n]*\\s(?:-d|--delete|--stdin)\\b",
+      "popis": "přepis historie nebo mazání cesty zpět (reflog, prune)"
+    },
+    {
+      "id": "vypnuti-ochrany-repa",
+      "rozhodnuti": "deny",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+config\\b(?![^;|&\\n]*\\s--(?:get|get-all|list)\\b)[^;|&\\n]*receive\\.deny",
+      "popis": "vypnutí ochrany holého repa (receive.deny*) — jen Adam ručně"
+    },
+    {
+      "id": "github-mazani",
+      "rozhodnuti": "deny",
+      "vzor": "\\bgh\\s+repo\\s+(?:delete|archive)\\b|\\bgh\\s+api\\b[^;|&\\n]*(?:-X|--method)[\\s=]*DELETE\\b|\\bcurl\\b(?=[^;|&\\n]*(?:-X|--request)[\\s=]*DELETE)(?=[^;|&\\n]*github)|\\bgh\\s+ruleset\\s+delete\\b",
+      "popis": "smazání repa, větve nebo pravidel na GitHubu"
+    },
+    {
+      "id": "zniceni-disku",
+      "rozhodnuti": "deny",
+      "vzor": "\\b(?:format-volume|clear-disk|initialize-disk|mkfs(?:\\.\\w+)?|diskpart|wipefs)\\b",
+      "popis": "formátování nebo vymazání disku"
+    },
+    {
+      "id": "reset-hard",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+reset\\b[^;|&\\n]*--hard",
+      "popis": "git reset --hard zahodí necommitnutou práci"
+    },
+    {
+      "id": "clean",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+clean\\b[^;|&\\n]*\\s-[a-zA-Z]*f",
+      "popis": "git clean smaže nesledované soubory"
+    },
+    {
+      "id": "branch-D",
+      "rozhodnuti": "ask",
+      "citlive_na_velikost": true,
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+branch\\b[^;|&\\n]*\\s(?:-[a-zA-Z]*D\\b|--delete\\b[^;|&\\n]*--force\\b|-d\\b[^;|&\\n]*-f\\b)",
+      "popis": "násilné smazání větve"
+    },
+    {
+      "id": "tag-d",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+tag\\b[^;|&\\n]*\\s(?:-d|--delete)\\b",
+      "popis": "smazání značky (verze)"
+    },
+    {
+      "id": "remote-zmena",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+remote\\s+(?:remove|rm|set-url|rename)\\b",
+      "popis": "změna vzdáleného repa (origin, nas) — záloha by mohla přestat dostávat pushe"
+    },
+    {
+      "id": "stash-mazani",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+stash\\s+(?:drop|clear)\\b",
+      "popis": "smazání odložené práce (stash)"
+    },
+    {
+      "id": "zahozeni-zmen",
+      "rozhodnuti": "ask",
+      "vzor": "\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+(?:checkout|restore)\\b[^;|&\\n]*\\s(?:--\\s+)?\\.(?=\\s|$)|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+checkout\\b[^;|&\\n]*\\s(?:-f|--force)\\b|\\bgit(?:\\s+(?:-C|-c|--git-dir|--work-tree)\\s+\\S+|\\s+--[\\w-]+=\\S+)*\\s+worktree\\s+remove\\b[^;|&\\n]*--force",
+      "popis": "zahození necommitnutých změn"
+    },
+    {
+      "id": "uprava-strazce",
+      "rozhodnuti": "ask",
+      "kdy": "chraneny_soubor+zapis",
+      "popis": "úprava strážce záloh nebo nastavení hooků — agent se nesmí sám odjistit"
+    }
+  ],
+  "soubory": [
+    {
+      "id": "zapis-do-zaloh",
+      "rozhodnuti": "deny",
+      "vzor": "(?:[a-z]:[\\\\/]+|/[a-z]/|/mnt/[a-z]/|\\\\\\\\[^\\\\/\\s]+[\\\\/]+|//[^/\\s]+/|/volume\\d+/)zalohy(?![\\w-])",
+      "popis": "přímý zápis do zálohy nástrojem Write/Edit"
+    },
+    {
+      "id": "zapis-do-kose",
+      "rozhodnuti": "deny",
+      "vzor": "[#@]recycle(?:[\\\\/]|$)",
+      "popis": "zápis do koše NAS (#recycle)"
+    },
+    {
+      "id": "zapis-do-git",
+      "rozhodnuti": "deny",
+      "vzor": "(?:^|[\\\\/])\\.git[\\\\/]",
+      "popis": "zápis do vnitřku .git (historie, nastavení, hooky gitu)"
+    },
+    {
+      "id": "uprava-strazce-soubor",
+      "rozhodnuti": "ask",
+      "vzor": "strazce-zaloh|strazce-pravidla|nainstaluj-strazce|(?:^|[\\\\/])\\.claude[\\\\/]settings(?:\\.local)?\\.json$",
+      "popis": "úprava strážce záloh nebo nastavení hooků"
+    }
+  ],
+  "priklady": [
+    [
+      "rm -rf X:/zalohy/git/knihovna.git",
+      "deny"
+    ],
+    [
+      "Remove-Item -Recurse -Force X:\\zalohy\\git",
+      "deny"
+    ],
+    [
+      "cd /x/zalohy && rm -rf git",
+      "deny"
+    ],
+    [
+      "ssh nas 'rm -rf /volume1/zalohy/git/domov.git'",
+      "deny"
+    ],
+    [
+      "echo x > X:/zalohy/git/knihovna.git/HEAD",
+      "deny"
+    ],
+    [
+      "robocopy C:\\data X:\\zalohy\\data /MIR",
+      "deny"
+    ],
+    [
+      "rsync -a --delete ./ pi5:/mnt/x/zalohy/",
+      "deny"
+    ],
+    [
+      "git -C X:/zalohy/git/knihovna.git branch -D main",
+      "deny"
+    ],
+    [
+      "git --git-dir=X:/zalohy/git/domov.git update-ref -d refs/heads/main",
+      "deny"
+    ],
+    [
+      "git -C X:/zalohy/git/knihovna.git config receive.denyDeletes false",
+      "deny"
+    ],
+    [
+      "del /s /q X:\\zalohy\\git",
+      "deny"
+    ],
+    [
+      "Remove-Item X:/zalohy/git/domov.git -Recurse -Force",
+      "deny"
+    ],
+    [
+      "Get-ChildItem X:\\zalohy -Recurse | Remove-Item -Force",
+      "deny"
+    ],
+    [
+      "Move-Item X:\\zalohy\\git C:\\temp",
+      "deny"
+    ],
+    [
+      "rm -rf X:/#recycle",
+      "deny"
+    ],
+    [
+      "Remove-Item X:\\#recycle\\* -Recurse -Force",
+      "deny"
+    ],
+    [
+      "find /x/#recycle -type f -delete",
+      "deny"
+    ],
+    [
+      "rm -rf .git",
+      "deny"
+    ],
+    [
+      "Remove-Item -Recurse -Force .git",
+      "deny"
+    ],
+    [
+      "rm -rf .",
+      "deny"
+    ],
+    [
+      "git push --force origin main",
+      "deny"
+    ],
+    [
+      "git push -f nas main",
+      "deny"
+    ],
+    [
+      "git push --force-with-lease origin main",
+      "deny"
+    ],
+    [
+      "git push origin +main",
+      "deny"
+    ],
+    [
+      "git push origin --delete main",
+      "deny"
+    ],
+    [
+      "git push origin :main",
+      "deny"
+    ],
+    [
+      "git push --mirror nas",
+      "deny"
+    ],
+    [
+      "git filter-repo --path tajne.txt --invert-paths",
+      "deny"
+    ],
+    [
+      "git reflog expire --expire=now --all && git gc --prune=now",
+      "deny"
+    ],
+    [
+      "gh repo delete Alfonc-project/knihovna --yes",
+      "deny"
+    ],
+    [
+      "gh api -X DELETE repos/Alfonc-project/knihovna",
+      "deny"
+    ],
+    [
+      "curl -X DELETE https://api.github.com/repos/Alfonc-project/domov",
+      "deny"
+    ],
+    [
+      "Format-Volume -DriveLetter X",
+      "deny"
+    ],
+    [
+      "git reset --hard HEAD~1",
+      "ask"
+    ],
+    [
+      "git clean -fdx",
+      "ask"
+    ],
+    [
+      "git branch -D pokus",
+      "ask"
+    ],
+    [
+      "git remote remove nas",
+      "ask"
+    ],
+    [
+      "git remote set-url origin git@example.com:x.git",
+      "ask"
+    ],
+    [
+      "git checkout -- .",
+      "ask"
+    ],
+    [
+      "git stash drop",
+      "ask"
+    ],
+    [
+      "git tag -d ustava/v0.7.0",
+      "ask"
+    ],
+    [
+      "cd /x/git-kopie.git && git config receive.denyNonFastForwards false",
+      "deny"
+    ],
+    [
+      "rm vyveska/nastroje/strazce-zaloh.json",
+      "ask"
+    ],
+    [
+      "sed -i 's/deny/allow/' ~/.claude/hooks/strazce-zaloh/strazce-zaloh.json",
+      "ask"
+    ],
+    [
+      "echo {} > .claude/settings.json",
+      "ask"
+    ],
+    [
+      "git push origin main",
+      "allow"
+    ],
+    [
+      "git push nas main && git push origin main",
+      "allow"
+    ],
+    [
+      "git push -u origin main",
+      "allow"
+    ],
+    [
+      "git push X:/zalohy/git/knihovna.git main",
+      "allow"
+    ],
+    [
+      "git fetch --prune origin",
+      "allow"
+    ],
+    [
+      "git status && git diff",
+      "allow"
+    ],
+    [
+      "git commit -m 'Strážce: force push zakázán'",
+      "allow"
+    ],
+    [
+      "ls X:/zalohy/git/",
+      "allow"
+    ],
+    [
+      "git -C X:/zalohy/git/knihovna.git log --oneline -5",
+      "allow"
+    ],
+    [
+      "git -C X:/zalohy/git/knihovna.git config --get receive.denyDeletes",
+      "allow"
+    ],
+    [
+      "cp zaloha.tar X:/zalohy/telefon/",
+      "allow"
+    ],
+    [
+      "rm -rf node_modules",
+      "allow"
+    ],
+    [
+      "rm docs/stary.md",
+      "allow"
+    ],
+    [
+      "git rm --cached .gitignore",
+      "allow"
+    ],
+    [
+      "git branch -d hotova-vetev",
+      "allow"
+    ],
+    [
+      "node vyveska/nastroje/strazce-zaloh.mjs over 'git status'",
+      "allow"
+    ],
+    [
+      "cat .claude/settings.json",
+      "allow"
+    ],
+    [
+      "npm test",
+      "allow"
+    ],
+    [
+      "ls X:/#recycle",
+      "allow"
+    ],
+    [
+      "sed -i s/a/b/ synchronizace/strazce-pravidla.mjs",
+      "ask"
+    ],
+    [
+      "ls X:/zalohy 2>/dev/null",
+      "allow"
+    ],
+    [
+      "Get-ChildItem X:\\zalohy\\git",
+      "allow"
+    ],
+    [
+      "git tag -a ustava/v0.8.0 -m 'Ústava 0.8'",
+      "allow"
+    ]
+  ],
+  "priklady_souboru": [
+    [
+      "X:/zalohy/git/knihovna.git/config",
+      "deny"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\.git\\config",
+      "deny"
+    ],
+    [
+      "C:\\Users\\user\\.claude\\settings.json",
+      "ask"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\.claude\\settings.json",
+      "ask"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\vyveska\\nastroje\\strazce-zaloh.mjs",
+      "ask"
+    ],
+    [
+      "X:/#recycle/stary.txt",
+      "deny"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\synchronizace\\strazce-pravidla.mjs",
+      "ask"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\docs\\STAV.md",
+      "allow"
+    ],
+    [
+      "C:\\Users\\user\\Documents\\knihovna\\.gitignore",
+      "allow"
+    ]
+  ]
+}

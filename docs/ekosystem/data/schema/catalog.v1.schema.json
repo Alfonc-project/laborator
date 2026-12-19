@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/catalog.v1",
+ "title": "catalog",
+ "description": "Katalog ekosystému (přehledová tabulka).",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "catalog"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "group",
+     "name",
+     "kind",
+     "maturity",
+     "where",
+     "links"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "group": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "maturity": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "links": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

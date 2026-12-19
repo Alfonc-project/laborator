@@ -1,0 +1,103 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/document_annotation.v1",
+ "title": "document_annotation",
+ "description": "Událost k dokumentu (štítek, popis, poznámka, stažení); append-only proud JSONL, jeden řádek = jedna událost. Kandidát K32, Čítárna §4.2. Klíč dokumentu: stálé číslo lístku card, jinak místo + otisk.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "id",
+  "at",
+  "by",
+  "by_id",
+  "doc",
+  "action",
+  "value",
+  "retracts"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "document_annotation"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^A-[A-Za-z0-9_-]+$",
+   "description": "jednoznačné v rámci proudu; předpona autora (Knihovna A-k-…)"
+  },
+  "at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "by": {
+   "type": "string",
+   "description": "jméno autora (principal, nebo session Claude Code)"
+  },
+  "by_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "veřejné id principalu Domova (p_…); null u autorů mimo Domov"
+  },
+  "doc": {
+   "type": "object",
+   "required": [
+    "location",
+    "sha256"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "card": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^L-[0-9]{5}$"
+    },
+    "location": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "section": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "action": {
+   "enum": [
+    "tag_add",
+    "tag_remove",
+    "note",
+    "summary",
+    "retract"
+   ]
+  },
+  "value": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "štítek, text poznámky nebo popisu; null u retract"
+  },
+  "retracts": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "id stahované události (jen u retract)"
+  }
+ }
+}

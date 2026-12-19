@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/common.defs.schema.json",
+  "title": "CommonDefs",
+  "description": "Stavební kameny kanonických tvarů Ústavy: čas (§4), tier (§6), status health (§4.4), relativní cesta (§3), jména (§5). Jen to, co definuje Ústava — kandidátské tvary projektů sem nepatří (Ústava §8).",
+  "$defs": {
+    "timestamp": {
+      "description": "ISO 8601 UTC se sufixem Z (Ústava §4, v0.2). Zlomky sekund jsou povolené, jiné časové pásmo ne. Záměrně string bez format: date-time, aby generované typy (Python, Dart) nepřeváděly čas na objekt s jiným zápisem pásma.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$"
+    },
+    "tier": {
+      "description": "Tier principalu 0–4 (Ústava §6): 0 pozorovatel, 1 uživatel, 2 operátor, 3 správce, 4 admin.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "health_status": {
+      "description": "Ústava §4.4: ok = není známa degradace (NE ověřeně zdravý), degraded = známé omezení, down = neplní funkci.",
+      "type": "string",
+      "enum": [
+        "ok",
+        "degraded",
+        "down"
+      ]
+    },
+    "relative_path": {
+      "description": "Cesta relativní ke kořeni projektu, POSIX tvar (Ústava §3). Ne absolutní, bez '..'.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+    },
+    "dotted_name": {
+      "description": "Jméno ve tvaru noun.verb / noun.noun.verb (Ústava §5), malými písmeny.",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+    },
+    "identifier": {
+      "description": "Kanonické id (projekt, komponenta): malá písmena, číslice, podtržítko, pomlčka.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "nullable_timestamp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "component": {
+      "title": "Component",
+      "description": "Komponenta projektu v deskriptoru v3 (Ústava v0.7 §3): id + on_demand (true = smí záměrně neběžet, bez čerstvého health je nečinná, ne down, §4.4).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "on_demand"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "on_demand": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,447 @@
+{
+ "type": "catalog",
+ "schema_version": 1,
+ "source": "knihovna",
+ "items": [
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "descriptor v3",
+   "kind": "tvar",
+   "maturity": "standard (v0.7)",
+   "where": "Domov v3 (E4 2026-10-23), Edo v1",
+   "links": "Ústava §3"
+  },
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "health v2",
+   "kind": "tvar",
+   "maturity": "standard",
+   "where": "Domov ✓, Edo v1",
+   "links": "Ústava §4.4"
+  },
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "metric v1",
+   "kind": "tvar",
+   "maturity": "standard",
+   "where": "Domov",
+   "links": "§4.1"
+  },
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "event v1",
+   "kind": "tvar",
+   "maturity": "standard",
+   "where": "Domov",
+   "links": "§4.2"
+  },
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "notification v1",
+   "kind": "tvar",
+   "maturity": "standard (nikdo zatím nevydává)",
+   "where": "—",
+   "links": "§4.3, K11"
+  },
+  {
+   "group": "Kanonické tvary Ústavy",
+   "name": "llm_usage v2",
+   "kind": "tvar",
+   "maturity": "standard",
+   "where": "Edo",
+   "links": "§4.5"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "command v1",
+   "kind": "tvar",
+   "maturity": "návrh — tvar schválen Adamem 2026-10-22, kód v Domově F2.5",
+   "where": "Domov F2.5",
+   "links": "K25"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "layout v2",
+   "kind": "tvar",
+   "maturity": "návrh — tvar schválen Adamem 2026-10-22, kód v Domově F2.5",
+   "where": "Domov F2.5 (v1 v kódu)",
+   "links": "K9"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "capabilities v1",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "K4"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "storage_volume v1",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "K8"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "design_profile v1",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "K10"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "principal v1",
+   "kind": "tvar",
+   "maturity": "1 projekt (Edo má vlastní CRM s tiery)",
+   "where": "Domov",
+   "links": "K5"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "auth_policy, trusted_device, device, invite v1",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "K6, K7"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "session v1",
+   "kind": "tvar",
+   "maturity": "1 projekt (F2.6, 2026-10-23)",
+   "where": "Domov",
+   "links": "K28"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "document v1 (hlavička dokumentu)",
+   "kind": "tvar",
+   "maturity": "standard (řád)",
+   "where": "Knihovna",
+   "links": "K18"
+  },
+  {
+   "group": "Kandidátské tvary",
+   "name": "vyveska_manifest v1",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Knihovna",
+   "links": "—"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Zapisovač health per komponenta",
+   "kind": "modul",
+   "maturity": "1 projekt (Edo má vlastní v1)",
+   "where": "Domov",
+   "links": "Ústava §4.4"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Proudy JSONL po dnech a komponentách",
+   "kind": "modul",
+   "maturity": "1 projekt; rozložení je od v0.7 standard (Ústava §4.7)",
+   "where": "Domov",
+   "links": "Ústava §4.7"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Běh komponenty (tik, heartbeat, degradace)",
+   "kind": "vzor",
+   "maturity": "1 projekt (Edo podobně)",
+   "where": "Domov",
+   "links": "SPOLECNE_PRVKY B"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Úložiště se značkou a limitem",
+   "kind": "vzor",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "—"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "SQLite WAL + migrace user_version",
+   "kind": "vzor",
+   "maturity": "převzato (Edo i Domov SQLite WAL)",
+   "where": "Domov, Edo",
+   "links": "ZAZNAMY_A_PAMET §3"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Registr příkazů + prepare → confirm",
+   "kind": "vzor",
+   "maturity": "návrh (Domov F2.5)",
+   "where": "Domov",
+   "links": "K25, Ústava §6"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "LLM klient a router (fallback, breaker, klasifikace chyb)",
+   "kind": "modul",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "S4"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Fronta úkolů s odklady a závislostmi",
+   "kind": "vzor",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "K12"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Counter tichých degradací",
+   "kind": "vzor",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "P6"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Deníky JSONL + Zkušenost + DEPRECATED",
+   "kind": "vzor",
+   "maturity": "pozastaveno (laboratoř z něj vyjde)",
+   "where": "Edo",
+   "links": "ZAZNAMY_A_PAMET"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Klíče místo dat (velký obsah odkazem)",
+   "kind": "vzor",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "K23"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Jádro + wrapper",
+   "kind": "vzor",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "—"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Adaptivní odesílání do Telegramu",
+   "kind": "vzor",
+   "maturity": "pozastaveno",
+   "where": "Edo",
+   "links": "SPOLECNE_PRVKY §4a"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Shell (dlaždice z dat, úsudek „down\" u konzumenta)",
+   "kind": "modul",
+   "maturity": "1 projekt (pro OKO)",
+   "where": "Domov",
+   "links": "K9, K10"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Klíč zařízení (Android Keystore / Windows)",
+   "kind": "modul",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "—"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Harness laboratoře (švy s fake implementací)",
+   "kind": "vzor",
+   "maturity": "1 projekt",
+   "where": "Knihovna laborator/",
+   "links": "K4"
+  },
+  {
+   "group": "Vzory a moduly v kódu",
+   "name": "Znalosti laboratoře (lab_finding v1, vzor Edova zkušenost)",
+   "kind": "tvar",
+   "maturity": "1 projekt (zatím prázdné)",
+   "where": "Knihovna laborator/",
+   "links": "K4"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "JSON Schema kanonických tvarů (common)",
+   "kind": "tvar",
+   "maturity": "standard (vývěska common/)",
+   "where": "Knihovna (z Domova); Domov ho zpět převzal z vývěsky (E4)",
+   "links": "ADR 0003"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "JSON Schema → typy Python + Dart",
+   "kind": "nástroj",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "common"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Testy schémat proti ukázkám z Ústavy (Node + ajv)",
+   "kind": "postup",
+   "maturity": "převzato (Domov Python → Knihovna Node)",
+   "where": "Domov, Knihovna",
+   "links": "ADR 0003"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Testy proti ukázkám přímo z textu Ústavy",
+   "kind": "postup",
+   "maturity": "1 projekt",
+   "where": "Domov",
+   "links": "P15"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Kroky na strojích jako skript + jeden řádek",
+   "kind": "postup",
+   "maturity": "standard (základ)",
+   "where": "Domov → všichni",
+   "links": "CLAUDE_ZAKLAD §5"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Kandidáti Ústavy (nedolepovat lokálně)",
+   "kind": "postup",
+   "maturity": "standard (základ)",
+   "where": "Domov → všichni",
+   "links": "S16, K21"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Řád dokumentace, hlavičky, profil, poznámky Adama",
+   "kind": "postup",
+   "maturity": "standard (řád)",
+   "where": "Knihovna",
+   "links": "K18–K20"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Vývěska: manifest + stažení s ověřením",
+   "kind": "nástroj",
+   "maturity": "1 projekt",
+   "where": "Knihovna",
+   "links": "ADR 0001, 0002"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Standard záloh (GitHub + NAS)",
+   "kind": "postup",
+   "maturity": "standard (základ)",
+   "where": "všichni",
+   "links": "CLAUDE_ZAKLAD §5"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Role, ne stroje; přístup a sdílení podle rolí",
+   "kind": "postup",
+   "maturity": "1 projekt (zásada Adama 2026-10-23)",
+   "where": "Domov",
+   "links": "K29, K30"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Inventura dokumentů (otisky, kopie, verze napříč zdroji)",
+   "kind": "nástroj",
+   "maturity": "1 projekt",
+   "where": "Knihovna",
+   "links": "K1"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Kartotéka: rejstřík, hledání, přehled naživo",
+   "kind": "nástroj",
+   "maturity": "1 projekt",
+   "where": "Knihovna",
+   "links": "ADR 0004, K26"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Nástěnka práce (kdo z sessions co dělá)",
+   "kind": "nástroj",
+   "maturity": "1 projekt, ve vývěsce pro všechny",
+   "where": "Knihovna",
+   "links": "K27, V0013"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Zprávy mezi projekty a sessions (message v1, hooky na startu i za běhu, pojistky proti zacyklení, skill)",
+   "kind": "nástroj + tvar",
+   "maturity": "1 projekt, ve vývěsce pro všechny",
+   "where": "Knihovna",
+   "links": "K35, V0014, V0016"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Strážce záloh (hook, pravidla jako data) + ochrana záloh ve třech vrstvách",
+   "kind": "nástroj + postup",
+   "maturity": "1 projekt, ve vývěsce pro všechny",
+   "where": "Knihovna",
+   "links": "V0015"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Ověřování záloh (backup_audit v1; týdně noční snímek; backup.verified / backup.verify_failed, verify v profilu, alert_policy backup_verify) — Pi ověřuje i zálohy ostatních projektů",
+   "kind": "postup + tvar",
+   "maturity": "1 projekt (Domov, na Pi běží od 2026-12-01: 14 cílů v config/backup_audit.json, první běh vše v pořádku; nový cíl = řádek Domovu)",
+   "where": "Domov",
+   "links": "kandidát backup_audit v1 Domova, úkol M-54d838e18760"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Výdej dat projektu (JSON + schéma + INDEX)",
+   "kind": "tvar",
+   "maturity": "1 projekt",
+   "where": "Knihovna vyveska/data/",
+   "links": "K31"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Balík Čítárny: oddíly, odkazy, texty, slovník štítků (kartoteka_tags v2)",
+   "kind": "tvar",
+   "maturity": "převzato (Knihovna vydává, Domov Č2–Č4c čte)",
+   "where": "Knihovna kartoteka/vydej/ → Domov",
+   "links": "K31, Čítárna"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "document_annotation v1 (štítky a poznámky jako proud)",
+   "kind": "tvar",
+   "maturity": "převzato (Domov drží a zrcadlí, Knihovna čte)",
+   "where": "Domov stav/citarna/, NAS X:/pracovni/citarna/",
+   "links": "K32"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "collection v1 (oblíbené a sbírky napříč typy)",
+   "kind": "tvar",
+   "maturity": "1 projekt (Domov Č5, schváleno 2026-10-24)",
+   "where": "Domov schema/collection.v1.schema.json",
+   "links": "K33"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "machine v1 (registr strojů: role, identita, adresy podle priority)",
+   "kind": "tvar + data",
+   "maturity": "1 projekt (Domov F2b.1, 2026-10-24)",
+   "where": "Domov schema/machine.v1.schema.json, výdej X:/pracovni/stroje/machines.json",
+   "links": "K34"
+  },
+  {
+   "group": "Nástroje a postupy",
+   "name": "Soukromý balík projektu (scope: private + owner = principal Domova)",
+   "kind": "vzor",
+   "maturity": "návrh (Knihovna Adel hotová, Domov Č7 čeká)",
+   "where": "Knihovna X:/pracovni/citarna/soukrome/",
+   "links": "K31, Čítárna §2a"
+  }
+ ]
+}

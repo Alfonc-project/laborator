@@ -1,0 +1,138 @@
+{
+ "type": "ecosystem_status",
+ "schema_version": 1,
+ "source": "knihovna",
+ "constitution": "0.7.0",
+ "descriptor": 3,
+ "projects": [
+  {
+   "id": "edo",
+   "state": "pozastaven",
+   "version": "0.18.0",
+   "last_commit": {
+    "hash": "9f8d96a",
+    "date": "2026-07-14",
+    "message": "health a deskriptor"
+   },
+   "descriptor_version": 1,
+   "components": [],
+   "constitution": "v0.5 (neshoduje se s žádným vydáním)",
+   "notice_board": "nestažena",
+   "profile": null,
+   "pending_notices": [
+    {
+     "number": "V0001",
+     "mandatory": false
+    },
+    {
+     "number": "V0002",
+     "mandatory": false
+    },
+    {
+     "number": "V0003",
+     "mandatory": false
+    },
+    {
+     "number": "V0004",
+     "mandatory": false
+    },
+    {
+     "number": "V0005",
+     "mandatory": false
+    },
+    {
+     "number": "V0006",
+     "mandatory": false
+    },
+    {
+     "number": "V0007",
+     "mandatory": false
+    },
+    {
+     "number": "V0008",
+     "mandatory": false
+    },
+    {
+     "number": "V0009",
+     "mandatory": false
+    },
+    {
+     "number": "V0010",
+     "mandatory": true
+    },
+    {
+     "number": "V0011",
+     "mandatory": false
+    },
+    {
+     "number": "V0012",
+     "mandatory": true
+    },
+    {
+     "number": "V0013",
+     "mandatory": false
+    },
+    {
+     "number": "V0014",
+     "mandatory": false
+    },
+    {
+     "number": "V0015",
+     "mandatory": true
+    },
+    {
+     "number": "V0016",
+     "mandatory": false
+    },
+    {
+     "number": "V0017",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "deskriptor v1 < v3",
+    "Ústava 0.5 < platná 0.7.0",
+    "vývěska nestažena",
+    "profil chybí",
+    "nepotvrzená povinná vyhláška"
+   ]
+  },
+  {
+   "id": "domov",
+   "state": "aktivni",
+   "version": "0.10.0",
+   "last_commit": {
+    "hash": "b37f124",
+    "date": "2026-12-05",
+    "message": "Nová ikona appek vydaná, dokumentace"
+   },
+   "descriptor_version": 3,
+   "components": [
+    "api",
+    "admin"
+   ],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "aktuální (stav/katalog starší)",
+   "profile": "ano",
+   "pending_notices": [],
+   "problems": []
+  },
+  {
+   "id": "knihovna",
+   "state": "aktivni",
+   "version": null,
+   "last_commit": {
+    "hash": "8b5cd0e",
+    "date": "2026-12-19",
+    "message": "Plán rozjezdu 0.3.0: výběr předplatných agentů (rešerše), jméno adel-4x, malé mini PC"
+   },
+   "descriptor_version": null,
+   "components": [],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "originál",
+   "profile": "ano",
+   "pending_notices": [],
+   "problems": []
+  }
+ ]
+}

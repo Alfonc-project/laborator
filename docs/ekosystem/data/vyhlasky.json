@@ -1,0 +1,228 @@
+{
+ "type": "notices",
+ "schema_version": 1,
+ "source": "knihovna",
+ "items": [
+  {
+   "number": "V0001",
+   "title": "Knihovna vystavuje Ústavu, stav ekosystému a řád dokumentace",
+   "severity": "doporuceni",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "ustava/v0.6.0",
+   "path": "vyveska/vyhlasky/V0001-knihovna-vystavuje-ustavu-a-stav.md"
+  },
+  {
+   "number": "V0002",
+   "title": "Řád dokumentace 0.1.0 schválen; Domov provede V0001 po F2",
+   "severity": "informace",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/rad-dokumentace/v0.1.0",
+   "path": "vyveska/vyhlasky/V0002-rad-dokumentace-schvalen.md"
+  },
+  {
+   "number": "V0003",
+   "title": "Poznámky Adama v každém projektu a společný základ pro Claude Code",
+   "severity": "doporuceni",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/rad-dokumentace/v0.2.0",
+   "path": "vyveska/vyhlasky/V0003-poznamky-adama-a-zaklad-pro-claude-code.md"
+  },
+  {
+   "number": "V0004",
+   "title": "Základ pro Claude Code 0.2.0: „Proč tak pracujeme\"; výzkum jako samostatný projekt",
+   "severity": "informace",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/claude-zaklad/v0.2.0",
+   "path": "vyveska/vyhlasky/V0004-proc-tak-pracujeme.md"
+  },
+  {
+   "number": "V0005",
+   "title": "Oprava V0004: laboratoř roste z potřeb projektů; „Proč a jak pracujeme\"",
+   "severity": "informace",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/claude-zaklad/v0.2.1",
+   "path": "vyveska/vyhlasky/V0005-laborator-roste-z-potreb-projektu.md"
+  },
+  {
+   "number": "V0006",
+   "title": "Edo zatím leží; jeden projekt učí druhý",
+   "severity": "informace",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/claude-zaklad/v0.2.2",
+   "path": "vyveska/vyhlasky/V0006-edo-lezi-projekty-se-uci-navzajem.md"
+  },
+  {
+   "number": "V0007",
+   "title": "Vrstvy záznamů a ruční pohledy",
+   "severity": "doporuceni",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/rad-dokumentace/v0.3.0",
+   "path": "vyveska/vyhlasky/V0007-vrstvy-zaznamu-a-rucni-pohledy.md"
+  },
+  {
+   "number": "V0008",
+   "title": "Katalog ekosystému: co se používá a odkud to brát",
+   "severity": "doporuceni",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/rad-dokumentace/v0.3.1",
+   "path": "vyveska/vyhlasky/V0008-katalog-ekosystemu.md"
+  },
+  {
+   "number": "V0009",
+   "title": "Kam ekosystém míří; Kompas z plánu stavby",
+   "severity": "informace",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "dokument/claude-zaklad/v0.2.5",
+   "path": "vyveska/vyhlasky/V0009-vize-ekosystemu-a-kompas.md"
+  },
+  {
+   "number": "V0010",
+   "title": "Ústava ekosystému v0.7 (BREAKING: deskriptor v3)",
+   "severity": "povinne",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "ustava/v0.7.0",
+   "path": "vyveska/vyhlasky/V0010-ustava-v0.7.md"
+  },
+  {
+   "number": "V0011",
+   "title": "`common` (JSON Schema kanonických tvarů) vydává Knihovna",
+   "severity": "doporuceni",
+   "applies_to": [
+    "edo",
+    "domov"
+   ],
+   "issued": "2026-10-22",
+   "deadline": null,
+   "relates_to": "common/v0.7.0",
+   "path": "vyveska/vyhlasky/V0011-common-ve-vyvesce.md"
+  },
+  {
+   "number": "V0012",
+   "title": "Nic s Google Diskem; cloud pro zálohy se teprve vybírá",
+   "severity": "povinne",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-10-23",
+   "deadline": null,
+   "relates_to": "S21",
+   "path": "vyveska/vyhlasky/V0012-zadny-google-disk.md"
+  },
+  {
+   "number": "V0013",
+   "title": "Nástěnka práce: sessions se hlásí, co dělají",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-10-23",
+   "deadline": null,
+   "relates_to": "K27",
+   "path": "vyveska/vyhlasky/V0013-nastenka-prace.md"
+  },
+  {
+   "number": "V0014",
+   "title": "Zprávy mezi projekty a sessions (hook, skill, schránka)",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-10-27",
+   "deadline": null,
+   "relates_to": "K35",
+   "path": "vyveska/vyhlasky/V0014-zpravy-mezi-projekty.md"
+  },
+  {
+   "number": "V0015",
+   "title": "Ochrana záloh: strážce záloh pro každou session",
+   "severity": "povinne",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-11-07",
+   "deadline": null,
+   "relates_to": null,
+   "path": "vyveska/vyhlasky/V0015-ochrana-zaloh.md"
+  },
+  {
+   "number": "V0016",
+   "title": "Zprávy za běhu session a pojistky proti zacyklení",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-11-08",
+   "deadline": null,
+   "relates_to": "K35",
+   "path": "vyveska/vyhlasky/V0016-zpravy-za-behu.md"
+  },
+  {
+   "number": "V0017",
+   "title": "Nástěnka a zprávy mají originál na Pi",
+   "severity": "povinne",
+   "applies_to": [
+    "domov",
+    "edo"
+   ],
+   "issued": "2026-11-30",
+   "deadline": null,
+   "relates_to": "K27, K35",
+   "path": "vyveska/vyhlasky/V0017-nastenka-a-zpravy-na-pi.md"
+  }
+ ]
+}

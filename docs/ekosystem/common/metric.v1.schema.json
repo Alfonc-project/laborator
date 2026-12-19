@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/metric.v1.schema.json",
+  "title": "Metric",
+  "description": "Bod časové řady, Ústava §4.1. Append-only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema_version", "metric", "value", "unit", "timestamp", "source", "tags"],
+  "properties": {
+    "type": { "const": "metric" },
+    "schema_version": { "const": 1 },
+    "metric": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$", "description": "Jméno metriky, např. cpu_usage." },
+    "value": { "type": ["number", "null"], "description": "null = měření selhalo nebo senzor chybí (pole se nevypouští)." },
+    "unit": { "type": "string", "minLength": 1 },
+    "timestamp": { "$ref": "common.defs.schema.json#/$defs/timestamp" },
+    "source": { "type": "string", "minLength": 1 },
+    "tags": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
+      "description": "Ploché štítky (projekt, zařízení, svazek…)."
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/ecosystem_status.v1",
+ "title": "ecosystem_status",
+ "description": "Stav projektů ekosystému podle kontroly Knihovny.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "constitution",
+  "descriptor",
+  "projects"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "ecosystem_status"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "constitution": {
+   "type": "string"
+  },
+  "descriptor": {
+   "type": "integer"
+  },
+  "projects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "state",
+     "version",
+     "last_commit",
+     "descriptor_version",
+     "components",
+     "constitution",
+     "notice_board",
+     "profile",
+     "pending_notices",
+     "problems"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_commit": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "hash",
+         "date",
+         "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "hash": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "message": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     },
+     "descriptor_version": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "components": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "constitution": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notice_board": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "profile": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "pending_notices": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "number",
+        "mandatory"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "number": {
+         "type": "string",
+         "pattern": "^V\\d{4}$"
+        },
+        "mandatory": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "problems": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

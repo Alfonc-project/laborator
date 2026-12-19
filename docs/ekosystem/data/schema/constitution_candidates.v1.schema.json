@@ -1,0 +1,71 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/constitution_candidates.v1",
+ "title": "constitution_candidates",
+ "description": "Kandidáti na změnu Ústavy ze všech projektů.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "constitution_candidates"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "withdrawn",
+     "title",
+     "origin",
+     "state",
+     "triage",
+     "bundle"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^K\\d+$"
+     },
+     "withdrawn": {
+      "type": "boolean"
+     },
+     "title": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "triage": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "bundle": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

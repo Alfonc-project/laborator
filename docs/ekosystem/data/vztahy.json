@@ -1,0 +1,676 @@
+{
+ "type": "relations",
+ "schema_version": 1,
+ "source": "knihovna",
+ "items": [
+  {
+   "id": "V-0001",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Ústava ekosystému: originál v Knihovně; Domov ji bere ze stažené vývěsky a přechází na v0.7 v kroku E4 (V0010, deskriptor v3)",
+   "state": "plati",
+   "sources": [
+    "knihovna:vyveska/USTAVA_EKOSYSTEMU.md",
+    "domov:docs/ekosystem/USTAVA_EKOSYSTEMU.md",
+    "knihovna:vyveska/vyhlasky/V0010-ustava-v0.7.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "ADR 0001, V0010",
+   "generated": false
+  },
+  {
+   "id": "V-0002",
+   "from": "knihovna",
+   "to": "edo",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Ústava ekosystému; Edo ctí v0.5 (pozastaven, dorovná po obnovení — S17)",
+   "state": "pozastaveno",
+   "sources": [
+    "knihovna:vyveska/USTAVA_EKOSYSTEMU.md",
+    "edo_dell:dokumenty/USTAVA_EKOSYSTEMU.md"
+   ],
+   "since": "2026-07-12",
+   "basis": "inventura §4, S17",
+   "generated": false
+  },
+  {
+   "id": "V-0003",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "prevzal",
+   "what": "Ústava v0.6 převzata z Domova jako originál (značka ustava/v0.6.0); od v0.7 ji vydává Knihovna",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/rozhodnuti/0001-verzovani-ekosystemu.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "ADR 0001",
+   "generated": false
+  },
+  {
+   "id": "V-0004",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "prevzal",
+   "what": "common: JSON Schema kanonických tvarů převzato z Domova, vydává se ve vývěsce (common/v0.7.0); Domov ho má brát z vývěsky (V0011)",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/rozhodnuti/0003-common-v-knihovne.md",
+    "domov:schema/README.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "ADR 0003, V0011",
+   "generated": false
+  },
+  {
+   "id": "V-0005",
+   "from": "domov",
+   "to": "knihovna",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Kandidáti tvarů Ústavy z praxe (capabilities, principal, invite, auth_policy, device, layout, design_profile, command, session…); Knihovna je třídí ve svých kandidátech",
+   "state": "plati",
+   "sources": [
+    "domov:docs/USTAVA_KANDIDATI.md",
+    "knihovna:ekosystem/USTAVA_KANDIDATI.md"
+   ],
+   "since": "2026-10-17",
+   "basis": "K4–K14, K25, K28",
+   "generated": false
+  },
+  {
+   "id": "V-0006",
+   "from": "domov",
+   "to": "oko",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Kanonické tvary ven: descriptor v2, health v2 per komponenta, metric, event (proudy JSONL) — čte je OKO a Knihovna",
+   "state": "plati",
+   "sources": [
+    "domov:docs/ARCHITEKTURA.md",
+    "knihovna:vyveska/KATALOG_EKOSYSTEMU.md"
+   ],
+   "since": "2026-10-17",
+   "basis": "Ústava §3, §4",
+   "generated": false
+  },
+  {
+   "id": "V-0007",
+   "from": "edo",
+   "to": "oko",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Kanonické tvary ven: llm_usage v2, health v1, deskriptor v1 (Edo 0.18.0)",
+   "state": "pozastaveno",
+   "sources": [
+    "edo_dell:CLAUDE.md",
+    "knihovna:vyveska/KATALOG_EKOSYSTEMU.md"
+   ],
+   "since": "2026-07-14",
+   "basis": "Ústava §4.5, katalog",
+   "generated": false
+  },
+  {
+   "id": "V-0008",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "pouziva",
+   "what": "Kontrola projektu: Knihovna čte deskriptor, kopii Ústavy, profil, kandidáty a CLAUDE.md Domova z NAS (jen čte)",
+   "state": "plati",
+   "sources": [
+    "knihovna:CLAUDE.md",
+    "knihovna:vyveska/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "K3.2",
+   "generated": false
+  },
+  {
+   "id": "V-0009",
+   "from": "knihovna",
+   "to": "edo",
+   "level": "hranice",
+   "direction": "pouziva",
+   "what": "Kontrola projektu: Knihovna čte Eda na Dellu přes ssh (jen čte)",
+   "state": "plati",
+   "sources": [
+    "knihovna:CLAUDE.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "K3.2",
+   "generated": false
+  },
+  {
+   "id": "V-0010",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "ceka_na",
+   "what": "Profil Domova a stažená vývěska (potvrzení vyhlášek V0001–V0013) — K3.3 a K3.5 čekají na Domov po F2",
+   "state": "ceka",
+   "sources": [
+    "knihovna:ekosystem/PODKLAD_DOMOV_PO_F2.md",
+    "knihovna:docs/STAV.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "K3.3, K3.5",
+   "generated": false
+  },
+  {
+   "id": "V-0011",
+   "from": "knihovna",
+   "to": "vse",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Vývěska: řád dokumentace, CLAUDE_ZAKLAD (0.2.7), šablony, vyhlášky, manifest a nástroje (stažení, nástěnka)",
+   "state": "plati",
+   "sources": [
+    "knihovna:vyveska/README.md",
+    "knihovna:vyveska/RAD_DOKUMENTACE.md",
+    "knihovna:vyveska/CLAUDE_ZAKLAD.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "ADR 0002",
+   "generated": false
+  },
+  {
+   "id": "V-0012",
+   "from": "domov",
+   "to": "edo",
+   "level": "vzory",
+   "direction": "prevzal",
+   "what": "SQLite WAL + migrace přes user_version (Edo i Domov)",
+   "state": "plati",
+   "sources": [
+    "knihovna:vyveska/KATALOG_EKOSYSTEMU.md",
+    "knihovna:ekosystem/ZAZNAMY_A_PAMET.md"
+   ],
+   "since": "2026-10-17",
+   "basis": "katalog",
+   "generated": false
+  },
+  {
+   "id": "V-0013",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "vzory",
+   "direction": "prevzal",
+   "what": "Testy schémat proti ukázkám z Ústavy (Domov Python → Knihovna Node + ajv)",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/rozhodnuti/0003-common-v-knihovne.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "ADR 0003",
+   "generated": false
+  },
+  {
+   "id": "V-0014",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "vzory",
+   "direction": "prevzal",
+   "what": "Způsob dokumentace: kandidáti Ústavy, PRO_OKO.md, deník, „nedolepovat lokálně\" (z Domova do Knihovny a odtud všem)",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
+    "knihovna:docs/PRO_OKO.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "P21",
+   "generated": false
+  },
+  {
+   "id": "V-0015",
+   "from": "knihovna",
+   "to": "edo",
+   "level": "vzory",
+   "direction": "prevzal",
+   "what": "Laboratoř: SPEC dekompozice a harness z artefaktu Eda/Knihovny; znalosti lab_finding podle Edovy zkušenosti",
+   "state": "plati",
+   "sources": [
+    "knihovna:laborator/README.md",
+    "knihovna:laborator/dekompozice/SPEC_laborator_dekompozice.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "K4.1–K4.3",
+   "generated": false
+  },
+  {
+   "id": "V-0016",
+   "from": "domov",
+   "to": "oko",
+   "level": "vzory",
+   "direction": "uci",
+   "what": "Domov je první reálná stavba OKO: shell (dlaždice z dat), layout, design_profile, registr příkazů prepare → confirm, tiery",
+   "state": "plati",
+   "sources": [
+    "domov:docs/PRO_OKO.md",
+    "domov:docs/rozhodnuti/0013-registr-prikazu.md"
+   ],
+   "since": "2026-10-18",
+   "basis": "katalog, K9, K10, K25",
+   "generated": false
+  },
+  {
+   "id": "V-0017",
+   "from": "domov",
+   "to": "oko",
+   "level": "vzory",
+   "direction": "prevzal",
+   "what": "Zadání OKO (zmrazené v0.1–v0.2) realizuje Domov; realita OKO vzniká v Domově",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/INVENTURA_DOKUMENTU.md",
+    "domov:docs/PRO_OKO.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "inventura §5, Adam 2026-10-22",
+   "generated": false
+  },
+  {
+   "id": "V-0018",
+   "from": "edo",
+   "to": "vse",
+   "level": "vzory",
+   "direction": "uci",
+   "what": "LLM klient a router (fallback, breaker, klasifikace chyb), fronta úkolů s odklady, counter tichých degradací — čekají na převzetí",
+   "state": "pozastaveno",
+   "sources": [
+    "knihovna:vyveska/KATALOG_EKOSYSTEMU.md",
+    "knihovna:ekosystem/SPOLECNE_PRVKY.md"
+   ],
+   "since": "2026-07-14",
+   "basis": "katalog",
+   "generated": false
+  },
+  {
+   "id": "V-0019",
+   "from": "edo",
+   "to": "vse",
+   "level": "principy",
+   "direction": "uci",
+   "what": "Principy z Filozofie a Bezpečnosti Eda: paměť = identita, samopopisnost, vratnost, sebepřehled, tichá degradace, lešení ne klec (P1–P12, P20)",
+   "state": "plati",
+   "sources": [
+    "edo_dell:dokumenty/EDO_FILOZOFIE.md",
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md"
+   ],
+   "since": "2026-06-15",
+   "basis": "FILOZOFIE §2",
+   "generated": false
+  },
+  {
+   "id": "V-0020",
+   "from": "vyzkum",
+   "to": "vse",
+   "level": "principy",
+   "direction": "uci",
+   "what": "Principy z Teorie informačního pole: struktura z omezení, kotva, soudržnost není důkaz, nálezy stárnou, vynalézej skoupě, fikce dává tvar ne směr (P14–P19)",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md"
+   ],
+   "since": "2026-08-30",
+   "basis": "FILOZOFIE §2",
+   "generated": false
+  },
+  {
+   "id": "V-0021",
+   "from": "knihovna",
+   "to": "vse",
+   "level": "principy",
+   "direction": "vystavuje",
+   "what": "Principy v CLAUDE_ZAKLAD §8 a Kompas (jeden rozdělaný krok, P22), vize univerzálního ekosystému (P23), jeden projekt učí druhý (P21)",
+   "state": "plati",
+   "sources": [
+    "knihovna:vyveska/CLAUDE_ZAKLAD.md",
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "V0005, V0006, V0009",
+   "generated": false
+  },
+  {
+   "id": "V-0022",
+   "from": "domov",
+   "to": "vse",
+   "level": "provoz",
+   "direction": "uci",
+   "what": "Role, ne stroje: role podle capabilities, přesunutelné; přístup a sdílení úložišť z rolí, ne z IP (první ruční instance: tabulka role → stroj)",
+   "state": "plati",
+   "sources": [
+    "domov:docs/NAVRH_DOMOV.md",
+    "domov:docs/postupy/06-sit-a-nas.md",
+    "knihovna:ekosystem/USTAVA_KANDIDATI.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "Adam 2026-10-23, K29, K30",
+   "generated": false
+  },
+  {
+   "id": "V-0023",
+   "from": "domov",
+   "to": "edo",
+   "level": "provoz",
+   "direction": "sdili",
+   "what": "Dell (.173): Edo (~/edo_companion) i Domov (~/domov, api :8080, stavba appek); role OKO / vývoj",
+   "state": "plati",
+   "sources": [
+    "domov:docs/STAV.md",
+    "domov:docs/postupy/06-sit-a-nas.md"
+   ],
+   "since": "2026-10-17",
+   "basis": "Domov STAV, postup 06",
+   "generated": false
+  },
+  {
+   "id": "V-0024",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "provoz",
+   "direction": "pouziva",
+   "what": "Nástěnka práce: zrcadlo na Pi (server Domova) pro výpadek NAS; stroje bez NAS se připojí přes Domov API jako agenti (session v1)",
+   "state": "plati",
+   "sources": [
+    "knihovna:vyveska/CLAUDE_ZAKLAD.md",
+    "knihovna:docs/PRO_OKO.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "K27, K28, V0013",
+   "generated": false
+  },
+  {
+   "id": "V-0025",
+   "from": "oko",
+   "to": "domov",
+   "level": "provoz",
+   "direction": "ceka_na",
+   "what": "OKO poběží jako role na kterémkoli dost silném stroji a bude generovat ACL, firewall a sdílení z registru zařízení, rolí a servisních účtů Domova",
+   "state": "ceka",
+   "sources": [
+    "knihovna:docs/PRO_OKO.md",
+    "domov:docs/NAVRH_DOMOV.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "PRO_OKO §19, K29",
+   "generated": false
+  },
+  {
+   "id": "V-0026",
+   "from": "vyzkum",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "pouziva",
+   "what": "Výzkum (Teorie informačního pole) je samostatný projekt a využívá laboratoř Knihovny jako sadu nástrojů a technik",
+   "state": "ceka",
+   "sources": [
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
+    "knihovna:laborator/README.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "V0005, FILOZOFIE §4",
+   "generated": false
+  },
+  {
+   "id": "V-0027",
+   "from": "adel",
+   "to": "vyzkum",
+   "level": "dilo",
+   "direction": "pouziva",
+   "what": "Kánon světa Adel odkazuje na pojmy Teorie informačního pole (Teorie zachovává §1–12 kvůli odkazům z Kánonu)",
+   "state": "plati",
+   "sources": [
+    "artefakty:2026-10-22 velka zaloha z telefonu/Další dokumenty/TEORIE_informacniho_pole_pracovni_shrnuti_rozsireni_4.md"
+   ],
+   "since": "2026-07-24",
+   "basis": "Teze verze 2 §0",
+   "generated": false
+  },
+  {
+   "id": "V-0028",
+   "from": "knihovna",
+   "to": "adel",
+   "level": "dilo",
+   "direction": "pouziva",
+   "what": "Kartotéka eviduje dílo Adel; obsah jen v místní SQLite, hledá se jen na pokyn Adama",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/rozhodnuti/0004-rejstrik-dokumentace.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "ADR 0004 bod 4",
+   "generated": false
+  },
+  {
+   "id": "V-0029",
+   "from": "edo",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "uci",
+   "what": "Tradice „od Clauda pro Clauda\" (úvahy Claude) pokračuje v Knihovně",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/UVAHY_CLAUDE.md"
+   ],
+   "since": "2026-10-22",
+   "basis": "CLAUDE.md §8",
+   "generated": false
+  },
+  {
+   "id": "V-0030",
+   "from": "knihovna",
+   "to": "edo",
+   "level": "vzory",
+   "direction": "ceka_na",
+   "what": "Univerzální řadič AI klientů a providerů vyroste z Edova LLM klienta a routeru (registr providerů jako data, oddělený od klíčů); výzkum v laboratoři",
+   "state": "ceka",
+   "sources": [
+    "knihovna:ekosystem/SEMINKO_NAVRH.md",
+    "knihovna:vyveska/KATALOG_EKOSYSTEMU.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "Adam 2026-10-23, S4, S13",
+   "generated": false
+  },
+  {
+   "id": "V-0031",
+   "from": "edo",
+   "to": "knihovna",
+   "level": "principy",
+   "direction": "uci",
+   "what": "Semínko (malé nedotknutelné dno, hloupý kód, vše ostatní roste nad ním) → semínko ekosystému",
+   "state": "plati",
+   "sources": [
+    "edo_dell:dokumenty/EDO_BEZPECNOST_SEBEMODIFIKACE_A_OBNOVY.md",
+    "knihovna:ekosystem/SEMINKO_NAVRH.md"
+   ],
+   "since": "2026-06-19",
+   "basis": "EDO_BEZPECNOST §5, §12",
+   "generated": false
+  },
+  {
+   "id": "V-0032",
+   "from": "oko",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "pouziva",
+   "what": "OKO jako zkušebna semínka a univerzálního řadiče (testy v laboratoři)",
+   "state": "ceka",
+   "sources": [
+    "knihovna:docs/PRO_OKO.md",
+    "knihovna:ekosystem/SEMINKO_NAVRH.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "Adam 2026-10-23",
+   "generated": false
+  },
+  {
+   "id": "V-0033",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "hranice",
+   "direction": "vystavuje",
+   "what": "Výdej dat Knihovny (vyveska/data/) pro zobrazení v appce Domova (záložka Knihovna v Domov Admin); podklad předán ke stavbě",
+   "state": "ceka",
+   "sources": [
+    "knihovna:vyveska/data/README.md",
+    "knihovna:ekosystem/PODKLAD_DOMOV_ZOBRAZENI_KNIHOVNY.md"
+   ],
+   "since": "2026-10-23",
+   "basis": "Adam 2026-10-23, K31",
+   "generated": false
+  },
+  {
+   "id": "V-0034",
+   "from": "oko",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "pouziva",
+   "what": "Kontext na vyžádání jako první projekt laboratoře, spouští se až s OKO (kontrola nad během), oddělený účet Claude Code",
+   "state": "ceka",
+   "sources": [
+    "knihovna:ekosystem/KONTEXT_NAVRH.md",
+    "knihovna:ekosystem/LABORATOR_NAVRH.md"
+   ],
+   "since": "2026-10-30",
+   "basis": "Adam 2026-10-30",
+   "generated": false
+  },
+  {
+   "id": "G-knihovna-domov",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "38 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:CLAUDE.md",
+    "knihovna:docs/DENIK.md",
+    "knihovna:docs/PRO_OKO.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-domov-knihovna",
+   "from": "domov",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "35 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "domov:CLAUDE.md",
+    "domov:docs/DENIK.md",
+    "domov:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-edo",
+   "from": "knihovna",
+   "to": "edo",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "28 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/DENIK.md",
+    "knihovna:docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+    "knihovna:docs/UVAHY_CLAUDE.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-domov-oko",
+   "from": "domov",
+   "to": "oko",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "10 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "domov:docs/STAV_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-oko",
+   "from": "knihovna",
+   "to": "oko",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "3 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
+    "knihovna:ekosystem/INVENTURA_DOKUMENTU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-vyzkum",
+   "from": "knihovna",
+   "to": "vyzkum",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "2 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/UVAHY_CLAUDE.md",
+    "knihovna:ekosystem/INVENTURA_DOKUMENTU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-adel",
+   "from": "knihovna",
+   "to": "adel",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "2 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
+    "knihovna:ekosystem/INVENTURA_DOKUMENTU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-edo-knihovna",
+   "from": "edo",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "edo_dell:dokumenty/USTAVA_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "type": "library_index",
+ "schema_version": 1,
+ "source": "knihovna",
+ "datasets": [
+  {
+   "path": "stav.json",
+   "type": "ecosystem_status",
+   "schema_version": 1,
+   "items": 3,
+   "sha256": "35e8f67b6193ab83259360db991747b112c42ffe1d2769cf3f0d4693bec0e8d0"
+  },
+  {
+   "path": "vyhlasky.json",
+   "type": "notices",
+   "schema_version": 1,
+   "items": 17,
+   "sha256": "a87e30f26901a845e393a9ef0bb417a65a1a16371b81a0ed248e72427324c7bb"
+  },
+  {
+   "path": "katalog.json",
+   "type": "catalog",
+   "schema_version": 1,
+   "items": 55,
+   "sha256": "69ef7bf58974098b513c7d30338d986fde34743aa48018874439d63c8c4b67cb"
+  },
+  {
+   "path": "kandidati.json",
+   "type": "constitution_candidates",
+   "schema_version": 1,
+   "items": 36,
+   "sha256": "f9ceca2e12e8e03ffb42c9d1a6702de0925ad917658db770da2047d2b73deead"
+  },
+  {
+   "path": "vztahy.json",
+   "type": "relations",
+   "schema_version": 1,
+   "items": 42,
+   "sha256": "9dee130721f3f642c9eff84036da1e1d73813ca96266e9d29c2003a40028fc02"
+  },
+  {
+   "path": "kartoteka.json",
+   "type": "kartoteka",
+   "schema_version": 2,
+   "items": 373,
+   "sha256": "b8f8ffc1dc217d1f2649883985f71f95c145e91ba435460bf5d2c381c73d4a75"
+  }
+ ]
+}

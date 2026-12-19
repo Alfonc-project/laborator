@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/notification.v1.schema.json",
+  "title": "Notification",
+  "description": "Notifikace, Ústava §4.3. Zatím ji žádný projekt nevydává; tvar s klíči místo textů (label_key) je kandidát K11 pro v2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema_version", "level", "title", "body", "source", "timestamp", "actions"],
+  "properties": {
+    "type": { "const": "notification" },
+    "schema_version": { "const": 1 },
+    "level": { "type": "string", "minLength": 1, "description": "Úroveň (např. info, warning, critical). Ústava hodnoty nevyjmenovává." },
+    "title": { "type": "string", "minLength": 1 },
+    "body": { "type": ["string", "null"] },
+    "source": { "type": "string", "minLength": 1, "description": "Kdo notifikaci vydal (komponenta, modul)." },
+    "timestamp": { "$ref": "common.defs.schema.json#/$defs/timestamp" },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "command", "args"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "command": { "$ref": "common.defs.schema.json#/$defs/dotted_name", "description": "Příkaz noun.verb (§5); gating podle §6." },
+          "args": { "type": "object" }
+        }
+      }
+    }
+  }
+}
