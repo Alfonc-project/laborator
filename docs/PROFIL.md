@@ -26,7 +26,7 @@ Sada nástrojů a technik pro práci s LLM, kterou projekty nutí růst: pracant
 
 - Verze: žádná (není kód)
 - Fáze: L0 — převzetí originálů z Knihovny a plán prvních pokusů
-- Repo: `origin` GitHub `Alfonc-project/laborator` (založí Adam), `nas` `X:/zalohy/git/laborator.git`
+- Repo: `origin` GitHub `Alfonc-project/laborator` (od 2026-12-19), `nas` `X:/zalohy/git/laborator.git`
 
 ## Co vystavuje
 

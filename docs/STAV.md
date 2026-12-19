@@ -32,7 +32,6 @@ Nic.
 ## Další krok
 
 1. Plán prvního pokusu pro adel-4x (stejné zadání pro víc agentů, hodnocení testy, nález s původem).
-2. GitHub `Alfonc-project/laborator` (založí Adam); pak `git push -u origin main`.
 
 ## Známé problémy
 
