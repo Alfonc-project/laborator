@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/laborator/lab_finding.v1.schema.json",
+  "title": "LabFinding",
+  "description": "Poznatek laboratoře (co a jak který model dělá, jak měřit, co selhává). Vrstva 3 — zkušenost (ekosystem/ZAZNAMY_A_PAMET.md). Výchozí bod: Edův deník dlouhodobé zkušenosti (≥ 3 tagy, DEPRECATED novým záznamem). Append-only: nic se nepřepisuje; zneplatnění = nový záznam se supersedes. Nálezy nesou provenienci, protože stárnou (P17). Interní tvar Knihovny, ne kanonický tvar Ústavy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema_version", "id", "timestamp", "kind", "text", "tags", "provenance", "evidence", "supersedes", "for_projects"],
+  "properties": {
+    "type": { "const": "lab_finding" },
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^LF-[0-9]{4,}$", "description": "Stabilní id, roste." },
+    "timestamp": { "$ref": "https://knihovna.local/common/common.defs.schema.json#/$defs/timestamp" },
+    "text": { "type": "string", "minLength": 10, "description": "Poznatek jednou až třemi větami — tvrzení, které jde ověřit." },
+    "tags": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9_.-]+$" }, "description": "≥ 3 štítky kvůli vyhledatelnosti (jako Edova zkušenost)." },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "prompt_version", "experiment", "conditions"],
+      "description": "Za jakých podmínek nález platí. Pole, které nedává smysl (nález bez LLM), je null.",
+      "properties": {
+        "provider": { "type": ["string", "null"], "description": "Kanonické id výrobce (jako llm_usage.provider)." },
+        "model": { "type": ["string", "null"] },
+        "prompt_version": { "type": ["string", "null"] },
+        "experiment": { "type": "string", "minLength": 1, "description": "Název experimentu / konfigurace (KontextBehu.nazev_experimentu)." },
+        "conditions": { "type": "object", "description": "Proměnné, které se držely (teplota, strop hloubky, šířka kanálu…)." }
+      }
+    },
+    "evidence": { "type": "array", "items": { "type": "string" }, "description": "Odkazy na doklady: soubor s během, commit, záznam volání." },
+    "kind": { "enum": ["finding", "retraction"], "description": "finding = poznatek (případně oprava staršího přes supersedes); retraction = jen zneplatňuje starší (supersedes povinné), nic nového netvrdí." },
+    "supersedes": { "type": ["string", "null"], "pattern": "^LF-[0-9]{4,}$", "description": "Id poznatku, který tento nahrazuje nebo zneplatňuje. Platnost se ODVOZUJE: poznatek platí, dokud na něj nějaký pozdější záznam neukazuje — starý záznam se nikdy nemění." },
+    "for_projects": { "type": "array", "items": { "type": "string" }, "description": "Které projekty si nález vyžádaly nebo ho použijí (laboratoř roste z potřeb projektů)." }
+  },
+  "if": { "properties": { "kind": { "const": "retraction" } } },
+  "then": { "properties": { "supersedes": { "type": "string" } } }
+}

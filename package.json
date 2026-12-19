@@ -1,0 +1,12 @@
+{
+  "name": "laborator",
+  "private": true,
+  "description": "Laboratoř ekosystému — nástroje a testy (Node). Harness dekompozice je Python (spust.sh, Dell).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"testy/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

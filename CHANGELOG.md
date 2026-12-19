@@ -18,4 +18,5 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- L0: originály laboratoře převzaty z Knihovny (harness dekompozice, `lab_finding` v1, znalosti, návrhy laboratoře a kontextu), testy `npm test`.
 - Založení projektu (2026-12-19, Knihovna na pokyn Adama): povinné minimum dokumentace, vývěska, strážce záloh a zprávy, záloha na NAS.

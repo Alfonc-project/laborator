@@ -31,9 +31,9 @@ krystalizuje do nástrojů, které projekty použijí („hodí data, vezmou vý
   skutečná zadání: pracanti po dávkách, kontext na vyžádání (lore + konvence), validace strukturovaných výstupů, import loru do dat,
   simulace AI proti AI (Knihovna `ekosystem/PLAN_ROZJEZDU_NAVRH.md` §8a).
 - **Další zákazníci:** výzkum (Teorie informačního pole), Edo (převezme řadič, manažera zdrojů, hodnocení — P24), OKO (laboratoř dostupná z OKO).
-- **Podklady (originály zatím v Knihovně):** vize `knihovna/ekosystem/LABORATOR_NAVRH.md` 0.3.0 (řadič, plátno, hodnocení, izolace, hřiště
-  a pracanti §5d), `knihovna/ekosystem/KONTEXT_NAVRH.md` (první projekt laboratoře), převzatý harness dekompozice a formát znalostí
-  `lab_finding` v `knihovna/laborator/` (K4.1–K4.4). Převzetí originálů sem je krok L0.
+- **Podklady (originály tady od 2026-12-19):** vize `docs/LABORATOR_NAVRH.md` 0.3.0 (řadič, plátno, hodnocení, izolace, hřiště
+  a pracanti §5d), `docs/KONTEXT_NAVRH.md` (první projekt laboratoře), harness dekompozice `dekompozice/` a formát znalostí
+  `lab_finding` (`schema/`, `znalosti.jsonl`), původně Knihovna K4.1–K4.4; přehled v `README.md`.
 
 ## 2. Invarianty projektu
 
@@ -56,7 +56,11 @@ krystalizuje do nástrojů, které projekty použijí („hodí data, vezmou vý
 ```
 laborator/
 ├─ CLAUDE.md, CHANGELOG.md
-├─ docs/            povinné minimum
+├─ README.md        přehled nástrojů a fronta potřeb
+├─ dekompozice/     SPEC v0.2 + harness (Python, `bash spust.sh` → Dell)
+├─ schema/          lab_finding v1;  znalosti.jsonl = nálezy (append-only)
+├─ testy/           `npm test`
+├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH
 │  └─ ekosystem/    vývěska Knihovny (stažená, needitovat)
 └─ .claude/         hooky: strážce záloh, zprávy
 ```
@@ -64,7 +68,7 @@ laborator/
 ## 5. Aktuální úkol
 
 **Fáze L0 — převzetí a plán (promýšlí se, Adam 2026-12-19):**
-- [ ] Převzít originály z Knihovny (`laborator/`, `LABORATOR_NAVRH.md`, `KONTEXT_NAVRH.md`) — s Knihovnou, aby originál zůstal jeden.
+- [x] Převzít originály z Knihovny (`laborator/`, `LABORATOR_NAVRH.md`, `KONTEXT_NAVRH.md`) — hotovo 2026-12-19 (Adam schválil; v Knihovně jen odkaz).
 - [ ] Plán prvních pokusů pro `adel-4x`: stejné zadání pro víc agentů, hodnocení testy, nález s původem.
 - **Hotovo, když:** originály jsou tady (v Knihovně jen odkaz) a Adam schválí první pokus.
 
@@ -72,7 +76,7 @@ laborator/
 
 ## 6. Specifika práce v projektu
 
-- Testy: zatím jen v Knihovně (`npm test`, schéma `lab_finding`); po převzetí tady.
+- Testy: `npm test` (schéma `lab_finding` a soubor znalostí; po prvním `npm install`). Harness: `bash spust.sh` (Dell, ověřeno deterministické 2026-12-19).
 - Zastav a hlas navíc k základu: cokoli, co utrácí peníze (API), co pouští agenta ven z izolace, nebo co posílá data třetí straně.
 
 ## 7. Výjimky ze základu

@@ -23,13 +23,15 @@ ustava: 0.7.0
 
 - Povinné minimum dokumentace, vývěska v `docs/ekosystem/`, strážce záloh a zprávy (`.claude/`), záloha na NAS `X:/zalohy/git/laborator.git`.
 
+- **L0 převzetí hotové:** originály z Knihovny tady (README, dekompozice, schéma, znalosti, návrhy), testy 3/3, harness na Dellu běží a je deterministický (2026-12-19).
+
 ## Rozdělané
 
 Nic.
 
 ## Další krok
 
-1. Převzít z Knihovny `laborator/`, `LABORATOR_NAVRH.md`, `KONTEXT_NAVRH.md` (originál zůstane jeden); plán prvního pokusu pro adel-4x.
+1. Plán prvního pokusu pro adel-4x (stejné zadání pro víc agentů, hodnocení testy, nález s původem).
 2. GitHub `Alfonc-project/laborator` (založí Adam); pak `git push -u origin main`.
 
 ## Známé problémy
