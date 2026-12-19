@@ -14,22 +14,8 @@ ustava: 0.7.0
 
 *Append-only, nejnovější nahoře. [Keep a Changelog](https://keepachangelog.com/cs/), [semver](https://semver.org/lang/cs/).
 Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená **BREAKING** (Ústava §7).*
-*Řádek říká, co se změnilo a proč.*
 
 ## [Unreleased]
 
 ### Přidáno
-- <co a proč>
-
-### Změněno
-- **BREAKING:** <co a proč>
-
-### Opraveno
-- <…>
-
-### Odstraněno
-- <…>
-
-## [X.Y.Z] — 2026-12-19
-
-…
+- Založení projektu (2026-12-19, Knihovna na pokyn Adama): povinné minimum dokumentace, vývěska, strážce záloh a zprávy, záloha na NAS.

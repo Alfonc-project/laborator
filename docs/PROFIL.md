@@ -9,9 +9,9 @@ status: active
 superseded_by: null
 ustava: 0.7.0
 ecosystem:
-  implements: []          # např. [descriptor/2, health/2, metric/1, event/1]
-  candidates: []          # vlastní tvary čekající na Ústavu, např. [capabilities/1]
-  vyhlasky: {}            # např. { V0001: precteno }
+  implements: []
+  candidates: []
+  vyhlasky: { V0001: provedeno, V0002: provedeno, V0003: provedeno, V0004: precteno, V0005: precteno, V0006: precteno, V0007: provedeno, V0008: provedeno, V0009: precteno, V0010: nerelevantni, V0011: nerelevantni, V0012: precteno, V0013: provedeno, V0014: provedeno, V0015: provedeno, V0016: provedeno, V0017: provedeno }
 ---
 
 # Profil projektu Laboratoř
@@ -20,49 +20,32 @@ ecosystem:
 
 ## Shrnutí
 
-<3–5 řádků: co projekt je, k čemu slouží, kde běží.>
+Sada nástrojů a technik pro práci s LLM, kterou projekty nutí růst: pracanti po dávkách, kontext na vyžádání, řadič (klient API se stropem útraty), hodnocení a nálezy s původem. První zákazník hra adel-4x.
 
 ## Fáze a verze
 
-- Verze: <X.Y.Z> (zdroj pravdy: <soubor / konstanta>)
-- Fáze: <název a stav>
-- Repo: `origin` <GitHub>, `nas` <cesta>
+- Verze: žádná (není kód)
+- Fáze: L0 — převzetí originálů z Knihovny a plán prvních pokusů
+- Repo: `origin` GitHub `Alfonc-project/laborator` (založí Adam), `nas` `X:/zalohy/git/laborator.git`
 
 ## Co vystavuje
 
-| Co | Tvar | Kde |
-|---|---|---|
-| Deskriptor | `descriptor/<v>` | `<cesta>` |
-| Health | `health/<v>` | `<health_path>` |
+Zatím nic.
 
 ## Co využívá z Ústavy
 
-| § | Téma | Stav | Poznámka |
-|---|---|---|---|
-| §3 | Deskriptor | ✓ / částečně / ne / netýká se | |
-| §4.0 | `type` + `schema_version` | | |
-| §4.1 | Metrika | | |
-| §4.2 | Event / audit | | |
-| §4.3 | Notifikace | | |
-| §4.4 | Health per komponenta | | |
-| §4.5 | `llm_usage` | | |
-| §4.6 | Pull-first | | |
-| §5 | Konvence API | | |
-| §6 | Tiery a destruktivní akce | | |
-| §8 | Sdílené moduly | | |
+Zatím nic (není kód). Platí v0.7; vyhlášky V0010 a V0011 (deskriptor v3, `common`) se týkají až prvního kódu, který něco vystaví.
 
 ## To-do pro ekosystém
 
-- [ ] <dluh vůči Ústavě, co projekt chystá a týká se ostatních>
+- [ ] Deskriptor a health, až bude co vystavit.
 
 ## Nabízí / potřebuje / převzal
 
-- **Nabízí:** <tvar, vzor, modul, nástroj, postup — co to je a kde leží (cesta)>
-- **Potřebuje:** <co čeká od jiných projektů, od laboratoře nebo od Knihovny>
-- **Převzal:** <co si vzal odjinud — z kterého projektu / z katalogu, kdy>
-
-*Z této sekce Knihovna vede `KATALOG_EKOSYSTEMU.md` (vývěska).*
+- **Nabízí:** zatím nic.
+- **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
+- **Převzal:** šablony, vývěsku, strážce záloh a zprávy od Knihovny (2026-12-19).
 
 ## Pro Knihovnu
 
-- <otázky, rozpory, návrhy; Knihovna odpoví vyhláškou nebo ve stavu ekosystému>
+- Nic.

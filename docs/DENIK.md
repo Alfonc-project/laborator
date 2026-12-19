@@ -17,10 +17,10 @@ ustava: 0.7.0
 
 ---
 
-## 2026-12-19 — krátký název
+## 2026-12-19 — Založení projektu
 
-**Hotovo:** …
-**Rozhodnuto:** … (odkaz na ADR, pokud vzniklo)
-**Rozdělané:** … (přesně co, v jakém souboru, v jakém stavu)
-**Další krok:** …
-**Otázky na Adama:** …
+**Hotovo:** Knihovna založila projekt na pokyn Adama: povinné minimum ze šablon, vývěska, hooky, záloha na NAS.
+**Rozhodnuto:** Adam 2026-12-19 — založit OKO, laboratoř a hru adel-4x; zatím promýšlet, velké změny ne.
+**Rozdělané:** nic.
+**Další krok:** Převzít z Knihovny `laborator/`, `LABORATOR_NAVRH.md`, `KONTEXT_NAVRH.md` (originál zůstane jeden); plán prvního pokusu pro adel-4x.
+**Otázky na Adama:** —
