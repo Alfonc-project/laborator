@@ -235,8 +235,8 @@
    "what": "Laboratoř: SPEC dekompozice a harness z artefaktu Eda/Knihovny; znalosti lab_finding podle Edovy zkušenosti",
    "state": "plati",
    "sources": [
-    "knihovna:laborator/README.md",
-    "knihovna:laborator/dekompozice/SPEC_laborator_dekompozice.md"
+    "laborator:README.md",
+    "laborator:dekompozice/SPEC_laborator_dekompozice.md"
    ],
    "since": "2026-10-22",
    "basis": "K4.1–K4.3",
@@ -536,12 +536,110 @@
    "what": "Kontext na vyžádání jako první projekt laboratoře, spouští se až s OKO (kontrola nad během), oddělený účet Claude Code",
    "state": "ceka",
    "sources": [
-    "knihovna:ekosystem/KONTEXT_NAVRH.md",
-    "knihovna:ekosystem/LABORATOR_NAVRH.md"
+    "laborator:docs/KONTEXT_NAVRH.md",
+    "laborator:docs/LABORATOR_NAVRH.md"
    ],
    "since": "2026-10-30",
    "basis": "Adam 2026-10-30",
    "generated": false
+  },
+  {
+   "id": "V-0035",
+   "from": "laborator",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "prevzal",
+   "what": "Laboratoř převzala originály z Knihovny (harness dekompozice, lab_finding v1, znalosti, návrhy laboratoře a kontextu); v Knihovně odkazy",
+   "state": "plati",
+   "sources": [
+    "laborator:README.md",
+    "knihovna:laborator/README.md"
+   ],
+   "since": "2026-12-19",
+   "basis": "Adam 2026-12-19",
+   "generated": false
+  },
+  {
+   "id": "V-0036",
+   "from": "thinkcentre",
+   "to": "knihovna",
+   "level": "dilo",
+   "direction": "prevzal",
+   "what": "ThinkCentre převzal skripty stroje z Knihovny (příprava Windows, stažení repozitářů)",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:docs/DENIK.md",
+    "knihovna:docs/DENIK.md"
+   ],
+   "since": "2026-12-24",
+   "basis": "Adam 2026-12-24",
+   "generated": false
+  },
+  {
+   "id": "V-0037",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "dilo",
+   "direction": "prevzal",
+   "what": "Vývěska rozdává nástroj prostor.mjs (půjčení výkonu strojů), originál drží Domov",
+   "state": "plati",
+   "sources": [
+    "domov:docs/rozhodnuti/0035-prostor-pro-sessions.md",
+    "knihovna:vyveska/vyhlasky/V0019-prostor-pro-sessions.md"
+   ],
+   "since": "2026-12-25",
+   "basis": "Adam 2026-12-25",
+   "generated": false
+  },
+  {
+   "id": "V-0038",
+   "from": "knihovna",
+   "to": "domov",
+   "level": "dilo",
+   "direction": "prevzal",
+   "what": "Nástroj drzitel.mjs čte seznam služeb a registr strojů, které vydává Domov (ecosystem_service v1, machine v2)",
+   "state": "plati",
+   "sources": [
+    "domov:docs/USTAVA_KANDIDATI.md",
+    "oko:docs/NAVRH_ROLE.md"
+   ],
+   "since": "2026-12-26",
+   "basis": "Adam 2026-12-25",
+   "generated": false
+  },
+  {
+   "id": "G-domov-knihovna",
+   "from": "domov",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "44 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "domov:CLAUDE.md",
+    "domov:docs/DENIK.md",
+    "domov:docs/ekosystem/CLAUDE_ZAKLAD.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-laborator-knihovna",
+   "from": "laborator",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "40 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:CLAUDE.md",
+    "laborator:docs/ekosystem/CLAUDE_ZAKLAD.md",
+    "laborator:docs/ekosystem/data/README.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
   },
   {
    "id": "G-knihovna-domov",
@@ -549,7 +647,7 @@
    "to": "domov",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "38 odkazů živých dokumentů",
+   "what": "35 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "knihovna:CLAUDE.md",
@@ -561,29 +659,12 @@
    "generated": true
   },
   {
-   "id": "G-domov-knihovna",
-   "from": "domov",
-   "to": "knihovna",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "35 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "domov:CLAUDE.md",
-    "domov:docs/DENIK.md",
-    "domov:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
    "id": "G-knihovna-edo",
    "from": "knihovna",
    "to": "edo",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "28 odkazů živých dokumentů",
+   "what": "27 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "knihovna:docs/DENIK.md",
@@ -595,15 +676,51 @@
    "generated": true
   },
   {
+   "id": "G-thinkcentre-knihovna",
+   "from": "thinkcentre",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "23 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "thinkcentre:docs/ekosystem/README.md",
+    "thinkcentre:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-oko-knihovna",
+   "from": "oko",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "20 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "oko:CLAUDE.md",
+    "oko:docs/DENIK.md",
+    "oko:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
    "id": "G-domov-oko",
    "from": "domov",
    "to": "oko",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "10 odkazů živých dokumentů",
+   "what": "12 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
-    "domov:docs/STAV_EKOSYSTEMU.md"
+    "domov:docs/NAVRH_ROLE_OKO.md",
+    "domov:docs/STAV_EKOSYSTEMU.md",
+    "domov:docs/USTAVA_KANDIDATI.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -615,11 +732,94 @@
    "to": "oko",
    "level": "dokumentace",
    "direction": "pouziva",
+   "what": "8 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/DENIK.md",
+    "knihovna:docs/STAV.md",
+    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-thinkcentre-domov",
+   "from": "thinkcentre",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "8 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:CLAUDE.md",
+    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "thinkcentre:docs/ekosystem/README.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-oko-domov",
+   "from": "oko",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "5 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "oko:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
+    "oko:docs/NAVRH_OKO.md",
+    "oko:docs/PLAN_HLIDAC.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-laborator-domov",
+   "from": "laborator",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "5 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "laborator:docs/LABORATOR_NAVRH.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-adel-4x-knihovna",
+   "from": "adel-4x",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
    "what": "3 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
-    "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
-    "knihovna:ekosystem/INVENTURA_DOKUMENTU.md"
+    "adel-4x:CLAUDE.md",
+    "adel-4x:docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+    "adel-4x:docs/STAV.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-thinkcentre",
+   "from": "knihovna",
+   "to": "thinkcentre",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "2 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:docs/DENIK.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -652,6 +852,66 @@
    "sources": [
     "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md",
     "knihovna:ekosystem/INVENTURA_DOKUMENTU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-domov-laborator",
+   "from": "domov",
+   "to": "laborator",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "domov:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-oko-laborator",
+   "from": "oko",
+   "to": "laborator",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "oko:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-laborator-edo",
+   "from": "laborator",
+   "to": "edo",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:docs/LABORATOR_NAVRH.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-thinkcentre-laborator",
+   "from": "thinkcentre",
+   "to": "laborator",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",

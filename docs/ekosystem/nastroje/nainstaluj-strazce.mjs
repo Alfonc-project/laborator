@@ -47,8 +47,10 @@ const vystup = [];
 // 1) Projekt: hook ukazuje na strážce ve vývěsce projektu (jde s verzí vývěsky).
 const skript = relative(koren, join(tady, "strazce-zaloh.mjs")).replaceAll("\\", "/");
 if (skript.startsWith("..")) { console.error("Spusť z kořene repa projektu."); process.exit(1); }
-const stav = pridejHook(join(koren, ".claude", "settings.json"), `node ${skript}`);
-vystup.push(`Projekt: hook ${stav} (.claude/settings.json → node ${skript})`, `  ${over(skript)}`);
+// Od kořene projektu: session může být zrovna v podsložce a relativní cesta by strážce nenašla (V0022).
+const prikaz = `node "\${CLAUDE_PROJECT_DIR}/${skript}"`;
+const stav = pridejHook(join(koren, ".claude", "settings.json"), prikaz);
+vystup.push(`Projekt: hook ${stav} (.claude/settings.json → ${prikaz})`, `  ${over(skript)}`);
 
 // 2) Uživatel (celý stroj): kopie strážce mimo repa, aby platil i tam, kde vývěska není.
 if (uzivatel) {

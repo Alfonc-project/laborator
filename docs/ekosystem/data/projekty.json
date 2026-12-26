@@ -1,0 +1,297 @@
+{
+ "type": "project_registry",
+ "schema_version": 1,
+ "source": "knihovna",
+ "items": [
+  {
+   "id": "edo",
+   "name": "Edo",
+   "state": "pozastaven",
+   "tag": "edo",
+   "repo": {
+    "origin": "https://github.com/Alfonc-project/Edo.companion.git",
+    "nas": null
+   },
+   "locations": [
+    {
+     "machine": "dell",
+     "path": "/home/alfonc/edo_companion"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "CHANGELOG.md",
+     "dokumenty/**/*.md"
+    ],
+    "exclude": [
+     "dokumenty/ekosystem/**"
+    ],
+    "top": [
+     "CLAUDE.md",
+     "CHANGELOG.md"
+    ]
+   },
+   "note": "POZASTAVEN (Adam 2026-10-22, V0006): učební a referenční instance. Do odvolání zastavený (Adam 2026-10-23): jen se z něj bere a inspiruje, nic se kolem něj nedělá; předělá se podle nových standardů. Holý repozitář na NAS chybí (standard záloh)."
+  },
+  {
+   "id": "domov",
+   "name": "Domov",
+   "state": "aktivni",
+   "tag": "domov",
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/domov.git",
+    "nas": "X:/zalohy/git/domov.git"
+   },
+   "locations": [
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/server"
+    },
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/server"
+    },
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/Documents/server"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "CHANGELOG.md",
+     "docs/**/*.md"
+    ],
+    "exclude": [
+     "docs/ekosystem/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md"
+    ]
+   },
+   "note": "Patří pod OKO, první reálná stavba OKO. Kanonická schémata bere z vývěsky (docs/ekosystem/common/, V0011, E4 2026-10-23); v schema/ jen kandidáti a domov.defs."
+  },
+  {
+   "id": "knihovna",
+   "name": "Knihovna",
+   "state": "aktivni",
+   "tag": "knihovna",
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/knihovna.git",
+    "nas": "X:/zalohy/git/knihovna.git"
+   },
+   "locations": [
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/knihovna"
+    },
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/knihovna"
+    },
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/Documents/knihovna"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "CHANGELOG.md",
+     "docs/**/*.md",
+     "ekosystem/**/*.md",
+     "vyveska/**/*.md"
+    ],
+    "exclude": [
+     "docs/PRISTUPY.md",
+     "vyveska/sablony/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md"
+    ]
+   },
+   "note": "Originál Ústavy a vývěska. Deskriptor zatím nemá."
+  },
+  {
+   "id": "oko",
+   "name": "OKO",
+   "state": "aktivni",
+   "tag": "oko",
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/oko.git",
+    "nas": "X:/zalohy/git/oko.git"
+   },
+   "locations": [
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/oko"
+    },
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/oko"
+    },
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/Documents/oko"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "AGENTS.md",
+     "CHANGELOG.md",
+     "docs/**/*.md"
+    ],
+    "exclude": [
+     "docs/ekosystem/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md"
+    ]
+   },
+   "note": "Založeno 2026-12-19 (Adam). Operátorská konzole; převezme funkční díly z Domova. Fáze O0 (promýšlí se). GitHub od 2026-12-19. Staví se na ThinkCentru v Linuxu (Adam 2026-12-24)."
+  },
+  {
+   "id": "laborator",
+   "name": "Laboratoř",
+   "state": "aktivni",
+   "tag": "laborator",
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/laborator.git",
+    "nas": "X:/zalohy/git/laborator.git"
+   },
+   "locations": [
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/laborator"
+    },
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/laborator"
+    },
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/laborator"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "AGENTS.md",
+     "CHANGELOG.md",
+     "README.md",
+     "docs/**/*.md",
+     "dekompozice/**/*.md"
+    ],
+    "exclude": [
+     "docs/ekosystem/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md"
+    ]
+   },
+   "note": "Založeno 2026-12-19 (Adam). Originály zatím v Knihovně (laborator/, LABORATOR_NAVRH, KONTEXT_NAVRH), převzetí je krok L0. GitHub od 2026-12-19. Linuxová část na ThinkCentru (Adam 2026-12-24)."
+  },
+  {
+   "id": "adel-4x",
+   "name": "Adel 4X",
+   "state": "aktivni",
+   "tag": null,
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/adel-4x.git",
+    "nas": "X:/zalohy/git/adel-4x.git"
+   },
+   "locations": [
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/adel-4x"
+    },
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/adel-4x"
+    },
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/Documents/adel-4x"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "CHANGELOG.md",
+     "docs/**/*.md"
+    ],
+    "exclude": [
+     "docs/ekosystem/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md",
+     "docs/hra/Adel 4X – principy a architektura.md"
+    ]
+   },
+   "note": "Založeno 2026-12-19 (Adam). Hra ze světa Adel, tahoun laboratoře. Adel odtajněn (Adam 2026-12-19); GitHub a zveřejnění až s přechodem Adel na veřejný režim. Do Kartotéky až s přechodem."
+  },
+  {
+   "id": "thinkcentre",
+   "name": "ThinkCentre",
+   "state": "aktivni",
+   "tag": "thinkcentre",
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/thinkcentre.git",
+    "nas": "X:/zalohy/git/thinkcentre.git"
+   },
+   "locations": [
+    {
+     "machine": "thinkcentre",
+     "path": "C:/Users/Lenovo/Documents/thinkcentre"
+    },
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/thinkcentre"
+    }
+   ],
+   "docs": {
+    "include": [
+     "CLAUDE.md",
+     "AGENTS.md",
+     "CHANGELOG.md",
+     "docs/**/*.md"
+    ],
+    "exclude": [
+     "docs/ekosystem/**"
+    ],
+    "top": [
+     "docs/STAV.md",
+     "docs/DENIK.md",
+     "docs/HARDWARE.md",
+     "docs/POZNATKY.md",
+     "CHANGELOG.md",
+     "docs/POZNAMKY_A_PRO_CLAUDE_CODE.md",
+     "CLAUDE.md"
+    ]
+   },
+   "note": "Založeno 2026-12-24 (Adam). Malá laboratoř na jednom stroji: hardware, dva systémy, společný disk, poznatky. Pracuje se přímo na ThinkCentru; kopie na minipc jen pro čtení Knihovnou."
+  }
+ ]
+}

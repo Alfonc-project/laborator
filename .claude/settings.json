@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node docs/ekosystem/nastroje/strazce-zaloh.mjs",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/strazce-zaloh.mjs\"",
             "timeout": 10
           }
         ]
@@ -17,8 +17,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node docs/ekosystem/nastroje/zpravy.mjs start",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/zpravy.mjs\" start",
             "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/cerstvost.mjs\" start",
+            "timeout": 60
           }
         ]
       }
@@ -28,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node docs/ekosystem/nastroje/zpravy.mjs hook",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/zpravy.mjs\" hook",
             "timeout": 15
           }
         ]
@@ -39,7 +48,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node docs/ekosystem/nastroje/zpravy.mjs hook",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/zpravy.mjs\" hook",
             "timeout": 15
           }
         ]
@@ -50,7 +59,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node docs/ekosystem/nastroje/zpravy.mjs hook",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/docs/ekosystem/nastroje/zpravy.mjs\" hook",
             "timeout": 15
           }
         ]

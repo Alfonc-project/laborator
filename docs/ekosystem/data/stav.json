@@ -87,6 +87,26 @@
     {
      "number": "V0017",
      "mandatory": true
+    },
+    {
+     "number": "V0018",
+     "mandatory": false
+    },
+    {
+     "number": "V0019",
+     "mandatory": false
+    },
+    {
+     "number": "V0020",
+     "mandatory": false
+    },
+    {
+     "number": "V0021",
+     "mandatory": false
+    },
+    {
+     "number": "V0022",
+     "mandatory": true
     }
    ],
    "problems": [
@@ -102,9 +122,9 @@
    "state": "aktivni",
    "version": "0.10.0",
    "last_commit": {
-    "hash": "b37f124",
-    "date": "2026-12-05",
-    "message": "Nová ikona appek vydaná, dokumentace"
+    "hash": "8a6dd77",
+    "date": "2026-12-26",
+    "message": "Historie konzole se nezdvojuje a sahá hlouběji, nástěnka po projektech, zobrazení konzolí na strojích, pruh prostředí po klávesnici"
    },
    "descriptor_version": 3,
    "components": [
@@ -112,19 +132,31 @@
     "admin"
    ],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "aktuální (stav/katalog starší)",
+   "notice_board": "zastaralá (2 norem)",
    "profile": "ano",
-   "pending_notices": [],
-   "problems": []
+   "pending_notices": [
+    {
+     "number": "V0021",
+     "mandatory": false
+    },
+    {
+     "number": "V0022",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0021-pokyny-pro-agenty.md",
+    "nepotvrzená povinná vyhláška"
+   ]
   },
   {
    "id": "knihovna",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "8b5cd0e",
-    "date": "2026-12-19",
-    "message": "Plán rozjezdu 0.3.0: výběr předplatných agentů (rešerše), jméno adel-4x, malé mini PC"
+    "hash": "a9b6742",
+    "date": "2026-12-26",
+    "message": "Zkouška pravidel schválená a zapsaná, nález relativních cest hooků"
    },
    "descriptor_version": null,
    "components": [],
@@ -133,6 +165,149 @@
    "profile": "ano",
    "pending_notices": [],
    "problems": []
+  },
+  {
+   "id": "oko",
+   "state": "aktivni",
+   "version": null,
+   "last_commit": {
+    "hash": "d7fc4cc",
+    "date": "2026-12-26",
+    "message": "Konec dne: nálezy v hlídači z pokusu, stav a deník"
+   },
+   "descriptor_version": null,
+   "components": [],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "aktuální (stav/katalog starší)",
+   "profile": "ano",
+   "pending_notices": [
+    {
+     "number": "V0022",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "nepotvrzená povinná vyhláška"
+   ]
+  },
+  {
+   "id": "laborator",
+   "state": "aktivni",
+   "version": null,
+   "last_commit": {
+    "hash": "f5570e3",
+    "date": "2026-12-19",
+    "message": "AGENTS.md a GEMINI.md: pokyny pro Codex a Gemini jako sessions projektu"
+   },
+   "descriptor_version": null,
+   "components": [],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "zastaralá (5 norem)",
+   "profile": "ano",
+   "pending_notices": [
+    {
+     "number": "V0018",
+     "mandatory": false
+    },
+    {
+     "number": "V0019",
+     "mandatory": false
+    },
+    {
+     "number": "V0020",
+     "mandatory": false
+    },
+    {
+     "number": "V0021",
+     "mandatory": false
+    },
+    {
+     "number": "V0022",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
+    "nepotvrzená povinná vyhláška"
+   ]
+  },
+  {
+   "id": "adel-4x",
+   "state": "aktivni",
+   "version": null,
+   "last_commit": {
+    "hash": "8814dc8",
+    "date": "2026-12-19",
+    "message": "Obsah založení: CLAUDE.md, stav, profil, deník, changelog, návrh hry v docs/hra"
+   },
+   "descriptor_version": null,
+   "components": [],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "zastaralá (5 norem)",
+   "profile": "ano",
+   "pending_notices": [
+    {
+     "number": "V0018",
+     "mandatory": false
+    },
+    {
+     "number": "V0019",
+     "mandatory": false
+    },
+    {
+     "number": "V0020",
+     "mandatory": false
+    },
+    {
+     "number": "V0021",
+     "mandatory": false
+    },
+    {
+     "number": "V0022",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
+    "nepotvrzená povinná vyhláška"
+   ]
+  },
+  {
+   "id": "thinkcentre",
+   "state": "aktivni",
+   "version": null,
+   "last_commit": {
+    "hash": "1789f0a",
+    "date": "2026-12-24",
+    "message": "Uložení session: skript na měření místa na disku s Windows, stav a další krok"
+   },
+   "descriptor_version": null,
+   "components": [],
+   "constitution": "v0.7.0 (shodná s vydáním)",
+   "notice_board": "zastaralá (4 norem)",
+   "profile": "ano",
+   "pending_notices": [
+    {
+     "number": "V0019",
+     "mandatory": false
+    },
+    {
+     "number": "V0020",
+     "mandatory": false
+    },
+    {
+     "number": "V0021",
+     "mandatory": false
+    },
+    {
+     "number": "V0022",
+     "mandatory": true
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
+    "nepotvrzená povinná vyhláška"
+   ]
   }
  ]
 }

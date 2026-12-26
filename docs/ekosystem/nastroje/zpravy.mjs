@@ -5,8 +5,8 @@
 // Vzor: Edovy schránky (zpráva = samopopisný JSON, „klíče místo dat"), zatím bez Archiváře (Adam 2026-10-27):
 // každá session píše JEN do svého proudu <KOREN>/<id>.jsonl (append-only), schránka adresáta je pohled složený
 // ze všech proudů. Stav zprávy (přečteno, vyřízeno, zrušeno, upraveno, vráceno) je nový záznam, nic se nepřepisuje.
-// Originál na Pi (~/zpravy/, přes ssh), protože Pi běží pořád a NAS je v noci vypnutý (Adam 2026-11-30, V0017); kopii
-// na NAS (X:/pracovni/zpravy/) dělá Pi samo a nástroj ji jen čte, když Pi nejde. Adresa Pi jako u nástěnky (EKOSYSTEM_PI).
+// Originál u držitele služby board_messages (dnes Pi, ~/zpravy/ přes ssh, hledá ho drzitel.mjs), protože Pi běží pořád a NAS je v noci vypnutý (Adam 2026-11-30, V0017); kopii
+// na NAS (pracovni/zpravy/) dělá Pi samo a nástroj ji jen čte, když Pi nejde. Adresa Pi jako u nástěnky (EKOSYSTEM_PI).
 // Bez Pi čeká zápis v místní odchozí frontě a doručí se při dalším spuštění.
 // Adamovy pracovní poznámky píše Domov rovnou jako `message` od „adam" (proud adam.jsonl). Starý soubor work_note v1
 // se čte jen, když ho určí proměnná ZPRAVY_POZNAMKY.
@@ -32,7 +32,8 @@ import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { bezpecneJmeno, naPi, vychoziId, zapisNaPi } from "./nastenka.mjs";
+import { jmeno } from "./drzitel.mjs";
+import { bezpecneJmeno, ctiZNas, naPi, nasSlozka, SLUZBA, vychoziId, zapisNaPi } from "./nastenka.mjs";
 
 export const MAX_INLINE = 500; // delší text jde do obsah/<id>.md, ve zprávě začátek + odkaz (Edo: MAX_INLINE_OBSAH)
 const NAHLED = 300;
@@ -41,7 +42,7 @@ export const DRUHY = ["zprava", "dotaz", "odpoved", "ukol", "upozorneni", "pozna
 // Cesty se čtou až při volání, aby šly v testech přesměrovat proměnnými prostředí.
 // ZPRAVY_KOREN = místní složka místo Pi (testy, nebo nástroj spuštěný přímo na Pi s cestou ~/zpravy).
 const koren = () => process.env.ZPRAVY_KOREN || null;
-const kopieNas = () => process.env.ZPRAVY_NAS || "X:/pracovni/zpravy";
+const kopieNas = () => process.env.ZPRAVY_NAS || nasSlozka("zpravy");
 const poznamky = () => process.env.ZPRAVY_POZNAMKY || null;
 const odchozi = () => process.env.ZPRAVY_ODCHOZI || join(homedir(), ".ekosystem", "zpravy_odchozi.jsonl");
 const bezpecnyRef = (ref) => typeof ref === "string" && /^obsah\/[A-Za-z0-9_-]+\.md$/.test(ref);
@@ -133,11 +134,11 @@ export function nacti() {
       if (!existsSync(k) && existsSync(dirname(k))) mkdirSync(k); // úložiště je, jen zatím bez zpráv
       zaznamy = ctiSlozku(k); zdroj = "místně";
     } else {
-      zaznamy = ctiJsonl(naPi('cat "$HOME"/zpravy/*.jsonl 2>/dev/null || true', { timeout: 8000 })); zdroj = "Pi";
+      zaznamy = ctiJsonl(naPi('cat "$HOME"/zpravy/*.jsonl 2>/dev/null || true', { timeout: 8000 })); zdroj = jmeno(SLUZBA);
     }
   } catch {
     zdroj = "nedostupné (Pi ani NAS)";
-    if (!k) { try { zaznamy = ctiSlozku(kopieNas()); zdroj = "kopie na NAS (Pi nedostupné)"; } catch { /* nic */ } }
+    if (!k) { try { zaznamy = ctiZNas(kopieNas(), ".jsonl").flatMap(ctiJsonl); zdroj = "kopie na NAS (Pi nedostupné)"; } catch { /* nic */ } }
   }
   if (existsSync(odchozi())) zaznamy.push(...ctiJsonl(readFileSync(odchozi(), "utf8")));
   if (poznamky()) { try { zaznamy.push(...zPoznamek(ctiJsonl(readFileSync(poznamky(), "utf8")))); } catch { /* nedostupné */ } }
@@ -148,7 +149,10 @@ export function nacti() {
 function ctiObsah(ref) {
   if (!bezpecnyRef(ref)) throw new Error(`neplatný odkaz ${ref}`);
   if (koren()) return readFileSync(join(koren(), ref), "utf8");
-  try { return naPi(`cat "$HOME/zpravy/${ref}"`, { timeout: 8000 }); } catch { return readFileSync(join(kopieNas(), ref), "utf8"); }
+  try { return naPi(`cat "$HOME/zpravy/${ref}"`, { timeout: 8000 }); } catch { /* zkusit kopii na NAS */ }
+  const [text] = ctiZNas(`${kopieNas()}/obsah`, ref.slice("obsah/".length));
+  if (text === undefined) throw new Error(`obsah ${ref} není na Pi ani na NAS`);
+  return text;
 }
 
 // Pohled: zprávy (send) se stavy, události v pořadí času. Přečteno/vyřízeno se vede po projektech.
@@ -270,6 +274,10 @@ export function hook(vstup, ja, nactiZaznamy = nacti, ted = Date.now()) {
 
 export function hlavni(argv = process.argv.slice(2)) {
   const args = [...argv];
+  // Hook patří projektu, ve kterém session začala. Bez toho by v cizím repu četl a značil cizí schránku.
+  if (["hook", "start"].includes(args[0]) && process.env.CLAUDE_PROJECT_DIR) {
+    try { process.chdir(process.env.CLAUDE_PROJECT_DIR); } catch { /* zůstane složka, kde session je */ }
+  }
   const volba = (j) => { const i = args.indexOf(j); return i < 0 ? null : args.splice(i, 2)[1]; };
   const prepinac = (j) => { const i = args.indexOf(j); if (i >= 0) args.splice(i, 1); return i >= 0; };
   const json = prepinac("--json"), vyrid = prepinac("--vyrid"), nech = prepinac("--nech");

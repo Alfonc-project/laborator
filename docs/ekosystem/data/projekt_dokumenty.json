@@ -1,0 +1,6557 @@
+{
+ "type": "project_documents",
+ "schema_version": 1,
+ "source": "knihovna",
+ "scope": "ecosystem",
+ "roles": [
+  {
+   "id": "ecosystem",
+   "name": "Ekosystém"
+  },
+  {
+   "id": "own",
+   "name": "Projekt"
+  },
+  {
+   "id": "assigned",
+   "name": "Přiřazené"
+  }
+ ],
+ "items": [
+  {
+   "project": "edo",
+   "documents": [
+    {
+     "card": "L-00119",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-07-14T18:03:34Z"
+    },
+    {
+     "card": "L-00120",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-18T15:57:15Z"
+    },
+    {
+     "card": "L-00121",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-25T15:28:45Z"
+    },
+    {
+     "card": "L-00122",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-03T09:31:15Z"
+    },
+    {
+     "card": "L-00123",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-03T09:30:44Z"
+    },
+    {
+     "card": "L-00124",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-07-07T16:21:26Z"
+    },
+    {
+     "card": "L-00125",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-06-23T13:05:08Z"
+    },
+    {
+     "card": "L-00126",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-06-19T19:43:54Z"
+    },
+    {
+     "card": "L-00127",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-07-11T15:01:08Z"
+    },
+    {
+     "card": "L-00128",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-06-16T18:16:39Z"
+    },
+    {
+     "card": "L-00129",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-07-07T16:21:23Z"
+    },
+    {
+     "card": "L-00130",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-07-08T17:29:31Z"
+    },
+    {
+     "card": "L-00131",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-06-18T14:44:58Z"
+    },
+    {
+     "card": "L-00132",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-12T12:30:19Z"
+    },
+    {
+     "card": "L-00133",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-07-14T18:02:49Z"
+    },
+    {
+     "card": "L-00134",
+     "role": "own",
+     "why": null,
+     "kind": "pohled",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-07-04T09:24:34Z"
+    },
+    {
+     "card": "L-00135",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-06-25T15:37:31Z"
+    },
+    {
+     "card": "L-00157",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-10-23T06:42:53Z"
+    },
+    {
+     "card": "L-00158",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-12T12:49:50Z"
+    },
+    {
+     "card": "L-00159",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-18T13:05:56Z"
+    },
+    {
+     "card": "L-00160",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-07-08T08:37:45Z"
+    },
+    {
+     "card": "L-00161",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T17:13:18Z"
+    },
+    {
+     "card": "L-00162",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T17:01:51Z"
+    },
+    {
+     "card": "L-00163",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T16:56:16Z"
+    },
+    {
+     "card": "L-00164",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-18T14:45:01Z"
+    },
+    {
+     "card": "L-00165",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-27T11:37:03Z"
+    },
+    {
+     "card": "L-00166",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-07T17:57:35Z"
+    },
+    {
+     "card": "L-00167",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-14T19:45:45Z"
+    },
+    {
+     "card": "L-00168",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-11T11:12:04Z"
+    },
+    {
+     "card": "L-00170",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T14:59:50Z"
+    },
+    {
+     "card": "L-00171",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-09T11:56:01Z"
+    },
+    {
+     "card": "L-00172",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T12:31:34Z"
+    },
+    {
+     "card": "L-00173",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-11T11:08:52Z"
+    },
+    {
+     "card": "L-00174",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-11T15:02:58Z"
+    },
+    {
+     "card": "L-00175",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-09T18:47:28Z"
+    },
+    {
+     "card": "L-00176",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-08T08:47:54Z"
+    },
+    {
+     "card": "L-00177",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-13T16:11:39Z"
+    },
+    {
+     "card": "L-00178",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-26T16:04:11Z"
+    },
+    {
+     "card": "L-00179",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-26T18:07:55Z"
+    },
+    {
+     "card": "L-00180",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-27T18:00:57Z"
+    },
+    {
+     "card": "L-00181",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-30T11:27:38Z"
+    },
+    {
+     "card": "L-00182",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-28T16:35:16Z"
+    },
+    {
+     "card": "L-00183",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-31T09:47:09Z"
+    },
+    {
+     "card": "L-00184",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-02T04:37:11Z"
+    },
+    {
+     "card": "L-00185",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-01T07:14:47Z"
+    },
+    {
+     "card": "L-00186",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-01T11:50:54Z"
+    },
+    {
+     "card": "L-00187",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-04T16:18:14Z"
+    },
+    {
+     "card": "L-00188",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-03T05:35:12Z"
+    },
+    {
+     "card": "L-00189",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-07T07:40:32Z"
+    },
+    {
+     "card": "L-00190",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-06T13:40:50Z"
+    },
+    {
+     "card": "L-00191",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-07T16:54:18Z"
+    },
+    {
+     "card": "L-00192",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-13T10:13:19Z"
+    },
+    {
+     "card": "L-00193",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-13T14:43:04Z"
+    },
+    {
+     "card": "L-00194",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-24T16:49:46Z"
+    },
+    {
+     "card": "L-00195",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-13T09:18:00Z"
+    },
+    {
+     "card": "L-00196",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-05T04:36:10Z"
+    },
+    {
+     "card": "L-00197",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-25T15:28:49Z"
+    },
+    {
+     "card": "L-00198",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T14:59:13Z"
+    },
+    {
+     "card": "L-00199",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-10T18:36:32Z"
+    },
+    {
+     "card": "L-00200",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-28T13:35:39Z"
+    },
+    {
+     "card": "L-00201",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-04T09:45:10Z"
+    },
+    {
+     "card": "L-00202",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T12:52:57Z"
+    },
+    {
+     "card": "L-00203",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-26T16:03:33Z"
+    },
+    {
+     "card": "L-00204",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-30T11:58:20Z"
+    },
+    {
+     "card": "L-00205",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-05-31T10:09:50Z"
+    },
+    {
+     "card": "L-00206",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-02T17:06:28Z"
+    },
+    {
+     "card": "L-00207",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-01T11:48:27Z"
+    },
+    {
+     "card": "L-00208",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-03T15:31:17Z"
+    },
+    {
+     "card": "L-00209",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-04T16:27:23Z"
+    },
+    {
+     "card": "L-00210",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-05T16:09:00Z"
+    },
+    {
+     "card": "L-00211",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-07T12:31:42Z"
+    },
+    {
+     "card": "L-00212",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-10T16:21:30Z"
+    },
+    {
+     "card": "L-00213",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-13T09:30:50Z"
+    },
+    {
+     "card": "L-00214",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-13T14:21:04Z"
+    },
+    {
+     "card": "L-00215",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-14T07:47:47Z"
+    },
+    {
+     "card": "L-00216",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-15T14:55:24Z"
+    },
+    {
+     "card": "L-00217",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T13:25:47Z"
+    },
+    {
+     "card": "L-00218",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-22T05:46:35Z"
+    },
+    {
+     "card": "L-00219",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-26T13:45:18Z"
+    },
+    {
+     "card": "L-00220",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-08T17:19:29Z"
+    },
+    {
+     "card": "L-00221",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-08T17:18:54Z"
+    },
+    {
+     "card": "L-00222",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-07T16:22:34Z"
+    },
+    {
+     "card": "L-00223",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-07T16:40:23Z"
+    },
+    {
+     "card": "L-00224",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-04T09:09:34Z"
+    },
+    {
+     "card": "L-00225",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-04T09:08:55Z"
+    },
+    {
+     "card": "L-00226",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-10T17:45:20Z"
+    },
+    {
+     "card": "L-00227",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-10T18:10:30Z"
+    },
+    {
+     "card": "L-00228",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T18:13:02Z"
+    },
+    {
+     "card": "L-00229",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T18:11:54Z"
+    },
+    {
+     "card": "L-00230",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T11:57:05Z"
+    },
+    {
+     "card": "L-00231",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-12T11:56:14Z"
+    },
+    {
+     "card": "L-00232",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-10T18:46:14Z"
+    },
+    {
+     "card": "L-00233",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-10T18:45:58Z"
+    },
+    {
+     "card": "L-00289",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-07T07:36:11Z"
+    },
+    {
+     "card": "L-00290",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-06T08:57:51Z"
+    },
+    {
+     "card": "L-00291",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-05T16:39:27Z"
+    },
+    {
+     "card": "L-00303",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-03T16:57:10Z"
+    },
+    {
+     "card": "L-00304",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-04-08T05:45:17Z"
+    },
+    {
+     "card": "L-00305",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-04T06:44:42Z"
+    },
+    {
+     "card": "L-00306",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-05T13:20:28Z"
+    },
+    {
+     "card": "L-00307",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-15T10:27:48Z"
+    },
+    {
+     "card": "L-00308",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-28T15:02:10Z"
+    },
+    {
+     "card": "L-00309",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-30T15:16:45Z"
+    },
+    {
+     "card": "L-00310",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-04-04T13:51:39Z"
+    },
+    {
+     "card": "L-00311",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-02T19:21:15Z"
+    },
+    {
+     "card": "L-00312",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-05-25T19:25:35Z"
+    },
+    {
+     "card": "L-00313",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T09:10:40Z"
+    },
+    {
+     "card": "L-00314",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-27T09:14:28Z"
+    },
+    {
+     "card": "L-00315",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-21T09:51:40Z"
+    },
+    {
+     "card": "L-00316",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-19T13:10:26Z"
+    },
+    {
+     "card": "L-00327",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T13:24:45Z"
+    },
+    {
+     "card": "L-00328",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-23T06:38:52Z"
+    },
+    {
+     "card": "L-00343",
+     "role": "own",
+     "why": null,
+     "kind": "prompt",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-02-09T10:46:10Z"
+    }
+   ]
+  },
+  {
+   "project": "domov",
+   "documents": [
+    {
+     "card": "L-00431",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:22:03Z"
+    },
+    {
+     "card": "L-00447",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T11:15:18Z"
+    },
+    {
+     "card": "L-00064",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-18T12:18:09Z"
+    },
+    {
+     "card": "L-00448",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T19:03:40Z"
+    },
+    {
+     "card": "L-00065",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-18T10:41:22Z"
+    },
+    {
+     "card": "L-00488",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T19:03:40Z"
+    },
+    {
+     "card": "L-00489",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-03T18:04:15Z"
+    },
+    {
+     "card": "L-00066",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T11:15:18Z"
+    },
+    {
+     "card": "L-00067",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:57:52Z"
+    },
+    {
+     "card": "L-00068",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T07:16:53Z"
+    },
+    {
+     "card": "L-00069",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-22T13:09:18Z"
+    },
+    {
+     "card": "L-00449",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T19:06:01Z"
+    },
+    {
+     "card": "L-00575",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T20:17:53Z"
+    },
+    {
+     "card": "L-00550",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:05:43Z"
+    },
+    {
+     "card": "L-00436",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-28T17:50:41Z"
+    },
+    {
+     "card": "L-00450",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T17:24:57Z"
+    },
+    {
+     "card": "L-00070",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T19:06:01Z"
+    },
+    {
+     "card": "L-00071",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T17:16:39Z"
+    },
+    {
+     "card": "L-00451",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T19:06:01Z"
+    },
+    {
+     "card": "L-00452",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-21T15:30:27Z"
+    },
+    {
+     "card": "L-00542",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T10:52:28Z"
+    },
+    {
+     "card": "L-00551",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T10:46:20Z"
+    },
+    {
+     "card": "L-00072",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T22:43:25Z"
+    },
+    {
+     "card": "L-00453",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00454",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00455",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:28:18Z"
+    },
+    {
+     "card": "L-00456",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:28:18Z"
+    },
+    {
+     "card": "L-00457",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:28:18Z"
+    },
+    {
+     "card": "L-00458",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-17T16:10:32Z"
+    },
+    {
+     "card": "L-00459",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00460",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00461",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-17T16:10:33Z"
+    },
+    {
+     "card": "L-00462",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00463",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-21T13:03:50Z"
+    },
+    {
+     "card": "L-00464",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:30:52Z"
+    },
+    {
+     "card": "L-00465",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:25Z"
+    },
+    {
+     "card": "L-00466",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:25Z"
+    },
+    {
+     "card": "L-00467",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:25Z"
+    },
+    {
+     "card": "L-00468",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:25Z"
+    },
+    {
+     "card": "L-00469",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:31:14Z"
+    },
+    {
+     "card": "L-00470",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:25Z"
+    },
+    {
+     "card": "L-00471",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:29:26Z"
+    },
+    {
+     "card": "L-00490",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:07:00Z"
+    },
+    {
+     "card": "L-00491",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-23T15:23:48Z"
+    },
+    {
+     "card": "L-00492",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T09:59:55Z"
+    },
+    {
+     "card": "L-00493",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00543",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:26:55Z"
+    },
+    {
+     "card": "L-00544",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00545",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T10:24:23Z"
+    },
+    {
+     "card": "L-00547",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T10:52:28Z"
+    },
+    {
+     "card": "L-00576",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T20:47:26Z"
+    },
+    {
+     "card": "L-00592",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:26:55Z"
+    },
+    {
+     "card": "L-00552",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T09:28:14Z"
+    },
+    {
+     "card": "L-00553",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00554",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00555",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:26:39Z"
+    },
+    {
+     "card": "L-00556",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00557",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00558",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T08:44:06Z"
+    },
+    {
+     "card": "L-00559",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T15:38:58Z"
+    },
+    {
+     "card": "L-00560",
+     "role": "own",
+     "why": null,
+     "kind": "napoveda",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:26:39Z"
+    },
+    {
+     "card": "L-00073",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T15:12:32Z"
+    },
+    {
+     "card": "L-00074",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T15:41:13Z"
+    },
+    {
+     "card": "L-00573",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T17:23:00Z"
+    },
+    {
+     "card": "L-00075",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T11:27:16Z"
+    },
+    {
+     "card": "L-00076",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:01:40Z"
+    },
+    {
+     "card": "L-00078",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T13:41:02Z"
+    },
+    {
+     "card": "L-00593",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T09:28:34Z"
+    },
+    {
+     "card": "L-00577",
+     "role": "own",
+     "why": null,
+     "kind": "jiny",
+     "category": "ostatni",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:09:58Z"
+    },
+    {
+     "card": "L-00079",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:47:10Z"
+    },
+    {
+     "card": "L-00080",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-05T12:23:22Z"
+    },
+    {
+     "card": "L-00081",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-18T08:35:23Z"
+    },
+    {
+     "card": "L-00082",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T18:46:21Z"
+    },
+    {
+     "card": "L-00083",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T17:29:27Z"
+    },
+    {
+     "card": "L-00084",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-23T20:01:03Z"
+    },
+    {
+     "card": "L-00085",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:01:40Z"
+    },
+    {
+     "card": "L-00433",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-27T17:46:38Z"
+    },
+    {
+     "card": "L-00438",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T15:15:23Z"
+    },
+    {
+     "card": "L-00443",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-13T11:15:39Z"
+    },
+    {
+     "card": "L-00472",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-13T19:27:12Z"
+    },
+    {
+     "card": "L-00473",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-17T14:17:55Z"
+    },
+    {
+     "card": "L-00474",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T19:43:23Z"
+    },
+    {
+     "card": "L-00475",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-22T18:10:50Z"
+    },
+    {
+     "card": "L-00476",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-23T20:15:25Z"
+    },
+    {
+     "card": "L-00477",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-29T09:16:17Z"
+    },
+    {
+     "card": "L-00494",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T19:53:33Z"
+    },
+    {
+     "card": "L-00524",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-20T10:55:41Z"
+    },
+    {
+     "card": "L-00549",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T09:13:13Z"
+    },
+    {
+     "card": "L-00572",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T15:48:57Z"
+    },
+    {
+     "card": "L-00574",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-24T16:59:55Z"
+    },
+    {
+     "card": "L-00086",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T10:19:56Z"
+    },
+    {
+     "card": "L-00087",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T20:15:22Z"
+    },
+    {
+     "card": "L-00088",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T20:15:22Z"
+    },
+    {
+     "card": "L-00089",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:20:10Z"
+    },
+    {
+     "card": "L-00090",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:20:10Z"
+    },
+    {
+     "card": "L-00091",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:20:10Z"
+    },
+    {
+     "card": "L-00092",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:20:11Z"
+    },
+    {
+     "card": "L-00093",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T09:20:11Z"
+    },
+    {
+     "card": "L-00094",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T15:15:06Z"
+    },
+    {
+     "card": "L-00095",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-05T12:23:22Z"
+    },
+    {
+     "card": "L-00096",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T17:29:45Z"
+    },
+    {
+     "card": "L-00097",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T17:29:27Z"
+    },
+    {
+     "card": "L-00098",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T18:20:48Z"
+    },
+    {
+     "card": "L-00099",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-04T19:52:15Z"
+    },
+    {
+     "card": "L-00100",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T11:29:34Z"
+    },
+    {
+     "card": "L-00101",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:51:11Z"
+    },
+    {
+     "card": "L-00102",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T13:45:08Z"
+    },
+    {
+     "card": "L-00103",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T07:16:53Z"
+    },
+    {
+     "card": "L-00365",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T16:48:12Z"
+    },
+    {
+     "card": "L-00423",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-24T11:47:17Z"
+    },
+    {
+     "card": "L-00424",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-24T16:57:58Z"
+    },
+    {
+     "card": "L-00439",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-31T13:19:18Z"
+    },
+    {
+     "card": "L-00440",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-31T19:41:35Z"
+    },
+    {
+     "card": "L-00444",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-03T16:46:12Z"
+    },
+    {
+     "card": "L-00445",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-03T17:26:00Z"
+    },
+    {
+     "card": "L-00478",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-13T14:12:00Z"
+    },
+    {
+     "card": "L-00479",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-15T16:22:20Z"
+    },
+    {
+     "card": "L-00480",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-17T17:30:22Z"
+    },
+    {
+     "card": "L-00481",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-22T09:25:53Z"
+    },
+    {
+     "card": "L-00482",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-22T12:28:33Z"
+    },
+    {
+     "card": "L-00483",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-22T15:17:17Z"
+    },
+    {
+     "card": "L-00484",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T18:05:35Z"
+    },
+    {
+     "card": "L-00495",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-01T18:26:28Z"
+    },
+    {
+     "card": "L-00496",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-03T17:27:05Z"
+    },
+    {
+     "card": "L-00521",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T07:16:53Z"
+    },
+    {
+     "card": "L-00548",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T20:06:17Z"
+    },
+    {
+     "card": "L-00578",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T20:47:26Z"
+    },
+    {
+     "card": "L-00584",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T11:37:35Z"
+    },
+    {
+     "card": "L-00104",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T11:52:27Z"
+    },
+    {
+     "card": "L-00105",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-24T09:26:03Z"
+    },
+    {
+     "card": "L-00106",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T14:08:12Z"
+    },
+    {
+     "card": "L-00107",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T10:15:20Z"
+    },
+    {
+     "card": "L-00109",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T13:58:44Z"
+    },
+    {
+     "card": "L-00110",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T14:08:12Z"
+    },
+    {
+     "card": "L-00111",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:01:40Z"
+    },
+    {
+     "card": "L-00112",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-23T22:40:57Z"
+    },
+    {
+     "card": "L-00113",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-20T18:20:51Z"
+    },
+    {
+     "card": "L-00114",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-18T09:26:21Z"
+    },
+    {
+     "card": "L-00115",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T20:06:41Z"
+    },
+    {
+     "card": "L-00485",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-28T17:24:40Z"
+    },
+    {
+     "card": "L-00116",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:35:08Z"
+    },
+    {
+     "card": "L-00579",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T20:07:52Z"
+    },
+    {
+     "card": "L-00486",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-17T16:31:06Z"
+    },
+    {
+     "card": "L-00117",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-17T15:26:05Z"
+    },
+    {
+     "card": "L-00118",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-24T12:03:08Z"
+    },
+    {
+     "card": "L-00251",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-22T10:26:32Z"
+    },
+    {
+     "card": "L-00252",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-22T10:26:22Z"
+    },
+    {
+     "card": "L-00288",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-17T09:41:55Z"
+    },
+    {
+     "card": "L-00292",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-15T05:23:37Z"
+    },
+    {
+     "card": "L-00293",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-17T08:13:12Z"
+    },
+    {
+     "card": "L-00294",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-19T17:59:43Z"
+    },
+    {
+     "card": "L-00296",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-11T12:08:33Z"
+    },
+    {
+     "card": "L-00297",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-15T05:22:34Z"
+    },
+    {
+     "card": "L-00298",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-17T08:13:04Z"
+    },
+    {
+     "card": "L-00299",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-19T17:59:32Z"
+    },
+    {
+     "card": "L-00300",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-21T18:42:09Z"
+    },
+    {
+     "card": "L-00301",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-21T20:05:38Z"
+    },
+    {
+     "card": "L-00302",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-11T12:08:12Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00051",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T14:58:41Z"
+    },
+    {
+     "card": "L-00052",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:13:58Z"
+    },
+    {
+     "card": "L-00053",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:27:08Z"
+    },
+    {
+     "card": "L-00054",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:52:45Z"
+    },
+    {
+     "card": "L-00055",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:56:12Z"
+    },
+    {
+     "card": "L-00056",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T16:03:58Z"
+    },
+    {
+     "card": "L-00057",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T16:40:22Z"
+    },
+    {
+     "card": "L-00058",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T17:12:33Z"
+    },
+    {
+     "card": "L-00059",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T17:31:24Z"
+    },
+    {
+     "card": "L-00060",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:03:17Z"
+    },
+    {
+     "card": "L-00061",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00062",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T07:41:29Z"
+    },
+    {
+     "card": "L-00063",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T09:12:43Z"
+    },
+    {
+     "card": "L-00428",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-27T14:29:47Z"
+    },
+    {
+     "card": "L-00442",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T21:35:27Z"
+    },
+    {
+     "card": "L-00446",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-08T14:45:24Z"
+    },
+    {
+     "card": "L-00487",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:42:08Z"
+    },
+    {
+     "card": "L-00523",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:45:15Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    }
+   ]
+  },
+  {
+   "project": "knihovna",
+   "documents": [
+    {
+     "card": "L-00001",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:35:15Z"
+    },
+    {
+     "card": "L-00002",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00003",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-20T09:41:24Z"
+    },
+    {
+     "card": "L-00004",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:10:52Z"
+    },
+    {
+     "card": "L-00006",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T13:20:44Z"
+    },
+    {
+     "card": "L-00007",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-20T09:23:43Z"
+    },
+    {
+     "card": "L-00008",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T16:56:31Z"
+    },
+    {
+     "card": "L-00009",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:13:47Z"
+    },
+    {
+     "card": "L-00010",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00011",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:35:15Z"
+    },
+    {
+     "card": "L-00012",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T07:04:03Z"
+    },
+    {
+     "card": "L-00013",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00014",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-28T19:09:34Z"
+    },
+    {
+     "card": "L-00597",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00015",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-20T09:19:42Z"
+    },
+    {
+     "card": "L-00016",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-28T19:09:34Z"
+    },
+    {
+     "card": "L-00434",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-11-07T23:00:25Z"
+    },
+    {
+     "card": "L-00017",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T09:01:29Z"
+    },
+    {
+     "card": "L-00018",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-23T08:25:19Z"
+    },
+    {
+     "card": "L-00437",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:44Z"
+    },
+    {
+     "card": "L-00425",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:42Z"
+    },
+    {
+     "card": "L-00498",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:35:15Z"
+    },
+    {
+     "card": "L-00019",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-22T16:15:07Z"
+    },
+    {
+     "card": "L-00020",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-22T19:50:57Z"
+    },
+    {
+     "card": "L-00021",
+     "role": "own",
+     "why": null,
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-23T16:12:52Z"
+    },
+    {
+     "card": "L-00598",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:04:54Z"
+    },
+    {
+     "card": "L-00590",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T12:41:08Z"
+    },
+    {
+     "card": "L-00022",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-28T19:44:52Z"
+    },
+    {
+     "card": "L-00546",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-21T14:53:00Z"
+    },
+    {
+     "card": "L-00023",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-22T16:15:30Z"
+    },
+    {
+     "card": "L-00024",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-31T13:29:58Z"
+    },
+    {
+     "card": "L-00025",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-10-22T18:04:47Z"
+    },
+    {
+     "card": "L-00497",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T10:20:56Z"
+    },
+    {
+     "card": "L-00599",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00026",
+     "role": "own",
+     "why": null,
+     "kind": "pohled",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:43Z"
+    },
+    {
+     "card": "L-00435",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-28T19:44:52Z"
+    },
+    {
+     "card": "L-00027",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-22T16:41:05Z"
+    },
+    {
+     "card": "L-00426",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00028",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00029",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-20T09:20:04Z"
+    },
+    {
+     "card": "L-00031",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:40Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "own",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00034",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-20T09:19:35Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "own",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "own",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00051",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T14:58:41Z"
+    },
+    {
+     "card": "L-00052",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:13:58Z"
+    },
+    {
+     "card": "L-00053",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:27:08Z"
+    },
+    {
+     "card": "L-00054",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:52:45Z"
+    },
+    {
+     "card": "L-00055",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:56:12Z"
+    },
+    {
+     "card": "L-00056",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T16:03:58Z"
+    },
+    {
+     "card": "L-00057",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T16:40:22Z"
+    },
+    {
+     "card": "L-00058",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T17:12:33Z"
+    },
+    {
+     "card": "L-00059",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T17:31:24Z"
+    },
+    {
+     "card": "L-00060",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:03:17Z"
+    },
+    {
+     "card": "L-00061",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00062",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T07:41:29Z"
+    },
+    {
+     "card": "L-00063",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T09:12:43Z"
+    },
+    {
+     "card": "L-00428",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-27T14:29:47Z"
+    },
+    {
+     "card": "L-00442",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T21:35:27Z"
+    },
+    {
+     "card": "L-00446",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-08T14:45:24Z"
+    },
+    {
+     "card": "L-00487",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:42:08Z"
+    },
+    {
+     "card": "L-00523",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:45:15Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "own",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    },
+    {
+     "card": "L-00136",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-30T12:15:34Z"
+    },
+    {
+     "card": "L-00137",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-30T19:34:51Z"
+    },
+    {
+     "card": "L-00138",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T11:00:06Z"
+    },
+    {
+     "card": "L-00139",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T11:00:06Z"
+    },
+    {
+     "card": "L-00143",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T10:35:37Z"
+    },
+    {
+     "card": "L-00144",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T10:48:11Z"
+    },
+    {
+     "card": "L-00145",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:49Z"
+    },
+    {
+     "card": "L-00146",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T12:54:34Z"
+    },
+    {
+     "card": "L-00147",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:46Z"
+    },
+    {
+     "card": "L-00148",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-12T12:15:48Z"
+    },
+    {
+     "card": "L-00149",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-10T19:51:55Z"
+    },
+    {
+     "card": "L-00234",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:51Z"
+    },
+    {
+     "card": "L-00235",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:23:18Z"
+    },
+    {
+     "card": "L-00236",
+     "role": "own",
+     "why": null,
+     "kind": "pohled",
+     "category": "registry",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-13T15:34:11Z"
+    },
+    {
+     "card": "L-00237",
+     "role": "own",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-13T15:21:23Z"
+    },
+    {
+     "card": "L-00238",
+     "role": "own",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-10-11T20:27:40Z"
+    },
+    {
+     "card": "L-00239",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-15T04:34:12Z"
+    },
+    {
+     "card": "L-00250",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-07-12T18:38:20Z"
+    },
+    {
+     "card": "L-00253",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00317",
+     "role": "own",
+     "why": null,
+     "kind": "jiny",
+     "category": "ostatni",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-06-24T16:53:10Z"
+    },
+    {
+     "card": "L-00321",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T10:39:56Z"
+    },
+    {
+     "card": "L-00334",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-11T09:43:00Z"
+    },
+    {
+     "card": "L-00335",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T10:30:25Z"
+    },
+    {
+     "card": "L-00350",
+     "role": "own",
+     "why": null,
+     "kind": "pohled",
+     "category": "registry",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:46Z"
+    },
+    {
+     "card": "L-00358",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T08:03:35Z"
+    },
+    {
+     "card": "L-00359",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T06:08:22Z"
+    }
+   ]
+  },
+  {
+   "project": "oko",
+   "documents": [
+    {
+     "card": "L-00499",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    },
+    {
+     "card": "L-00500",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:11:16Z"
+    },
+    {
+     "card": "L-00501",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    },
+    {
+     "card": "L-00580",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T19:54:25Z"
+    },
+    {
+     "card": "L-00591",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T07:27:01Z"
+    },
+    {
+     "card": "L-00594",
+     "role": "own",
+     "why": null,
+     "kind": "jiny",
+     "category": "ostatni",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T07:27:01Z"
+    },
+    {
+     "card": "L-00589",
+     "role": "own",
+     "why": null,
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-12-25T19:35:14Z"
+    },
+    {
+     "card": "L-00595",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T19:59:51Z"
+    },
+    {
+     "card": "L-00503",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T19:37:18Z"
+    },
+    {
+     "card": "L-00504",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T20:04:20Z"
+    },
+    {
+     "card": "L-00596",
+     "role": "own",
+     "why": null,
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T19:54:25Z"
+    },
+    {
+     "card": "L-00505",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    },
+    {
+     "card": "L-00506",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:11:16Z"
+    },
+    {
+     "card": "L-00507",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    },
+    {
+     "card": "L-00140",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T22:52:37Z"
+    },
+    {
+     "card": "L-00141",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T10:39:58Z"
+    },
+    {
+     "card": "L-00142",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-30T12:15:42Z"
+    },
+    {
+     "card": "L-00169",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-13T05:37:43Z"
+    },
+    {
+     "card": "L-00240",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-07-06T09:22:52Z"
+    },
+    {
+     "card": "L-00241",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-27T23:41:00Z"
+    },
+    {
+     "card": "L-00242",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-28T08:17:15Z"
+    },
+    {
+     "card": "L-00243",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-28T08:17:21Z"
+    },
+    {
+     "card": "L-00244",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-28T10:39:57Z"
+    },
+    {
+     "card": "L-00245",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-07-06T09:22:55Z"
+    },
+    {
+     "card": "L-00246",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-07-06T09:23:00Z"
+    },
+    {
+     "card": "L-00247",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-30T13:07:07Z"
+    },
+    {
+     "card": "L-00248",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-28T10:40:01Z"
+    },
+    {
+     "card": "L-00249",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "frozen",
+     "modified": "2026-06-30T12:14:38Z"
+    },
+    {
+     "card": "L-00329",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T23:03:01Z"
+    },
+    {
+     "card": "L-00330",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T23:40:59Z"
+    },
+    {
+     "card": "L-00331",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T09:34:58Z"
+    },
+    {
+     "card": "L-00332",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T10:40:00Z"
+    },
+    {
+     "card": "L-00333",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-27T21:54:02Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00523",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:45:15Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    },
+    {
+     "card": "L-00006",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T13:20:44Z"
+    },
+    {
+     "card": "L-00015",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-20T09:19:42Z"
+    },
+    {
+     "card": "L-00018",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-23T08:25:19Z"
+    },
+    {
+     "card": "L-00590",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T12:41:08Z"
+    },
+    {
+     "card": "L-00497",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T10:20:56Z"
+    },
+    {
+     "card": "L-00064",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-18T12:18:09Z"
+    },
+    {
+     "card": "L-00066",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T11:15:18Z"
+    },
+    {
+     "card": "L-00593",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T09:28:34Z"
+    },
+    {
+     "card": "L-00087",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-25T20:15:22Z"
+    },
+    {
+     "card": "L-00102",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T13:45:08Z"
+    },
+    {
+     "card": "L-00363",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T17:01:12Z"
+    },
+    {
+     "card": "L-00167",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "poznamky",
+     "category": "poznamky",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-14T19:45:45Z"
+    },
+    {
+     "card": "L-00350",
+     "role": "assigned",
+     "why": "štítek oko",
+     "kind": "pohled",
+     "category": "registry",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:46Z"
+    }
+   ]
+  },
+  {
+   "project": "laborator",
+   "documents": [
+    {
+     "card": "L-00508",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:29:37Z"
+    },
+    {
+     "card": "L-00517",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:28:05Z"
+    },
+    {
+     "card": "L-00509",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:13:07Z"
+    },
+    {
+     "card": "L-00510",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:29:37Z"
+    },
+    {
+     "card": "L-00518",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-12-19T11:28:05Z"
+    },
+    {
+     "card": "L-00519",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-12-19T11:28:05Z"
+    },
+    {
+     "card": "L-00511",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:13:06Z"
+    },
+    {
+     "card": "L-00512",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:53:26Z"
+    },
+    {
+     "card": "L-00513",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:53:26Z"
+    },
+    {
+     "card": "L-00514",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:13:06Z"
+    },
+    {
+     "card": "L-00515",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T12:24:49Z"
+    },
+    {
+     "card": "L-00520",
+     "role": "own",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:28:51Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00523",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:45:15Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    },
+    {
+     "card": "L-00001",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:35:15Z"
+    },
+    {
+     "card": "L-00016",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-28T19:09:34Z"
+    },
+    {
+     "card": "L-00437",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:44Z"
+    },
+    {
+     "card": "L-00425",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:42Z"
+    },
+    {
+     "card": "L-00498",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:35:15Z"
+    },
+    {
+     "card": "L-00022",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "draft",
+     "modified": "2026-10-28T19:44:52Z"
+    },
+    {
+     "card": "L-00031",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-12-19T11:33:40Z"
+    },
+    {
+     "card": "L-00055",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T15:56:12Z"
+    },
+    {
+     "card": "L-00548",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "rozhodnuti",
+     "category": "rozhodnuti",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T20:06:17Z"
+    },
+    {
+     "card": "L-00136",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-30T12:15:34Z"
+    },
+    {
+     "card": "L-00137",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-30T19:34:51Z"
+    },
+    {
+     "card": "L-00234",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:51Z"
+    },
+    {
+     "card": "L-00235",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:23:18Z"
+    },
+    {
+     "card": "L-00236",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "pohled",
+     "category": "registry",
+     "work": "archiv",
+     "status": "archived",
+     "modified": "2026-07-13T15:34:11Z"
+    },
+    {
+     "card": "L-00321",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-28T10:39:56Z"
+    },
+    {
+     "card": "L-00350",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "pohled",
+     "category": "registry",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-06T09:22:46Z"
+    },
+    {
+     "card": "L-00358",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T08:03:35Z"
+    },
+    {
+     "card": "L-00359",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-29T06:08:22Z"
+    }
+   ]
+  },
+  {
+   "project": "adel-4x",
+   "documents": [
+    {
+     "card": "L-00525",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:16:32Z"
+    },
+    {
+     "card": "L-00526",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T11:13:52Z"
+    },
+    {
+     "card": "L-00527",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:17:24Z"
+    },
+    {
+     "card": "L-00528",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:42Z"
+    },
+    {
+     "card": "L-00529",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:42Z"
+    },
+    {
+     "card": "L-00530",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:42Z"
+    },
+    {
+     "card": "L-00531",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:43Z"
+    },
+    {
+     "card": "L-00532",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:43Z"
+    },
+    {
+     "card": "L-00533",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:43Z"
+    },
+    {
+     "card": "L-00534",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:43Z"
+    },
+    {
+     "card": "L-00535",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:16:43Z"
+    },
+    {
+     "card": "L-00536",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:13:52Z"
+    },
+    {
+     "card": "L-00537",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:17:24Z"
+    },
+    {
+     "card": "L-00538",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:17:24Z"
+    },
+    {
+     "card": "L-00539",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:13:52Z"
+    },
+    {
+     "card": "L-00540",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-19T11:17:24Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00523",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:45:15Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    },
+    {
+     "card": "L-00254",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00255",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:26:59Z"
+    },
+    {
+     "card": "L-00256",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:02Z"
+    },
+    {
+     "card": "L-00257",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00258",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:00Z"
+    },
+    {
+     "card": "L-00259",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:00Z"
+    },
+    {
+     "card": "L-00260",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00261",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00262",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00263",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00264",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00265",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:54Z"
+    },
+    {
+     "card": "L-00266",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:45Z"
+    },
+    {
+     "card": "L-00267",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:17Z"
+    },
+    {
+     "card": "L-00268",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:11Z"
+    },
+    {
+     "card": "L-00269",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:07Z"
+    },
+    {
+     "card": "L-00270",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:03Z"
+    },
+    {
+     "card": "L-00271",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:11Z"
+    },
+    {
+     "card": "L-00272",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:03Z"
+    },
+    {
+     "card": "L-00273",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:00Z"
+    },
+    {
+     "card": "L-00274",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:32Z"
+    },
+    {
+     "card": "L-00275",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:30:51Z"
+    },
+    {
+     "card": "L-00276",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:40Z"
+    },
+    {
+     "card": "L-00277",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:35Z"
+    },
+    {
+     "card": "L-00278",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-23T05:31:30Z"
+    },
+    {
+     "card": "L-00279",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:00Z"
+    },
+    {
+     "card": "L-00280",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:26:59Z"
+    },
+    {
+     "card": "L-00281",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:00Z"
+    },
+    {
+     "card": "L-00282",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00283",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:01Z"
+    },
+    {
+     "card": "L-00284",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:26:59Z"
+    },
+    {
+     "card": "L-00285",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:26:59Z"
+    },
+    {
+     "card": "L-00286",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:26:59Z"
+    },
+    {
+     "card": "L-00287",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T05:27:00Z"
+    },
+    {
+     "card": "L-00150",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "active",
+     "modified": "2026-07-17T17:18:24Z"
+    },
+    {
+     "card": "L-00318",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-15T16:09:58Z"
+    },
+    {
+     "card": "L-00319",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-09-06T15:58:05Z"
+    },
+    {
+     "card": "L-00320",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-09-08T16:16:56Z"
+    },
+    {
+     "card": "L-00322",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-08-07T06:39:54Z"
+    },
+    {
+     "card": "L-00323",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T16:35:28Z"
+    },
+    {
+     "card": "L-00324",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T17:19:30Z"
+    },
+    {
+     "card": "L-00325",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-28T10:55:34Z"
+    },
+    {
+     "card": "L-00326",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T10:28:58Z"
+    },
+    {
+     "card": "L-00336",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T10:28:58Z"
+    },
+    {
+     "card": "L-00337",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-02-09T04:54:17Z"
+    },
+    {
+     "card": "L-00338",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-15T10:27:46Z"
+    },
+    {
+     "card": "L-00339",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-04-11T17:23:59Z"
+    },
+    {
+     "card": "L-00340",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-06-13T17:59:22Z"
+    },
+    {
+     "card": "L-00341",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-15T16:09:53Z"
+    },
+    {
+     "card": "L-00342",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-01-13T08:45:01Z"
+    },
+    {
+     "card": "L-00344",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-02-09T04:55:09Z"
+    },
+    {
+     "card": "L-00345",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-04-11T17:23:56Z"
+    },
+    {
+     "card": "L-00346",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T12:40:29Z"
+    },
+    {
+     "card": "L-00347",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-08-07T18:34:49Z"
+    },
+    {
+     "card": "L-00348",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-08-13T10:35:01Z"
+    },
+    {
+     "card": "L-00349",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-27T10:28:58Z"
+    },
+    {
+     "card": "L-00351",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "podklad",
+     "category": "navrhy",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-08-03T12:33:49Z"
+    },
+    {
+     "card": "L-00354",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-15T10:27:54Z"
+    },
+    {
+     "card": "L-00355",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-04-11T17:24:16Z"
+    },
+    {
+     "card": "L-00356",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-07-15T16:09:56Z"
+    },
+    {
+     "card": "L-00357",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-03-30T15:40:09Z"
+    },
+    {
+     "card": "L-00362",
+     "role": "assigned",
+     "why": "lore a svět Adel, ze kterého hra vychází",
+     "kind": "dilo",
+     "category": "dilo",
+     "work": "archiv",
+     "status": "superseded",
+     "modified": "2026-02-09T04:55:14Z"
+    }
+   ]
+  },
+  {
+   "project": "thinkcentre",
+   "documents": [
+    {
+     "card": "L-00561",
+     "role": "own",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T11:07:43Z"
+    },
+    {
+     "card": "L-00562",
+     "role": "own",
+     "why": null,
+     "kind": "architektura",
+     "category": "architektura",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T14:27:03Z"
+    },
+    {
+     "card": "L-00563",
+     "role": "own",
+     "why": null,
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T19:49:20Z"
+    },
+    {
+     "card": "L-00565",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T14:27:03Z"
+    },
+    {
+     "card": "L-00566",
+     "role": "own",
+     "why": null,
+     "kind": "poznamky_pro_claude",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T11:05:55Z"
+    },
+    {
+     "card": "L-00567",
+     "role": "own",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T15:22:23Z"
+    },
+    {
+     "card": "L-00568",
+     "role": "own",
+     "why": null,
+     "kind": "profil",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T11:07:43Z"
+    },
+    {
+     "card": "L-00569",
+     "role": "own",
+     "why": null,
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T19:49:20Z"
+    },
+    {
+     "card": "L-00570",
+     "role": "own",
+     "why": null,
+     "kind": "kandidati",
+     "category": "poznamky",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T11:05:55Z"
+    },
+    {
+     "card": "L-00571",
+     "role": "own",
+     "why": null,
+     "kind": "changelog",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-24T19:49:20Z"
+    },
+    {
+     "card": "L-00032",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "claude_zaklad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00033",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T19:30:36Z"
+    },
+    {
+     "card": "L-00035",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "historie",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-10-23T17:17:01Z"
+    },
+    {
+     "card": "L-00036",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00427",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "pokyny",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-30T16:16:18Z"
+    },
+    {
+     "card": "L-00441",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00037",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "rad",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:04:46Z"
+    },
+    {
+     "card": "L-00038",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "readme",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:39:36Z"
+    },
+    {
+     "card": "L-00048",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "stav_ekosystemu",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T15:11:20Z"
+    },
+    {
+     "card": "L-00049",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "registr",
+     "category": "registry",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-11-07T23:06:13Z"
+    },
+    {
+     "card": "L-00522",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-19T14:42:29Z"
+    },
+    {
+     "card": "L-00050",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "ustava",
+     "category": "ustava",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-10-22T18:02:57Z"
+    },
+    {
+     "card": "L-00604",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:36:31Z"
+    },
+    {
+     "card": "L-00582",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T17:41:41Z"
+    },
+    {
+     "card": "L-00586",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-25T18:09:23Z"
+    },
+    {
+     "card": "L-00601",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T13:00:39Z"
+    },
+    {
+     "card": "L-00603",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "vyhlaska",
+     "category": "vyhlasky",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-26T15:10:36Z"
+    },
+    {
+     "card": "L-00593",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T09:28:34Z"
+    },
+    {
+     "card": "L-00549",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T09:13:13Z"
+    },
+    {
+     "card": "L-00572",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-24T15:48:57Z"
+    },
+    {
+     "card": "L-00574",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-24T16:59:55Z"
+    },
+    {
+     "card": "L-00501",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "denik",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    },
+    {
+     "card": "L-00505",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "stav",
+     "category": "stav",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-26T08:00:18Z"
+    }
+   ]
+  }
+ ]
+}

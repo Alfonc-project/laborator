@@ -1,21 +1,24 @@
 // Nástěnka práce ekosystému: kdo co právě dělá (Adam 2026-10-23, vyhláška V0013). Každá session píše JEN svůj záznam, čte všechny.
 // Originál vydává Knihovna ve vývěsce (nastroje/); v projektu leží stažený v docs/ekosystem/nastroje/ — needitovat.
 // Bez závislostí (Node 18+), spouští se z kořene repa projektu.
-// Originál na Pi (~/nastenka/, přes ssh), protože Pi běží pořád a NAS je v noci vypnutý (Adam 2026-11-30, vyhláška V0017).
-// Kopii na NAS (X:/pracovni/nastenka/) dělá Pi samo, jen při změně; nástroj ji jen čte, když Pi nejde.
-// Adresa Pi: proměnná EKOSYSTEM_PI (čárkami víc adres podle pořadí), jinak pi5, pi5-ts (alias v ~/.ssh/config).
+// Originál drží služba board_messages (dnes Pi, ~/nastenka/ přes ssh; kdo a kde, najde drzitel.mjs), protože Pi běží pořád a NAS je v noci vypnutý (Adam 2026-11-30, vyhláška V0017).
+// Kopii na NAS (pracovni/nastenka/) dělá Pi samo, jen při změně; nástroj ji jen čte, když Pi nejde.
+// Kde je NAS: proměnná EKOSYSTEM_NAS, jinak X:/ ve Windows a /mnt/nas v Linuxu.
+// Proměnná EKOSYSTEM_PI (čárkami víc adres) hledání držitele obejde.
 // Živý stav jako health (Ústava §4.4) — mimo git; historie v <id>.log (append-only).
 // Použití:
 //   node <cesta>/nastenka.mjs                       výpis všech sessions (--json pro skripty)
 //   node <cesta>/nastenka.mjs zapis "co dělám" [--krok "rozdělaný krok"] [--dotyka "soubor,zdroj"] [--potrebuje "…"]
 //   --id <projekt-stroj>   jinak z repa a jména stroje (knihovna-minipc, domov-minipc, domov-dell)
-import { readFileSync, readdirSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename } from "node:path";
 import { hostname } from "node:os";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { jmeno, naDrzitele, upozorneni } from "./drzitel.mjs";
 
-export const NAS = "X:/pracovni/nastenka"; // jen kopie, kterou dělá Pi; čte se, když Pi nejde
+export const nasSlozka = (nazev) =>
+  `${process.env.EKOSYSTEM_NAS || (process.platform === "win32" ? "X:" : "/mnt/nas")}/pracovni/${nazev}`;
+export const NAS = nasSlozka("nastenka"); // jen kopie, kterou dělá Pi; čte se, když Pi nejde
 const STARE_MIN = 120; // záznam starší než 2 h = session nejspíš skončila
 
 const REPO_NA_PROJEKT = { server: "domov", edo_companion: "edo" };
@@ -34,23 +37,17 @@ export function vychoziId(koren = korenRepa()) {
 // Jméno souboru z id session nebo odesílatele: jen bezpečné znaky (jde do shellu na Pi).
 export const bezpecneJmeno = (s) => typeof s === "string" && /^[A-Za-z0-9_.-]+$/.test(s) && !s.startsWith(".");
 
-// ── Pi jako úložiště originálu (sdílí i zpravy.mjs) ─────────────────────────────────────────────────────────────────
-export const piHosty = () => (process.env.EKOSYSTEM_PI || "pi5,pi5-ts").split(",").map((h) => h.trim()).filter(Boolean);
+// ── Úložiště originálu u držitele služby (sdílí i zpravy.mjs) ──────────────────────────────────────────────────────
+export const SLUZBA = "board_messages";
+export const naPi = (skript, volby) => naDrzitele(SLUZBA, skript, volby); // jméno z doby, kdy službu mohl držet jen Pi
 
-// Spustí shellový skript na Pi; skript jde na stdin (žádný limit délky příkazové řádky). Další adresu zkusí jen,
-// když se nepodařilo spojení (ssh vrací 255, nebo vypršel čas). Vrací stdout, když Pi nejde, hodí chybu.
-export function naPi(skript, { timeout = 10000 } = {}) {
-  let chyba = new Error("Pi: žádná adresa (EKOSYSTEM_PI)");
-  for (const host of piHosty()) {
-    try {
-      return execFileSync("ssh", ["-o", "BatchMode=yes", "-o", "ConnectTimeout=4", host, "sh -s"],
-        { input: skript, timeout, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
-    } catch (e) {
-      chyba = e;
-      if (e.status !== 255 && !e.signal) throw e; // spojení bylo, selhal skript: jiná adresa nepomůže
-    }
-  }
-  throw chyba;
+// Přečte ze složky na NAS soubory s danou koncovkou, vrací jejich texty. Čte je vedlejší proces s časovým limitem:
+// NAS je v noci vypnutý a v Linuxu připojený přes NFS natvrdo, takže by čtení mohlo čekat donekonečna.
+export function ctiZNas(slozka, koncovka, { timeout = 5000 } = {}) {
+  const kod = 'const fs=require("fs"),[d,k]=process.argv.slice(1);'
+    + 'process.stdout.write(JSON.stringify(fs.readdirSync(d).filter((f)=>f.endsWith(k)).map((f)=>fs.readFileSync(d+"/"+f,"utf8"))))';
+  return JSON.parse(execFileSync(process.execPath, ["-e", kod, slozka, koncovka],
+    { timeout, killSignal: "SIGKILL", encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }));
 }
 
 // Kus skriptu: zapíše text do souboru na Pi (cíl je cesta pro shell, např. "$HOME/nastenka/x.json").
@@ -76,7 +73,7 @@ export function zapis(z) {
     naPi(`set -e\nmkdir -p ${d}\n${zapisNaPi(`${d}/.${z.id}.json.tmp`, json)}mv ${d}/.${z.id}.json.tmp ${d}/${z.id}.json\n`
       + zapisNaPi(`${d}/${z.id}.log`, radek, true));
     return { pi: true };
-  } catch { return { pi: false }; }
+  } catch (e) { return { pi: false, duvod: String(e.stderr || e.message).trim().split("\n").at(-1) }; }
 }
 
 const ctiZaznamy = (out) => out.split(/\n(?=\{)/).filter((s) => s.trim()).flatMap((s) => { try { return [JSON.parse(s)]; } catch { return []; } });
@@ -84,11 +81,11 @@ const ctiZaznamy = (out) => out.split(/\n(?=\{)/).filter((s) => s.trim()).flatMa
 // Přečte všechny záznamy: z Pi, a když nejde, z kopie na NAS (může být o chvíli starší). Vrací { zdroj, zaznamy }.
 export function nacti() {
   try {
-    return { zdroj: "Pi", zaznamy: ctiZaznamy(naPi('cat "$HOME"/nastenka/*.json 2>/dev/null || true', { timeout: 8000 })) };
+    const zaznamy = ctiZaznamy(naPi('cat "$HOME"/nastenka/*.json 2>/dev/null || true', { timeout: 8000 }));
+    return { zdroj: jmeno(SLUZBA), zaznamy };
   } catch { /* zkusit kopii na NAS */ }
   try {
-    const soubory = readdirSync(NAS).filter((f) => f.endsWith(".json"));
-    return { zdroj: "kopie na NAS (Pi nedostupné)", zaznamy: soubory.map((f) => JSON.parse(readFileSync(join(NAS, f), "utf8"))) };
+    return { zdroj: "kopie na NAS (Pi nedostupné)", zaznamy: ctiZNas(NAS, ".json").flatMap(ctiZaznamy) };
   } catch {
     return { zdroj: "nedostupná (Pi ani NAS)", zaznamy: [] };
   }
@@ -117,13 +114,14 @@ export function hlavni(argv = process.argv.slice(2)) {
     if (!cinnost) { console.error("Chybí text: nastenka.mjs zapis \"co dělám\""); process.exitCode = 1; return; }
     if (!bezpecneJmeno(id)) { console.error(`Neplatné id session: ${id}`); process.exitCode = 1; return; }
     const v = zapis(zaznam({ id, cinnost, krok, dotyka, potrebuje }));
-    console.log(`${id}: ${v.pi ? "zapsáno na Pi" : "NEZAPSÁNO — Pi nedostupné (ssh pi5 / pi5-ts, proměnná EKOSYSTEM_PI)"}`);
+    console.log(`${id}: ${v.pi ? `zapsáno na ${jmeno(SLUZBA)}` : `NEZAPSÁNO — ${jmeno(SLUZBA)} nedostupné (${v.duvod})`}`);
     process.exitCode = v.pi ? 0 : 1;
     return;
   }
   const { zdroj, zaznamy } = nacti();
   if (args.includes("--json")) { console.log(JSON.stringify({ zdroj, zaznamy }, null, 1)); return; }
   console.log(`Nástěnka (${zdroj})`);
+  if (!process.env.EKOSYSTEM_PI && upozorneni()) console.log(`  Pozor: ${upozorneni()}`);
   for (const z of zaznamy.sort((a, b) => b.updated.localeCompare(a.updated))) {
     const st = stariMin(z);
     console.log(`  ${z.id.padEnd(18)} před ${st} min${st > STARE_MIN ? " (staré)" : ""}  ${z.activity}`);

@@ -226,6 +226,26 @@
       "type": "string",
       "pattern": "^[0-9a-f]{64}$",
       "description": "celý otisk obsahu (pro doc.sha256 v document_annotation)"
+     },
+     "kind_from": {
+      "enum": [
+       "header",
+       "pravidlo",
+       "vychozi"
+      ],
+      "description": "odkud je druh: hlavička document/1, pravidlo slovníku ekosystem/DRUHY.json, nebo výchozí jiny (2026-12-20, nepovinné)"
+     },
+     "category": {
+      "type": "string",
+      "description": "kategorie druhu ze slovníku druhů (kartoteka/vydej/druhy.json); pořadí kategorií je pořadí na stránce (2026-12-20, nepovinné)"
+     },
+     "work": {
+      "enum": [
+       "pracovni",
+       "reference",
+       "archiv"
+      ],
+      "description": "práce: odvozená z kategorie, nahrazené a archivní = archiv (2026-12-20, nepovinné)"
      }
     }
    }

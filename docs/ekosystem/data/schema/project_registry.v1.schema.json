@@ -1,0 +1,152 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/project_registry.v1",
+ "title": "project_registry",
+ "description": "Registr projektů ekosystému: kde leží (stroj = id z console_config Domova, absolutní cesta), co z repa smí ukázat appka, štítek. Originál synchronizace/projekty.json Knihovny.",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "project_registry"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "state",
+     "tag",
+     "repo",
+     "locations",
+     "docs",
+     "note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "state": {
+      "enum": [
+       "aktivni",
+       "pozastaven"
+      ]
+     },
+     "tag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "repo": {
+      "type": "object",
+      "required": [
+       "origin",
+       "nas"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "origin": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "nas": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "locations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "machine",
+        "path"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "machine": {
+         "type": "string",
+         "minLength": 1
+        },
+        "path": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "docs": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "include",
+         "exclude",
+         "top"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "include": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "exclude": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "top": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       }
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

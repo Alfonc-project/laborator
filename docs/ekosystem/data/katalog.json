@@ -389,6 +389,14 @@
   },
   {
    "group": "Nástroje a postupy",
+   "name": "AGENTS.md — pokyny pro agenty mimo Claude Code (Codex, Gemini): čti základ, ruční strážce, nástěnka a zprávy s vlastním --id",
+   "kind": "postup",
+   "maturity": "návrh → 1 projekt (oko, laborator, 2026-12-19)",
+   "where": "Knihovna",
+   "links": "oko/AGENTS.md; do vývěsky, až se osvědčí"
+  },
+  {
+   "group": "Nástroje a postupy",
    "name": "Ověřování záloh (backup_audit v1; týdně noční snímek; backup.verified / backup.verify_failed, verify v profilu, alert_policy backup_verify) — Pi ověřuje i zálohy ostatních projektů",
    "kind": "postup + tvar",
    "maturity": "1 projekt (Domov, na Pi běží od 2026-12-01: 14 cílů v config/backup_audit.json, první běh vše v pořádku; nový cíl = řádek Domovu)",

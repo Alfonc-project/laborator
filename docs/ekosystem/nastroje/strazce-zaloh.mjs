@@ -9,7 +9,7 @@
 // Je to pojistka proti omylu, ne proti agentovi, který se rozhodne škodit (umí obejít regulární výrazy).
 // Skutečnou ochranu drží vrstvy 2 a 3: zálohy, které se brání samy, a neměnné snímky na NAS.
 // Originál vydává Knihovna ve vývěsce (nastroje/) — needitovat v projektu.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -110,7 +110,9 @@ export function spustPriklady(P = nactiPravidla()) {
   return { celkem: P.priklady.length + P.priklady_souboru.length, chyby };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// Skutečné cesty: přes odkaz nebo s jinou velikostí písmene disku by se strážce jinak mlčky nespustil.
+const skutecna = (c) => { const r = realpathSync.native(c); return process.platform === "win32" ? r.toLowerCase() : r; };
+if (process.argv[1] && existsSync(process.argv[1]) && skutecna(fileURLToPath(import.meta.url)) === skutecna(process.argv[1])) {
   const [, , prikaz, arg] = process.argv;
   const kod = { allow: 0, ask: 1, deny: 2 };
   if (!prikaz) hook();

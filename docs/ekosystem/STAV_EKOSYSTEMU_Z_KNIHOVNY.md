@@ -32,9 +32,13 @@ ustava: 0.6.0
 
 | Projekt | Poslední commit | Verze | Deskriptor | Kopie Ústavy | Vývěska | Profil | CLAUDE.md | Kandidáti | Nepotvrzené vyhlášky |
 |---|---|---|---|---|---|---|---|---|---|
-| **edo** (pozastaven) | `9f8d96a` 2026-07-14 | 0.18.0 | v1 | v0.5 (neshoduje se s žádným vydáním) | nestažena | ne | odkaz na Knihovnu | — | V0001, V0002, V0003, V0004, V0005, V0006, V0007, V0008, V0009, V0010!, V0011, V0012!, V0013, V0014, V0015!, V0016, V0017! |
-| **domov** | `b37f124` 2026-12-05 | 0.10.0 | v3 | v0.7.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 53 (44 čeká) | — |
-| **knihovna** | `8b5cd0e` 2026-12-19 | — | — | v0.7.0 (shodná s vydáním) | originál | ano | importuje základ | — | — |
+| **edo** (pozastaven) | `9f8d96a` 2026-07-14 | 0.18.0 | v1 | v0.5 (neshoduje se s žádným vydáním) | nestažena | ne | odkaz na Knihovnu | — | V0001, V0002, V0003, V0004, V0005, V0006, V0007, V0008, V0009, V0010!, V0011, V0012!, V0013, V0014, V0015!, V0016, V0017!, V0018, V0019, V0020, V0021, V0022! |
+| **domov** | `8a6dd77` 2026-12-26 | 0.10.0 | v3 | v0.7.0 (shodná s vydáním) | zastaralá (2 norem) | ano | importuje základ | 82 (46 čeká) | V0021, V0022! |
+| **knihovna** | `a9b6742` 2026-12-26 | — | — | v0.7.0 (shodná s vydáním) | originál | ano | importuje základ | — | — |
+| **oko** | `d7fc4cc` 2026-12-26 | — | — | v0.7.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 2 (2 čeká) | V0022! |
+| **laborator** | `f5570e3` 2026-12-19 | — | — | v0.7.0 (shodná s vydáním) | zastaralá (5 norem) | ano | importuje základ | 1 (1 čeká) | V0018, V0019, V0020, V0021, V0022! |
+| **adel-4x** | `8814dc8` 2026-12-19 | — | — | v0.7.0 (shodná s vydáním) | zastaralá (5 norem) | ano | importuje základ | 1 (1 čeká) | V0018, V0019, V0020, V0021, V0022! |
+| **thinkcentre** | `1789f0a` 2026-12-24 | — | — | v0.7.0 (shodná s vydáním) | zastaralá (4 norem) | ano | importuje základ | 1 (1 čeká) | V0019, V0020, V0021, V0022! |
 
 **Drift a chybějící věci:**
 
@@ -43,6 +47,15 @@ ustava: 0.6.0
 - **edo** *(pozastaven)*: vývěska nestažena
 - **edo** *(pozastaven)*: profil chybí
 - **edo** *(pozastaven)*: nepotvrzená povinná vyhláška
+- **domov**: vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0021-pokyny-pro-agenty.md
+- **domov**: nepotvrzená povinná vyhláška
+- **oko**: nepotvrzená povinná vyhláška
+- **laborator**: vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md
+- **laborator**: nepotvrzená povinná vyhláška
+- **adel-4x**: vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md
+- **adel-4x**: nepotvrzená povinná vyhláška
+- **thinkcentre**: vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md
+- **thinkcentre**: nepotvrzená povinná vyhláška
 <!-- /GENEROVANO §0 -->
 
 ---
@@ -55,14 +68,18 @@ ustava: 0.6.0
 | Projekt | Verze | Hlásí se k Ústavě | Kopie Ústavy | Fáze (z profilu) | Profil z | Poznámka (registr) |
 |---|---|---|---|---|---|---|
 | **edo** (pozastaven) | 0.18.0 | — (profil chybí) | v0.5 (neshoduje se s žádným vydáním) | — (profil chybí) | — | POZASTAVEN (Adam 2026-10-22, V0006): učební a referenční instance. Do odvolání zastavený (Adam 2026-10-23): jen se z něj bere a inspiruje, nic se kolem něj nedělá; předělá se podle nových standardů. Holý repozitář na NAS chybí (standard záloh). |
-| **domov** | 0.10.0 | 0.7.0 | v0.7.0 (shodná s vydáním) | F0–F9 hotové (zabezpečení DSM a ACL, noční záloha cloudu a router odložené na test ostrého provozu). Další fázi vybere Adam. Plán v `CLAUDE.md` §5. Kandidáti z F3–F9 (F9: `conversation`, `conversation_key`, `chat_message` s doplněním `attachments` a `event`; F8: retence a typy `event`, `log_entry`, `alert_policy`, `disk_health`, `backup_profile`, `backup_manifest`, události `machine.wake_*` a `machine.sleep_*`; F7: `privacy_keys`, `note` v2 a v3, `vault_node`, `vault_trash_item`, `cloud_quota` v2, `folder_key`, `notebook`, `notebook_key`; Social: `space`, `thread`, `post`, `attachment`, `link`, `inbox_entry`, rozšíření `search_result` o vlákna; `file_item`, `cloud_quota`, `file_share`, `content_item`, `progress`, `content_check`, `intake_hold`, `clip`, `note`, `search_result`, rozšíření `command` v2 o `note.delete` a další) jsou v `docs/USTAVA_KANDIDATI.md`. | 2026-12-01 | Patří pod OKO, první reálná stavba OKO. Kanonická schémata bere z vývěsky (docs/ekosystem/common/, V0011, E4 2026-10-23); v schema/ jen kandidáti a domov.defs. |
-| **knihovna** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | K0, K1, K1b (Ústava v0.7), K2 `common` hotové; **K3 synchronizace** (K3.1–K3.5 hotové, stav ekosystému generovaný z dat); **Kartotéka** (rejstřík, vazby, vztahy, stálá čísla lístků) a zadání **Čítárny** pro Domov (Č1 hotovo); K4 laboratoř K4.1–K4.4. | 2026-11-30 | Originál Ústavy a vývěska. Deskriptor zatím nemá. |
+| **domov** | 0.10.0 | 0.7.0 | v0.7.0 (shodná s vydáním) | F0–F9 hotové (zabezpečení DSM a ACL, noční záloha cloudu a router odložené na test ostrého provozu). Další fázi vybere Adam. Plán v `CLAUDE.md` §5. Kandidáti z F3–F9 (F9: `conversation`, `conversation_key`, `chat_message` s doplněním `attachments` a `event`; F8: retence a typy `event`, `log_entry`, `alert_policy`, `disk_health`, `backup_profile`, `backup_manifest`, události `machine.wake_*` a `machine.sleep_*`; F7: `privacy_keys`, `note` v2 a v3, `vault_node`, `vault_trash_item`, `cloud_quota` v2, `folder_key`, `notebook`, `notebook_key`; Social: `space`, `thread`, `post`, `attachment`, `link`, `inbox_entry`, rozšíření `search_result` o vlákna; `file_item`, `cloud_quota`, `file_share`, `content_item`, `progress`, `content_check`, `intake_hold`, `clip`, `note`, `search_result`, rozšíření `command` v2 o `note.delete` a další) jsou v `docs/USTAVA_KANDIDATI.md`. | 2026-12-25 | Patří pod OKO, první reálná stavba OKO. Kanonická schémata bere z vývěsky (docs/ekosystem/common/, V0011, E4 2026-10-23); v schema/ jen kandidáti a domov.defs. |
+| **knihovna** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | K0, K1, K1b (Ústava v0.7), K2 `common` hotové; **K3 synchronizace** (K3.1–K3.5 hotové, stav ekosystému generovaný z dat); **Kartotéka** (rejstřík, vazby, vztahy, stálá čísla lístků) a zadání **Čítárny** pro Domov (Č1 hotovo); K4 laboratoř K4.1–K4.4. | 2026-12-20 | Originál Ústavy a vývěska. Deskriptor zatím nemá. |
+| **oko** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | O0 hotová; O1 hlídač s pamětí, kroky H1, H2 (zprávy na Telegram) a H3 (paměť ekosystému), běží na Dellu na zkoušku od 2026-12-26 (`docs/PLAN_HLIDAC.md`) | 2026-12-26 | Založeno 2026-12-19 (Adam). Operátorská konzole; převezme funkční díly z Domova. Fáze O0 (promýšlí se). GitHub od 2026-12-19. Staví se na ThinkCentru v Linuxu (Adam 2026-12-24). |
+| **laborator** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | L0 — převzetí originálů z Knihovny a plán prvních pokusů | 2026-12-19 | Založeno 2026-12-19 (Adam). Originály zatím v Knihovně (laborator/, LABORATOR_NAVRH, KONTEXT_NAVRH), převzetí je krok L0. GitHub od 2026-12-19. Linuxová část na ThinkCentru (Adam 2026-12-24). |
+| **adel-4x** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | A0 — promyslet první prototyp (konvence, moduly pro pracanty) | 2026-12-19 | Založeno 2026-12-19 (Adam). Hra ze světa Adel, tahoun laboratoře. Adel odtajněn (Adam 2026-12-19); GitHub a zveřejnění až s přechodem Adel na veřejný režim. Do Kartotéky až s přechodem. |
+| **thinkcentre** | — | 0.7.0 | v0.7.0 (shodná s vydáním) | T0 Windows hotová, T1 dva systémy a společný disk | 2026-12-24 | Založeno 2026-12-24 (Adam). Malá laboratoř na jednom stroji: hardware, dva systémy, společný disk, poznatky. Pracuje se přímo na ThinkCentru; kopie na minipc jen pro čtení Knihovnou. |
 
 | Norma | Verze | Aktualizováno | Hlásí se k Ústavě | Stav | Originál |
 |---|---|---|---|---|---|
 | **Ústava ekosystému** | 0.7.0 | 2026-10-22 | 0.7.0 | active | `vyveska/USTAVA_EKOSYSTEMU.md` |
 | **Řád dokumentace** | 0.3.1 | 2026-10-22 | 0.6.0 | active | `vyveska/RAD_DOKUMENTACE.md` |
-| **Základ pro Claude Code** | 0.2.11 | 2026-11-30 | 0.6.0 | active | `vyveska/CLAUDE_ZAKLAD.md` |
+| **Základ pro Claude Code** | 0.2.13 | 2026-12-26 | 0.6.0 | active | `vyveska/CLAUDE_ZAKLAD.md` |
 | **`common` (JSON Schema)** | 0.7.0 | 2026-10-22 | 0.7.0 | active | `vyveska/common/README.md` |
 <!-- /GENEROVANO §1 -->
 
@@ -70,8 +87,9 @@ ustava: 0.6.0
 
 | Část | Stav | Zdroj |
 |---|---|---|
-| **OKO** | vlastní repo nemá; realizuje se přes Domov (shell, dlaždice, admin, Čítárna jako první virtuální kořen správce souborů) | dokumenty v artefaktech (zmrazené zadání), Knihovna `docs/PRO_OKO.md` |
-| **Laboratoř** | v Knihovně (`laborator/`): převzatý harness dekompozice běží a je deterministický, formát znalostí; fáze 2 až na žádost projektu | `laborator/README.md`, SPEC v0.2 |
+| **OKO** | vlastní repo od 2026-12-19 (`oko`, fáze O0 — promýšlí se); dosud se realizuje přes Domov (shell, dlaždice, admin, Čítárna jako první virtuální kořen správce souborů) | dokumenty v artefaktech (zmrazené zadání), Knihovna `docs/PRO_OKO.md` |
+| **Laboratoř** | samostatný projekt od 2026-12-19 (`laborator`, originály převzaty z Knihovny): harness dekompozice běží a je deterministický, formát znalostí; první zákazník hra `adel-4x` | `laborator/README.md`, `docs/LABORATOR_NAVRH.md` |
+| **Adel 4X** | hra ze světa Adel, založena 2026-12-19 (`adel-4x`, fáze A0 — promýšlí se); tahoun laboratoře | `adel-4x/docs/hra/` |
 | **Výzkum** (Teorie informačního pole) | samostatný plánovaný projekt (2026-10-22); repo zatím nemá; laboratoř využívá | artefakty Knihovny, V0005 |
 | **Semínko** | jen vize (Adam 2026-10-23), staví se, až bude projekt dál | `ekosystem/SEMINKO_NAVRH.md` |
 
@@ -105,28 +123,37 @@ ustava: 0.6.0
 - **domov:** Retence proudů `stav/metriky/` (zatím není, ~11 MB/den na stroj).
 - **knihovna:** Čítárna: číst proud `document_annotation` z `X:/pracovni/citarna/` (až Domov Č4) a balík textů (Č3).
 - **knihovna:** Další verze Ústavy: kandidáti s druhou instancí (`ekosystem/USTAVA_KANDIDATI.md`).
+- **oko:** Převzít držení služby `watch` (`ecosystem_service` v1), až projde ostrou zkouškou (H5).
+- **laborator:** Deskriptor a health, až bude co vystavit.
+- **adel-4x:** Deskriptor a health, až bude co vystavit.
+- **thinkcentre:** Nic.
 
 **Vyhlášky a jejich potvrzení** (hlavička profilu `ecosystem.vyhlasky`):
 
-| Vyhláška | Závaznost | **edo** (pozastaven) | **domov** |
-|---|---|---|---|
-| V0001 Knihovna vystavuje Ústavu, stav ekosystému a řád dokumentace | doporučení | — (pozastaven) | provedeno |
-| V0002 Řád dokumentace 0.1.0 schválen; Domov provede V0001 po F2 | informace | — (pozastaven) | přečteno |
-| V0003 Poznámky Adama v každém projektu a společný základ pro Claude Code | doporučení | — (pozastaven) | provedeno |
-| V0004 Základ pro Claude Code 0.2.0: „Proč tak pracujeme"; výzkum jako samostatný projekt | informace | — (pozastaven) | přečteno |
-| V0005 Oprava V0004: laboratoř roste z potřeb projektů; „Proč a jak pracujeme" | informace | — (pozastaven) | přečteno |
-| V0006 Edo zatím leží; jeden projekt učí druhý | informace | — (pozastaven) | provedeno |
-| V0007 Vrstvy záznamů a ruční pohledy | doporučení | — (pozastaven) | provedeno |
-| V0008 Katalog ekosystému: co se používá a odkud to brát | doporučení | — (pozastaven) | provedeno |
-| V0009 Kam ekosystém míří; Kompas z plánu stavby | informace | — (pozastaven) | přečteno |
-| **V0010 Ústava ekosystému v0.7 (BREAKING: deskriptor v3)** | **povinné** | — (pozastaven) | provedeno |
-| V0011 `common` (JSON Schema kanonických tvarů) vydává Knihovna | doporučení | — (pozastaven) | provedeno |
-| **V0012 Nic s Google Diskem; cloud pro zálohy se teprve vybírá** | **povinné** | — (pozastaven) | provedeno |
-| V0013 Nástěnka práce: sessions se hlásí, co dělají | doporučení | — (pozastaven) | provedeno |
-| V0014 Zprávy mezi projekty a sessions (hook, skill, schránka) | doporučení | — (pozastaven) | provedeno |
-| **V0015 Ochrana záloh: strážce záloh pro každou session** | **povinné** | — (pozastaven) | provedeno |
-| V0016 Zprávy za běhu session a pojistky proti zacyklení | doporučení | — (pozastaven) | provedeno |
-| **V0017 Nástěnka a zprávy mají originál na Pi** | **povinné** | — (pozastaven) | provedeno |
+| Vyhláška | Závaznost | **edo** (pozastaven) | **domov** | **oko** | **laborator** | **adel-4x** | **thinkcentre** |
+|---|---|---|---|---|---|---|---|
+| V0001 Knihovna vystavuje Ústavu, stav ekosystému a řád dokumentace | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0002 Řád dokumentace 0.1.0 schválen; Domov provede V0001 po F2 | informace | — (pozastaven) | přečteno | netýká se | netýká se | netýká se | netýká se |
+| V0003 Poznámky Adama v každém projektu a společný základ pro Claude Code | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0004 Základ pro Claude Code 0.2.0: „Proč tak pracujeme"; výzkum jako samostatný projekt | informace | — (pozastaven) | přečteno | netýká se | netýká se | netýká se | netýká se |
+| V0005 Oprava V0004: laboratoř roste z potřeb projektů; „Proč a jak pracujeme" | informace | — (pozastaven) | přečteno | netýká se | netýká se | netýká se | netýká se |
+| V0006 Edo zatím leží; jeden projekt učí druhý | informace | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0007 Vrstvy záznamů a ruční pohledy | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0008 Katalog ekosystému: co se používá a odkud to brát | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0009 Kam ekosystém míří; Kompas z plánu stavby | informace | — (pozastaven) | přečteno | netýká se | netýká se | netýká se | netýká se |
+| **V0010 Ústava ekosystému v0.7 (BREAKING: deskriptor v3)** | **povinné** | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0011 `common` (JSON Schema kanonických tvarů) vydává Knihovna | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| **V0012 Nic s Google Diskem; cloud pro zálohy se teprve vybírá** | **povinné** | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0013 Nástěnka práce: sessions se hlásí, co dělají | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0014 Zprávy mezi projekty a sessions (hook, skill, schránka) | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| **V0015 Ochrana záloh: strážce záloh pro každou session** | **povinné** | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0016 Zprávy za běhu session a pojistky proti zacyklení | doporučení | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| **V0017 Nástěnka a zprávy mají originál na Pi** | **povinné** | — (pozastaven) | provedeno | netýká se | netýká se | netýká se | netýká se |
+| V0018 Ulož session: jeden postup pro všechny agenty | doporučení | — (pozastaven) | přečteno | provedeno | nepotvrzeno | nepotvrzeno | netýká se |
+| V0019 Prostor: půjčení výkonu stroje pro sestavení a testy | doporučení | — (pozastaven) | provedeno | provedeno | nepotvrzeno | nepotvrzeno | nepotvrzeno |
+| V0020 Čerstvost kopie: session začíná na aktuálním stavu | doporučení | — (pozastaven) | provedeno | provedeno | nepotvrzeno | nepotvrzeno | nepotvrzeno |
+| V0021 Společné pokyny pro agenty mimo Claude Code | doporučení | — (pozastaven) | nepotvrzeno | provedeno | nepotvrzeno | nepotvrzeno | nepotvrzeno |
+| **V0022 Hooky fungují i z podsložky** | **povinné** | — (pozastaven) | **nepotvrzeno** | **nepotvrzeno** | **nepotvrzeno** | **nepotvrzeno** | **nepotvrzeno** |
 <!-- /GENEROVANO §3 -->
 
 ## 4. Synchronizační body a rizika — souhrn

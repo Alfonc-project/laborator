@@ -3,8 +3,8 @@ type: document
 schema_version: 1
 kind: navrh
 project: laborator
-version: 0.1.0
-updated: 2026-12-19
+version: 0.1.1
+updated: 2026-12-26
 status: draft
 superseded_by: null
 ustava: 0.7.0
@@ -49,7 +49,7 @@ nevyšlo · co je jen navržené · co se nepodařilo dohledat.
 - každé tvrzení odkazuje na lístek `L-nnnnn`, záměr Adama se cituje doslova;
 - co nikde není, je „nedohledáno", nedomýšlí se; ukazuje to díry v dokumentaci;
 - list si pamatuje otisky zdrojů a kontrola hlásí, když se zdroj změní;
-- soukromé dokumenty (Adel) do listů nejdou: Knihovna je číst smí, list ale odchází do gitu a do projektů.
+- soukromé dokumenty do listů nejdou: Knihovna je číst smí, list ale odchází do gitu a do projektů (Adel je od 26. 12. 2026 odtajněný, mezi soukromé dokumenty už nepatří).
 
 **Skill je tenký:** postup žije jako obyčejný dokument, aby šel použít i mimo Claude Code (Semínko §5).
 
@@ -73,7 +73,7 @@ Rozhodnutí Adama 2026-10-30:
 
 - Autor listu nesmí vidět nic po zvoleném bodě: pokus potřebuje **vlastní rejstřík jen z kopie**.
 - Pokus běží nad **kopií Knihovny**, ať se nesáhne na `kartoteka/listky.jsonl` (originál).
-- Kopie projektů bez tajemství (`klice.py`, `.env`) a bez Adel. Sestavení listu projekt nespouští.
+- Kopie projektů bez tajemství (`klice.py`, `.env`) a bez soukromých dokumentů (Adel je od 26. 12. 2026 odtajněný). Sestavení listu projekt nespouští.
 
 ## 5. Vyhodnocení
 
@@ -102,6 +102,9 @@ dohledat. „Je to dobré" nestačí. Výsledky jsou nálezy `lab_finding` s pů
 - Kde v ekosystému má bydlet účet laboratoře a jak ho ovládat z OKO.
 
 ## Changelog
+
+### 0.1.1 — 2026-12-26
+- Oprava po odtajnění Adel (Adam 2026-12-26): odstraněno řazení Adel mezi soukromé/vyloučené dokumenty v §2 a §4.
 
 ### 0.1.0 — 2026-10-30
 - První zápis z rozhovoru Adama a Clauda: postup, pokusy (Edo jako data, Domov ze starších verzí), slepota, vyhodnocení.

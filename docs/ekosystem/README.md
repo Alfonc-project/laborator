@@ -4,7 +4,7 @@ schema_version: 1
 kind: jiny
 project: knihovna
 version: null
-updated: 2026-11-30
+updated: 2026-12-25
 status: active
 superseded_by: null
 ustava: 0.6.0
@@ -23,12 +23,14 @@ ustava: 0.6.0
 | `HISTORIE_STAVU_EKOSYSTEMU.md` | historie revizí stavu ekosystému (jen přibývá) | revize 1–6 |
 | `KATALOG_EKOSYSTEMU.md` | **co se v ekosystému používá a odkud to brát** (tvary, vzory, moduly, nástroje, postupy) | 2026-10-22 |
 | `RAD_DOKUMENTACE.md` | jak projekty zapisují dokumenty a jak komunikují s Knihovnou | 0.3.1 |
-| `CLAUDE_ZAKLAD.md` | společný základ pro Claude Code; projektový `CLAUDE.md` ho importuje | 0.2.11 |
-| `vyhlasky/` | oběžníky Knihovny (append-only, číslované) | V0001–V0017 |
-| `sablony/` | šablony základních dokumentů (včetně `CLAUDE.md` a poznámek Adama) | k řádu 0.3.1 |
+| `CLAUDE_ZAKLAD.md` | společný základ pro Claude Code; projektový `CLAUDE.md` ho importuje | 0.2.13 |
+| `ULOZ_SESSION.md` | **ulož session**: postup pro všechny agenty (pokyn z appky, značka `ULOŽENO` / `NEULOŽENO`), V0018 | 0.1.0 |
+| `UVEDENI_AGENTA.md` | **uvedení agenta do projektu**: první kroky pro Codex, Gemini a další | 0.1.0 |
+| `vyhlasky/` | oběžníky Knihovny (append-only, číslované) | V0001–V0022 |
+| `sablony/` | šablony základních dokumentů (včetně `CLAUDE.md`, `AGENTS.md` pro ostatní agenty (V0021) a poznámek Adama) | k řádu 0.3.1 |
 | `common/` | **JSON Schema kanonických tvarů Ústavy** (Ústava ve spustitelné podobě) | `common/v0.7.0` |
 | `schema/` | JSON Schema hlavičky dokumentu | `document.v1` |
-| `nastroje/` | skripty pro projekty: stažení vývěsky, **nástěnka práce** (`nastenka.mjs`, V0013), **zprávy** (`zpravy.mjs`, `nainstaluj-zpravy.mjs`, šablona skillu, V0014; zprávy za běhu a pojistky, V0016; originál nástěnky a zpráv na Pi, V0017), **strážce záloh** (`strazce-zaloh.mjs`, pravidla `strazce-zaloh.json`, `nainstaluj-strazce.mjs`, V0015) | |
+| `nastroje/` | skripty pro projekty: stažení vývěsky, **nástěnka práce** (`nastenka.mjs`, V0013), **zprávy** (`zpravy.mjs`, `nainstaluj-zpravy.mjs`, šablona skillu, V0014; zprávy za běhu a pojistky, V0016; originál nástěnky a zpráv na Pi, V0017), **strážce záloh** (`strazce-zaloh.mjs`, pravidla `strazce-zaloh.json`, `nainstaluj-strazce.mjs`, V0015), **prostor** (`prostor.mjs`: půjčení výkonu stroje, originál u Domova, V0019), **čerstvost kopie** (`cerstvost.mjs`: na začátku session dotáhne čistou kopii z GitHubu, instaluje `nainstaluj-zpravy.mjs`, V0020) | |
 | `data/` | **výdej dat Knihovny** (stav, vyhlášky, katalog, kandidáti, vztahy, kartotéka) jako JSON se schématy; generuje `synchronizace/vydej.mjs` | `INDEX.json` |
 | `OCHRANA_ZALOH.md` | **ochrana záloh před agenty**: tři vrstvy (strážce, zálohy se brání samy, neměnné snímky NAS) | 0.1.0 |
 | `MANIFEST.json` | soubory vývěsky s hashi; generuje `synchronizace/manifest.sh`, ručně se needituje | |

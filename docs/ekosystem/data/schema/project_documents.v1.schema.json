@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "knihovna/data/project_documents.v1",
+ "title": "Dokumenty na stránce projektu (Knihovna → Domov Admin, 2026-12-20)",
+ "description": "Pro každý projekt registru lístky Kartotéky ve třech rolích: ecosystem (vývěska Knihovny, platí pro projekt), own (dokumenty projektu, bez kopie vývěsky), assigned (přiřazené: ručně v kartoteka/prirazeni.jsonl, nebo štítkem projektu). Jeden lístek je u projektu jen jednou (own > ecosystem > assigned). Podrobnosti lístku jsou v kartoteka.json (stejné id). Kategorie a práce podle slovníku druhů (druhy.json).",
+ "type": "object",
+ "required": [
+  "type",
+  "schema_version",
+  "source",
+  "scope",
+  "roles",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "type": {
+   "const": "project_documents"
+  },
+  "schema_version": {
+   "const": 1
+  },
+  "source": {
+   "const": "knihovna"
+  },
+  "scope": {
+   "enum": [
+    "ecosystem",
+    "private"
+   ],
+   "description": "private = soukromý balík projektu (jen na NAS, s owner v INDEX)"
+  },
+  "roles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "enum": [
+       "ecosystem",
+       "own",
+       "assigned"
+      ]
+     },
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "documents"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "documents": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "card",
+        "role",
+        "why",
+        "kind",
+        "category",
+        "work",
+        "status",
+        "modified"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "card": {
+         "type": "string",
+         "pattern": "^L-\\d{5}$"
+        },
+        "role": {
+         "enum": [
+          "ecosystem",
+          "own",
+          "assigned"
+         ]
+        },
+        "why": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "proč je přiřazený (jen assigned)"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "work": {
+         "enum": [
+          "pracovni",
+          "reference",
+          "archiv"
+         ]
+        },
+        "status": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "modified": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

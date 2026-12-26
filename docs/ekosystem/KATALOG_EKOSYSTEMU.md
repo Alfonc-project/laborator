@@ -4,7 +4,7 @@ schema_version: 1
 kind: registr
 project: knihovna
 version: null
-updated: 2026-12-19
+updated: 2026-12-26
 status: active
 superseded_by: null
 ustava: 0.6.0
@@ -111,6 +111,7 @@ v profilu a Knihovna posune zralost.
 | Nástěnka práce (kdo z sessions co dělá) | nástroj | 1 projekt, ve vývěsce pro všechny | Knihovna | K27, V0013 |
 | Zprávy mezi projekty a sessions (`message` v1, hooky na startu i za běhu, pojistky proti zacyklení, skill) | nástroj + tvar | 1 projekt, ve vývěsce pro všechny | Knihovna | K35, V0014, V0016 |
 | Strážce záloh (hook, pravidla jako data) + ochrana záloh ve třech vrstvách | nástroj + postup | 1 projekt, ve vývěsce pro všechny | Knihovna | V0015 |
+| `AGENTS.md` — pokyny pro agenty mimo Claude Code (Codex, Gemini): čti základ, ruční strážce, nástěnka a zprávy s vlastním `--id` | postup | návrh → 1 projekt (oko, laborator, 2026-12-19) | Knihovna | `oko/AGENTS.md`; do vývěsky, až se osvědčí |
 | Ověřování záloh (`backup_audit` v1; týdně noční snímek; `backup.verified` / `backup.verify_failed`, `verify` v profilu, `alert_policy` `backup_verify`) — Pi ověřuje i zálohy ostatních projektů | postup + tvar | 1 projekt (Domov, na Pi běží od 2026-12-01: 14 cílů v `config/backup_audit.json`, první běh vše v pořádku; nový cíl = řádek Domovu) | Domov | kandidát `backup_audit` v1 Domova, úkol `M-54d838e18760` |
 | Výdej dat projektu (JSON + schéma + INDEX) | tvar | 1 projekt | Knihovna `vyveska/data/` | K31 |
 | Balík Čítárny: oddíly, odkazy, texty, slovník štítků (`kartoteka_tags` v2) | tvar | převzato (Knihovna vydává, Domov Č2–Č4c čte) | Knihovna `kartoteka/vydej/` → Domov | K31, Čítárna |
@@ -241,7 +242,7 @@ v profilu a Knihovna posune zralost.
 
 ### Harness laboratoře — vzor · 1 projekt
 **Co to je:** konstantní pozorovací aparát, švy `Rozhodovac` / `Vykonavatel` / `RidiciPolitika` s fake implementací, `Manazer` jako orchestrátor, metriky běhu.
-**Odkud brát:** Knihovna `laborator/dekompozice/` (SPEC v0.2 + `laborator_dekompozice.py`, převzato z artefaktu 2026-10-22); spuštění `bash laborator/spust.sh` (Python na Dellu). Znalosti: `laborator/znalosti.jsonl`, schéma `laborator/schema/lab_finding.v1.schema.json`.
+**Odkud brát:** projekt **Laboratoř** (od 2026-12-19; dřív Knihovna `laborator/`): `dekompozice/` (SPEC v0.2 + `laborator_dekompozice.py`, převzato z artefaktu 2026-10-22); spuštění `bash spust.sh` (Python na Dellu). Znalosti: `znalosti.jsonl`, schéma `schema/lab_finding.v1.schema.json`.
 
 ---
 
@@ -327,6 +328,28 @@ brání samy (holá repa na NAS, pravidla GitHubu), a neměnné snímky Synology
 `strazce-zaloh.json`, instalace `nastroje/nainstaluj-strazce.mjs --uzivatel`, postup `OCHRANA_ZALOH.md`, pravidlo
 `CLAUDE_ZAKLAD.md` §4 (V0015); originál pravidel Knihovna `synchronizace/strazce-pravidla.mjs`. **Kdo může vzít:** každý projekt
 a každý stroj; Edo a laboratoř jako kontrolu před spuštěním příkazu.
+
+### Čerstvost kopie — nástroj · 1 projekt
+**Co to je:** na začátku session porovná kopii projektu s GitHubem. Čistou kopii, která je jen pozadu, dotáhne (jen `--ff-only`);
+při rozdělané, neodeslané nebo rozejité práci nic nemění a řekne to. **Odkud brát:** vývěska `nastroje/cerstvost.mjs`, instalace
+`nastroje/nainstaluj-zpravy.mjs` (V0020); jiní agenti než Claude Code ho spouští ručně. **Kdo může vzít:** každý projekt.
+
+### Prostor pro sessions — nástroj + tvary · 1 projekt
+**Co to je:** session si půjčí výkon ThinkCentra nebo Dellu na sestavení a testy. Přiděluje jediné místo (Domov na Pi), úloha běží
+s limitem paměti, jader a času, výpůjčka vyprší sama a Adam ji vidí a může odebrat v Domov Admin. V Linuxu i v Linuxu ve Windows stejně.
+**Odkud brát:** vývěska `nastroje/prostor.mjs` (V0019); originál Domov `scripts/prostor.mjs`, ADR 0035, tvary `workspace_policy` v1,
+`workspace_lease` v1 a `machine_role` v2 v jeho kandidátech. **Kdo může vzít:** každý projekt; OKO jako základ pro rozdělování práce strojům.
+
+### Pokyny pro agenty mimo Claude Code — šablona · 1 projekt
+**Co to je:** `AGENTS.md` pro Codex, Gemini (Antigravity) a další: co přečíst, pravidla, ruční náhrada za hooky, práce ve vlastní kopii. Projekt vyplní jen §5.
+**Odkud brát:** vývěska `sablony/AGENTS.md` (V0021), vyzkoušené v OKO při pokusu 2026-12-26. **Kdo může vzít:** každý projekt, kde pracuje jiný agent.
+
+### Kdo drží službu — nástroj + tvar · 1 projekt
+**Co to je:** nástroj se neptá na jméno stroje, ale na službu (např. `board_messages` = nástěnka a zprávy). Modul najde držitele v seznamu Domova
+(`services.json`, `ecosystem_service` v1), adresy v registru strojů a stroj pozná podle otisku klíče. Bez spojení platí místní kopie, úplně poprvé přibalený
+seznam. Chybí držitel nebo jsou dva = chyba. Držitele mění jen člověk; po předání má na starém stroji zůstat `~/.ekosystem/prestehovano/<služba>`.
+**Odkud brát:** vývěska `nastroje/drzitel.mjs` (`naDrzitele(sluzba, skript)`; samostatně vypíše služby), první uživatelé `nastenka.mjs` a `zpravy.mjs`.
+Návrh OKO `docs/NAVRH_ROLE.md`, tvar v kandidátech Domova. **Kdo může vzít:** každý nástroj, který dnes má napevno `pi5`; další `prostor.mjs` a `domov-upozorni.mjs`.
 
 ### Role, ne stroje — postup · 1 projekt
 **Co to je:** zásada Adama (2026-10-23): role (brána, OKO, úložiště, AI stroj, laboratoř, admin stanice, displej)

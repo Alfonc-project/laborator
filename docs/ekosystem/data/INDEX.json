@@ -7,22 +7,22 @@
    "path": "stav.json",
    "type": "ecosystem_status",
    "schema_version": 1,
-   "items": 3,
-   "sha256": "35e8f67b6193ab83259360db991747b112c42ffe1d2769cf3f0d4693bec0e8d0"
+   "items": 7,
+   "sha256": "94310f6ac10a99c3346e562375c0594033e7f08241ccff624abed16a48140322"
   },
   {
    "path": "vyhlasky.json",
    "type": "notices",
    "schema_version": 1,
-   "items": 17,
-   "sha256": "a87e30f26901a845e393a9ef0bb417a65a1a16371b81a0ed248e72427324c7bb"
+   "items": 22,
+   "sha256": "c57f0e8015daa1176654ff91eedba3adb132e108633b7c6a070309fa6c273180"
   },
   {
    "path": "katalog.json",
    "type": "catalog",
    "schema_version": 1,
-   "items": 55,
-   "sha256": "69ef7bf58974098b513c7d30338d986fde34743aa48018874439d63c8c4b67cb"
+   "items": 56,
+   "sha256": "42b8f29070388ee93e1f72ec646a3905101ad59ac1e0c6eb7dfa7213e0ec98c4"
   },
   {
    "path": "kandidati.json",
@@ -35,15 +35,29 @@
    "path": "vztahy.json",
    "type": "relations",
    "schema_version": 1,
-   "items": 42,
-   "sha256": "9dee130721f3f642c9eff84036da1e1d73813ca96266e9d29c2003a40028fc02"
+   "items": 58,
+   "sha256": "1a0627b5edf31549c02dcd85044b6d6bb7cfbd5fd451ee71f4e0c5319789c6e6"
   },
   {
    "path": "kartoteka.json",
    "type": "kartoteka",
    "schema_version": 2,
-   "items": 373,
-   "sha256": "b8f8ffc1dc217d1f2649883985f71f95c145e91ba435460bf5d2c381c73d4a75"
+   "items": 542,
+   "sha256": "c8b620ee9f6c5770982eb057ea033f7fe267134d0ce8ed92122ed150ad827b01"
+  },
+  {
+   "path": "projekty.json",
+   "type": "project_registry",
+   "schema_version": 1,
+   "items": 7,
+   "sha256": "8dd3d68c090eecf758e64cc66470c3792bd8232a8ead23c1eaf2296d8c50c9e3"
+  },
+  {
+   "path": "projekt_dokumenty.json",
+   "type": "project_documents",
+   "schema_version": 1,
+   "items": 7,
+   "sha256": "67b57930d56bbb18a9d575a3907ef778d4169e4cbe8a128783094ee1b3494dcd"
   }
  ]
 }

@@ -3,8 +3,8 @@ type: document
 schema_version: 1
 kind: navrh
 project: laborator
-version: 0.3.0
-updated: 2026-12-19
+version: 0.3.1
+updated: 2026-12-26
 status: draft
 superseded_by: null
 ustava: 0.7.0
@@ -180,7 +180,7 @@ nebo části OKO. Běží jako samostatné prostředí, není napojený na ekosy
 
 **Návrh Knihovny (Adam ho vzal v diskusi, otevřené jsou body níž):**
 
-- **Výřez, ne repa:** vývěska jako snímek souborů bez gitu (historie Knihovny obsahuje texty Adel, S22), u dílů kontrakt a ukázková data, nikdy ostrá data ani tajemství.
+- **Výřez, ne repa:** vývěska jako snímek souborů bez gitu (původně i kvůli textům Adel v historii Knihovny, S22 — Adel je od 26. 12. 2026 odtajněný; výřez zůstává kvůli velikosti a oddělení), u dílů kontrakt a ukázková data, nikdy ostrá data ani tajemství.
 - **Volnost uvnitř, hranice pevná:** vnitřek si agent určuje sám, refaktoring je levný. Kontrakt, testy přijetí a zákaz tajemství jsou pevné.
 - **Kontrola:** přijímá session projektu, kam díl patří; agent si nekontroluje práci sám. U laboratoře Knihovna, včetně hledání tajemství.
 - **Co pracant dostane:** samostatné díly s jasným rozhraním. Ne identitu, oprávnění, migrace ani soukromá data. Jedna fronta přes Knihovnu.
@@ -226,6 +226,9 @@ Pořadí níže je stavba nástrojů, nezařazené.
 - Hodnoticí stupnice: známka, porovnání dvojic, nebo volný text + štítky?
 
 ## Changelog
+
+### 0.3.1 — 2026-12-26
+- §5d: oprava poznámky u výřezu vývěsky po odtajnění Adel (Adam 2026-12-26).
 
 ### 0.3.0 — 2026-10-31
 - §5d hřiště a druhý pracant: oddělené prostředí, git repo jako schránka, dvě virtuálky, model dávek, síť a konzole (Adam). §7 změna pořadí.

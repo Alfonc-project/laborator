@@ -223,6 +223,90 @@
    "deadline": null,
    "relates_to": "K27, K35",
    "path": "vyveska/vyhlasky/V0017-nastenka-a-zpravy-na-pi.md"
+  },
+  {
+   "number": "V0018",
+   "title": "Ulož session: jeden postup pro všechny agenty",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "edo"
+   ],
+   "issued": "2026-12-19",
+   "deadline": null,
+   "relates_to": "dokument/claude-zaklad/v0.2.12",
+   "path": "vyveska/vyhlasky/V0018-uloz-session.md"
+  },
+  {
+   "number": "V0019",
+   "title": "Prostor: půjčení výkonu stroje pro sestavení a testy",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-25",
+   "deadline": null,
+   "relates_to": "\"domov:docs/rozhodnuti/0035-prostor-pro-sessions.md\"",
+   "path": "vyveska/vyhlasky/V0019-prostor-pro-sessions.md"
+  },
+  {
+   "number": "V0020",
+   "title": "Čerstvost kopie: session začíná na aktuálním stavu",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-25",
+   "deadline": null,
+   "relates_to": null,
+   "path": "vyveska/vyhlasky/V0020-cerstvost-kopie.md"
+  },
+  {
+   "number": "V0021",
+   "title": "Společné pokyny pro agenty mimo Claude Code",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-26",
+   "deadline": null,
+   "relates_to": null,
+   "path": "vyveska/vyhlasky/V0021-pokyny-pro-agenty.md"
+  },
+  {
+   "number": "V0022",
+   "title": "Hooky fungují i z podsložky",
+   "severity": "povinne",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-26",
+   "deadline": null,
+   "relates_to": null,
+   "path": "vyveska/vyhlasky/V0022-cesty-hooku.md"
   }
  ]
 }

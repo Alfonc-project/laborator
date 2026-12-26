@@ -4,7 +4,7 @@ schema_version: 1
 kind: denik
 project: laborator
 version: null
-updated: 2026-12-19
+updated: 2026-12-26
 status: active
 superseded_by: null
 ustava: 0.7.0
@@ -14,6 +14,22 @@ ustava: 0.7.0
 
 *Append-only, nejnovější nahoře. Jeden záznam = jedna session (nebo uzavřený úsek práce).*
 *Aktuální snímek je v `docs/STAV.md`; tady je historie, jak se k němu došlo.*
+
+---
+
+## 2026-12-26 — Uvedení agenta, vývěska, V0018–V0022 a odtajnění Adel
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Stažena vývěska Knihovny (`5467046`, 86 souborů ověřeno proti `MANIFEST.json`; `/mnt/nas/zalohy/git/knihovna.git` selhal na `dubious ownership`, použita lokální kopie `/home/alfonc/projekty/knihovna` na stejném commitu; nahlášeno Knihovně).
+- Provedeny a v `docs/PROFIL.md` potvrzeny vyhlášky V0018–V0022: `AGENTS.md` přepsán podle šablony 0.1.0 s §5 pro Laboratoř, `GEMINI.md` sjednocen podle V0021, spuštěny instalátory `nainstaluj-strazce.mjs` a `nainstaluj-zpravy.mjs` (přidána čerstvost kopie a cesty `${CLAUDE_PROJECT_DIR}` v `.claude/settings.json`).
+- Odtajnění Adel (Adam 2026-12-26) opraveno v `docs/KONTEXT_NAVRH.md` (0.1.1) a `docs/LABORATOR_NAVRH.md` (0.3.1).
+- Do `docs/ARCHITEKTURA.md` zapsán stav linuxové kopie na ThinkCentru (`M-68a4a8fbab70`) a poznámka k cílovému hardwaru (`M-1a07e9df659c`).
+- Ověřeno: `npm test` 3/3, `python3 dekompozice/laborator_dekompozice.py` deterministické (dva běhy shodné), strážce záloh 77/77, hooky V0022 fungují z podsložky `docs/`.
+**Rozhodnuto:** Adel je od 26. 12. 2026 odtajněný (Adam).
+**Rozdělané:** nic (čeká se na Adama; ve schránce zůstávají otevřené Adamovy poznámky z 26. 12. 2026 `M-feb4d51bee16` a `M-5541d712b13e`).
+**Další krok:** vybrat s Adamem první krok v L0 (plán prvního pokusu pro `adel-4x` vs. návrh sdíleného plátna volných grafů podle Adamových poznámek).
+**Otázky na Adama:** viz shrnutí po uvedení.
 
 ---
 

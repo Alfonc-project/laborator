@@ -3,8 +3,8 @@ type: document
 schema_version: 1
 kind: claude_zaklad
 project: knihovna
-version: 0.2.11
-updated: 2026-11-30
+version: 0.2.13
+updated: 2026-12-26
 status: active
 superseded_by: null
 ustava: 0.6.0
@@ -66,7 +66,7 @@ Při rozporu mezi nimi: **zastav a zeptej se Adama.** Neimprovizuj, nerozhoduj s
   mazat, přepisovat (force push, přepis historie) ani odjišťovat (ochrana rep, hooky) ne. Hlídá to **strážce záloh** (hook,
   `nastroje/nainstaluj-strazce.mjs --uzivatel`, jednou na stroji i v projektu; vývěska `OCHRANA_ZALOH.md`). Když tě strážce
   zastaví, **neobcházej ho jiným příkazem** a řekni Adamovi, co potřebuješ. Agent mimo Claude Code se ptá stejného strážce
-  (`strazce-zaloh.mjs over "<příkaz>"`) před každým příkazem.
+  (`strazce-zaloh.mjs over "<příkaz>"`) před každým příkazem, který není jen čtení.
 
 ## 5. Jak pracovat
 
@@ -92,7 +92,8 @@ Při rozporu mezi nimi: **zastav a zeptej se Adama.** Neimprovizuj, nerozhoduj s
   2. **ulož poznámky a práci tak, aby šlo navázat** — záznam do `docs/DENIK.md` (hotovo, rozdělané přesně co a kde,
      další krok), přepiš `docs/STAV.md`, `CHANGELOG.md`,
   3. **commitni a pushni** (oba remoty).
-  Rozdělanou práci nikdy nenechávej jen v hlavě.
+  Rozdělanou práci nikdy nenechávej jen v hlavě. Celý postup (i pro pokyn z appky „Ulož session podle
+  docs/ekosystem/ULOZ_SESSION.md.“ a pro agenty mimo Claude Code) je ve vývěsce `ULOZ_SESSION.md`.
 
 **Stroje:** minipc s Windows (Git Bash, PowerShell; NAS jako `X:`), Raspberry Pi 5 (`ssh pi5`, `pi5-ts`),
 Dell (`ssh dell`, `dell-ts`), Synology NAS. Na Windows pozor na kódování: dokumenty jsou UTF-8 a PowerShell 5.1
@@ -211,6 +212,15 @@ a zároveň *jak*.
 ---
 
 ## Changelog
+
+### 0.2.13 — 2026-12-26
+- §4: agent mimo Claude Code se ptá strážce před každým příkazem, který není jen čtení (dřív před každým). Pokyny pro tyto agenty má
+  šablona `sablony/AGENTS.md`. Adam schválil 2026-12-26, vyhláška V0021.
+
+### 0.2.12 — 2026-12-19
+- §5 „Práce u limitů“ odkazuje na nový postup `ULOZ_SESSION.md`: pevný pokyn z appky (tlačítko „Uložit a ukončit session“
+  v Domov Admin, krok Sessions R5b), stejný pro Claude Code, Codex, Antigravity; poslední řádek odpovědi `ULOŽENO` / `NEULOŽENO`.
+  Adam schválil 2026-12-19, vyhláška V0018.
 
 ### 0.2.11 — 2026-11-30
 - §7a **Originál nástěnky a zpráv je na Pi** (`~/nastenka/`, `~/zpravy/`, přes ssh), NAS jen kopie, kterou dělá Pi: NAS je
