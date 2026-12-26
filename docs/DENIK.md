@@ -17,6 +17,23 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L0→L1 Krok A1: návrh a schéma `graph` v1 (sdílené plátno volných grafů)
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Projit `KATALOG_EKOSYSTEMU.md`, `adel-4x` (`docs/STAV.md`, `docs/ZIVOST_SVETA.md`, `principy a architektura`), `domov` (`docs/ARCHITEKTURA.md` — `domov_vzhled/canvas_grid.dart`) a `docs/ekosystem/data/vztahy.json`; sepsán a Adamem schválen plán A1–A4.
+- Vytvořen návrh `docs/PLATNO_GRAFU_NAVRH.md` 0.1.0, schéma `schema/graph.v1.schema.json` (uzly s polohou/rychlostí/zámkem/hmotností/nábojem/odkazem, hrany s přitahováním/odpuzováním/rovnovážnou vzdáleností/dosahem/asymetrií, režimy `pinned | force | free | random`, `bounds`, `presets`), zápis kandidáta `graph` v1 v `docs/USTAVA_KANDIDATI.md` a testy `testy/graph.test.mjs`.
+- Srovnán `CLAUDE.md` 0.2.0 (aktivní pomoc projektům v §1, ThinkCentre v §3, přechod na fázi **L1** v §5) a `docs/PROFIL.md` (`candidates: [graph/1]`).
+- Ověřeno: `npm test` (6/6), `python3 dekompozice/laborator_dekompozice.py` (deterministické).
+**Rozhodnuto (Adam 2026-12-26):**
+- První stavba Laboratoře = směr A (sdílené plátno volných a silových grafů, plán A1–A4) v synergii s `adel-4x` a Domov Admin; chování co nejvíc nastavitelné pro jednotlivé aplikace.
+- Laboratoř ve volném čase aktivně pomáhá ostatním projektům a tím rozvíjí své nástroje.
+**Rozdělané:** nic (Krok A1 uzavřen).
+**Další krok:** Krok A2 — deterministické fyzikální jádro `platno/jadro.mjs` + jednotkové testy.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — Uvedení agenta, vývěska, V0018–V0022 a odtajnění Adel
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

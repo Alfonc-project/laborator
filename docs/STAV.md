@@ -17,24 +17,24 @@ ustava: 0.7.0
 
 ## Fáze
 
-**L0 — převzetí originálů z Knihovny (hotovo) a plán prvních pokusů.** Projekt založen 2026-12-19 Knihovnou (`knihovna/synchronizace/zaloz-projekt.sh`), plán v `knihovna/ekosystem/PLAN_ROZJEZDU_NAVRH.md`.
+**L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`, Adam schválil 2026-12-26).** Fáze L0 (převzetí originálů a plán) je hotová.
 
 ## Hotovo
 
-- Povinné minimum dokumentace, vývěska Knihovny (`5467046`), vyhlášky V0001–V0022 potvrzené v `docs/PROFIL.md` (V0018–V0022 zavedeny 2026-12-26).
-- `AGENTS.md` podle šablony 0.1.0, `GEMINI.md` podle V0021, hooky `.claude/settings.json` včetně čerstvosti kopie a cest od kořene projektu (V0020, V0022).
-- **L0 převzetí hotové:** originály z Knihovny tady (README, dekompozice, schéma, znalosti, návrhy), `npm test` 3/3, Python harness deterministický lokálně na ThinkCentru v Linuxu (`/home/alfonc/projekty/laborator`, bez Dellu).
-- Odtajnění Adel (Adam 2026-12-26) promítnuto v `docs/KONTEXT_NAVRH.md` a `docs/LABORATOR_NAVRH.md`.
+- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `5467046`, vyhlášky V0001–V0022, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
+- **L1 Krok A1 hotový:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (režimy `pinned | force | free | random`, přitahování/odpuzování/rovnovážná vzdálenost, `bounds`, `presets`), kandidát `graph` v1 v `docs/USTAVA_KANDIDATI.md` a `docs/PROFIL.md`, testy `npm test` 6/6.
 
 ## Rozdělané
 
-Nic (čeká se na rozhodnutí Adama po uvedení agenta; ve schránce zpráv jsou otevřené Adamovy poznámky z 26. 12. 2026 `M-feb4d51bee16` a `M-5541d712b13e` k volným grafům a synergii s `adel-4x` a Domov Admin).
+Nic (Krok A1 dokončen, připraveno ke Kroku A2).
 
 ## Další krok
 
-1. Srovnat s Adamem první krok L0: plán prvního pokusu pro `adel-4x` a/nebo návrh sdíleného plátna volných grafů (viz Adamovy poznámky `M-feb4d51bee16`, `M-5541d712b13e`).
+1. **Krok A2 (L1.1):** čisté deterministické fyzikální jádro `platno/jadro.mjs` + testy v `testy/`.
+2. **Krok A3 (L1.2):** adaptér `vztahy.json` → `graph` v1 + ukázky Laboratoře a `adel-4x` + testy.
+3. **Krok A4 (L1.3):** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`).
 
 ## Známé problémy
 
 - V kódu žádné.
-- Při stahování vývěsky z `/mnt/nas/zalohy/git/knihovna.git` na ThinkCentru hlásí git `dubious ownership` (řešeno lokální kopií `/home/alfonc/projekty/knihovna`, nahlášeno Knihovně).
+- Při stahování vývěsky z `/mnt/nas/zalohy/git/knihovna.git` na ThinkCentru hlásí git `dubious ownership` (nahlášeno Knihovně `M-83ff240afacc`).

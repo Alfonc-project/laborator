@@ -3,8 +3,8 @@ type: document
 schema_version: 1
 kind: pokyny
 project: laborator
-version: 0.1.0
-updated: 2026-12-19
+version: 0.2.0
+updated: 2026-12-26
 status: active
 superseded_by: null
 ustava: 0.7.0
@@ -27,13 +27,12 @@ Tento soubor ho jen **rozšiřuje** o to, co je specifické pro projekt. Co plat
 „nástroje rostou z potřeb"). Zkoumá, jak se modely chovají (smyčky, dekompozice, zpracování dat, hodnocení), a co se osvědčí,
 krystalizuje do nástrojů, které projekty použijí („hodí data, vezmou výsledek").
 
-- **První zákazník: hra `adel-4x`** (Adam 2026-12-19). Hra je navržená pro vývoj přes LLM a s LLM jako hráčem; laboratoři dává
-  skutečná zadání: pracanti po dávkách, kontext na vyžádání (lore + konvence), validace strukturovaných výstupů, import loru do dat,
-  simulace AI proti AI (Knihovna `ekosystem/PLAN_ROZJEZDU_NAVRH.md` §8a).
-- **Další zákazníci:** výzkum (Teorie informačního pole), Edo (převezme řadič, manažera zdrojů, hodnocení — P24), OKO (laboratoř dostupná z OKO).
-- **Podklady (originály tady od 2026-12-19):** vize `docs/LABORATOR_NAVRH.md` 0.3.0 (řadič, plátno, hodnocení, izolace, hřiště
-  a pracanti §5d), `docs/KONTEXT_NAVRH.md` (první projekt laboratoře), harness dekompozice `dekompozice/` a formát znalostí
-  `lab_finding` (`schema/`, `znalosti.jsonl`), původně Knihovna K4.1–K4.4; přehled v `README.md`.
+- **Aktivní pomoc projektům (Adam 2026-12-26):** Laboratoř ve volném čase aktivně pomáhá ostatním projektům v ekosystému a tím rozvíjí své sdílené nástroje.
+- **První zákazník: hra `adel-4x`** (Adam 2026-12-19, synergie potvrzena 2026-12-26). Hra je navržená pro vývoj přes LLM a s LLM jako hráčem; s Laboratoří a Domov Admin sdílí plátno volných/silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`), a laboratoři dává i další zadání: pracanti po dávkách, kontext na vyžádání (lore + konvence), validace strukturovaných výstupů, import loru do dat, simulace AI proti AI (Knihovna `ekosystem/PLAN_ROZJEZDU_NAVRH.md` §8a).
+- **Další zákazníci:** Domov Admin (sdílené grafy vztahů), výzkum (Teorie informačního pole), Edo (převezme řadič, manažera zdrojů, hodnocení — P24), OKO (laboratoř dostupná z OKO).
+- **Podklady (originály tady od 2026-12-19):** vize `docs/LABORATOR_NAVRH.md` 0.3.1 (řadič, plátno, hodnocení, izolace, hřiště
+  a pracanti §5d), `docs/KONTEXT_NAVRH.md` 0.1.1, `docs/PLATNO_GRAFU_NAVRH.md` 0.1.0, harness dekompozice `dekompozice/` a schémata
+  `lab_finding` v1 + `graph` v1 (`schema/`, `znalosti.jsonl`); přehled v `README.md`.
 
 ## 2. Invarianty projektu
 
@@ -47,9 +46,10 @@ krystalizuje do nástrojů, které projekty použijí („hodí data, vezmou vý
 
 | Část | Technologie / stroj |
 |---|---|
-| harness dekompozice | Python (běží na Dellu přes ssh; na minipc Python není) |
-| hřiště | nové mini PC (Adam objednává), Proxmox, stavební + pokusná virtuálka — zatím není |
-| pracanti | předplatná agentů (nejvýš 4) a levné API — výběr v plánu rozjezdu §5a |
+| pracovní stroj (Linux) | ThinkCentre M900 SFF (`/home/alfonc/projekty/laborator`, i5-6500, 40 GB RAM, GT 710 na lokální LLM nestačí) — Node i Python harness běží přímo lokálně |
+| harness dekompozice | Python (`python3 dekompozice/laborator_dekompozice.py`; z minipc bez Pythonu přes `bash spust.sh` na Dell) |
+| testy a plátno | Node 24+ (`npm test`, čistý JS/HTML bez těžkých frameworků) |
+| pracanti | předplatná agentů (Claude Code, Codex, Antigravity) a později levné API — výběr v plánu rozjezdu §5a |
 
 ## 4. Struktura repozitáře
 
@@ -58,19 +58,23 @@ laborator/
 ├─ CLAUDE.md, CHANGELOG.md
 ├─ README.md        přehled nástrojů a fronta potřeb
 ├─ dekompozice/     SPEC v0.2 + harness (Python, `bash spust.sh` → Dell)
-├─ schema/          lab_finding v1;  znalosti.jsonl = nálezy (append-only)
-├─ testy/           `npm test`
-├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH
+├─ schema/          lab_finding v1, graph v1;  znalosti.jsonl = nálezy (append-only)
+├─ testy/           `npm test` (schémata, později fyzikální jádro plátna)
+├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH, PLATNO_GRAFU_NAVRH
 │  └─ ekosystem/    vývěska Knihovny (stažená, needitovat)
 └─ .claude/         hooky: strážce záloh, zprávy
 ```
 
 ## 5. Aktuální úkol
 
-**Fáze L0 — převzetí a plán (promýšlí se, Adam 2026-12-19):**
-- [x] Převzít originály z Knihovny (`laborator/`, `LABORATOR_NAVRH.md`, `KONTEXT_NAVRH.md`) — hotovo 2026-12-19 (Adam schválil; v Knihovně jen odkaz).
-- [ ] Plán prvních pokusů pro `adel-4x`: stejné zadání pro víc agentů, hodnocení testy, nález s původem.
-- **Hotovo, když:** originály jsou tady (v Knihovně jen odkaz) a Adam schválí první pokus.
+**Fáze L0 — převzetí a plán: HOTOVO (2026-12-26).**
+
+**Fáze L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`, Adam schválil 2026-12-26):**
+- [x] **Krok A1:** návrh plátna, schéma `graph` v1 (`schema/graph.v1.schema.json`), kandidát Ústavy a testy schématu.
+- [ ] **Krok A2:** čisté deterministické fyzikální jádro `platno/jadro.mjs` (zamknuté, rovnovážné síly, volný let, náhodné) + testy.
+- [ ] **Krok A3:** adaptér `vztahy.json` → `graph` v1 + ukázkové grafy Laboratoře a `adel-4x` + testy.
+- [ ] **Krok A4:** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`) s živým laděním sil a import/export JSON.
+- **Hotovo, když:** webové plátno běží lokálně nad `graph` v1 se všemi režimy rozložení a třemi reálnými ukázkami, testy procházejí a `adel-4x` i `domov` dostanou odkaz na společný tvar.
 
 **Mimo aktuální fázi nic nestav.** Nápady do `docs/POZNAMKY_A_PRO_CLAUDE_CODE.md` nebo návrhu projektu.
 

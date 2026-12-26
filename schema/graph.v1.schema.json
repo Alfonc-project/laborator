@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/laborator/graph.v1.schema.json",
+  "title": "Graph",
+  "description": "Obecný samopopisný graf uzlů a vztahů s nastavitelnými režimy rozložení a fyzikou přitahování/odpuzování. Společný kandidátský tvar Laboratoře pro plátno promptů, sítě světa adel-4x i zobrazení vztahů v Domov Admin.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema_version", "id", "title", "layout", "nodes", "edges"],
+  "properties": {
+    "type": { "const": "graph" },
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "description": "Stabilní identifikátor grafu."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": ["string", "null"] },
+    "source_project": {
+      "anyOf": [
+        { "$ref": "https://knihovna.local/common/common.defs.schema.json#/$defs/identifier" },
+        { "type": "null" }
+      ]
+    },
+    "created_at": { "$ref": "https://knihovna.local/common/common.defs.schema.json#/$defs/nullable_timestamp" },
+    "updated_at": { "$ref": "https://knihovna.local/common/common.defs.schema.json#/$defs/nullable_timestamp" },
+    "layout": { "$ref": "#/$defs/layout" },
+    "presets": {
+      "type": "array",
+      "description": "Volitelné pojmenované sady nastavení plochy a fyziky (přepínání chování v aplikaci).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "layout"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9][a-z0-9_.-]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "layout": { "$ref": "#/$defs/layout" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "meta": {
+      "type": "object",
+      "description": "Volitelná metadata specifická pro hostitelskou aplikaci."
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["none", "contain", "bounce", "wrap"],
+          "description": "Chování na okraji plochy: none = neomezený prostor, contain = měkké/tvrdé zastavení, bounce = odraz, wrap = přechod na opačnou stranu."
+        },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "padding": { "type": "number", "minimum": 0 }
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Laditelné globální parametry simulace; neuvedená pole doplní jádro výchozími hodnotami.",
+      "properties": {
+        "repulsion": { "type": "number", "minimum": 0, "description": "Globální odpuzování mezi všemi uzly (0 = vypnuto)." },
+        "repulsion_max_distance": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "gravity": { "type": "number", "minimum": 0, "description": "Přitahování ke středu plochy (0 = vypnuto pro volný let)." },
+        "gravity_center": { "$ref": "#/$defs/vec2" },
+        "damping": { "type": "number", "minimum": 0, "maximum": 1, "description": "Tlumení rychlosti v kroku (blízko 1 = volné plachtění, nižší = rychlé usazení)." },
+        "collision_strength": { "type": "number", "minimum": 0, "description": "Síla zabraňující překryvu uzlů podle jejich radius." },
+        "max_speed": { "type": "number", "exclusiveMinimum": 0 },
+        "settle_threshold": { "type": "number", "minimum": 0, "description": "Práh průměrné kinetické energie pro označení rovnováhy." },
+        "seed": { "type": "integer", "description": "Deterministický základ náhody pro počáteční rozptyl a režim random." }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["pinned", "force", "free", "random"],
+          "description": "pinned = zamknuté na ploše, force = rovnovážné stavy podle sil, free = volný pohyb v prostoru podle vztahů a rychlostí, random = náhodný rozptyl ze seedu."
+        },
+        "bounds": { "$ref": "#/$defs/bounds" },
+        "physics": { "$ref": "#/$defs/physics" }
+      }
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "type", "id"],
+      "description": "Odkaz na zdrojový objekt v ekosystému (bez kopírování jeho obsahu).",
+      "properties": {
+        "project": { "$ref": "https://knihovna.local/common/common.defs.schema.json#/$defs/identifier" },
+        "type": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9_.-]+$" },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "node_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": { "type": "string", "minLength": 1 },
+        "shape": { "enum": ["rect", "pill", "circle", "diamond", "hex"] },
+        "icon": { "type": "string", "minLength": 1 },
+        "size": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" },
+        "label": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+          "description": "Druh objektu: tile, button, prompt, actor, place, artifact, event, document, project…"
+        },
+        "group": { "type": ["string", "null"] },
+        "pos": { "$ref": "#/$defs/vec2" },
+        "vel": { "$ref": "#/$defs/vec2" },
+        "pinned": { "type": "boolean", "description": "Zamknutý uzel slouží jako kotva na ploše." },
+        "mass": { "type": "number", "exclusiveMinimum": 0 },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "charge": { "type": "number", "description": "Násobič globální síly pro uzel (výchozí 1; 0 = bez globálního odpuzování, záporné = přitahuje okolí)." },
+        "style": { "$ref": "#/$defs/node_style" },
+        "ref": { "$ref": "#/$defs/ref" },
+        "data": { "type": "object", "description": "Projektová data uzlu (text promptu, příkaz dlaždice, vlastnosti postavy…)." }
+      }
+    },
+    "edge_forces": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Síly působící podél vztahu. Lze nastavit čisté přitahování, čisté odpuzování, nebo rovnovážnou vzdálenost (obojí zároveň).",
+      "properties": {
+        "attract": { "type": "number", "minimum": 0, "description": "Síla přitahování uzlů k sobě." },
+        "repel": { "type": "number", "minimum": 0, "description": "Síla odpuzování uzlů od sebe." },
+        "ideal_distance": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Rovnovážná vzdálenost: blíž se odpuzují, dál se přitahují." },
+        "stiffness": { "type": "number", "minimum": 0, "description": "Tuhost pružiny kolem ideal_distance." },
+        "min_distance": { "type": ["number", "null"], "minimum": 0, "description": "Spodní mez vzdálenosti působení síly." },
+        "max_distance": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Horní mez vzdálenosti působení síly (dosah vztahu)." },
+        "asymmetric": { "type": "boolean", "description": "false = působí na oba uzly, true = působí jen na uzel from směrem k to." }
+      }
+    },
+    "edge_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": { "type": "string", "minLength": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "line": { "enum": ["solid", "dashed", "dotted"] }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" },
+        "from": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" },
+        "to": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" },
+        "directed": { "type": "boolean" },
+        "kind": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9][a-z0-9_.-]*$" },
+        "label": { "type": ["string", "null"] },
+        "forces": { "$ref": "#/$defs/edge_forces" },
+        "style": { "$ref": "#/$defs/edge_style" },
+        "data": { "type": "object", "description": "Projektová data vztahu (např. důvěra, postoj, křivdy v adel-4x)." }
+      }
+    }
+  }
+}

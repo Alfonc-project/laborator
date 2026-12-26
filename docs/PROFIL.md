@@ -10,7 +10,7 @@ superseded_by: null
 ustava: 0.7.0
 ecosystem:
   implements: []
-  candidates: []
+  candidates: [graph/1]
   vyhlasky: { V0001: provedeno, V0002: provedeno, V0003: provedeno, V0004: precteno, V0005: precteno, V0006: precteno, V0007: provedeno, V0008: provedeno, V0009: precteno, V0010: nerelevantni, V0011: nerelevantni, V0012: precteno, V0013: provedeno, V0014: provedeno, V0015: provedeno, V0016: provedeno, V0017: provedeno, V0018: provedeno, V0019: provedeno, V0020: provedeno, V0021: provedeno, V0022: provedeno }
 ---
 
@@ -25,7 +25,7 @@ Sada nástrojů a technik pro práci s LLM, kterou projekty nutí růst: pracant
 ## Fáze a verze
 
 - Verze: žádná (není kód)
-- Fáze: L0 — převzetí originálů z Knihovny a plán prvních pokusů
+- Fáze: L1 — sdílené plátno volných a silových grafů (L0 hotova; Krok A1 `graph` v1 hotový)
 - Repo: `origin` GitHub `Alfonc-project/laborator` (od 2026-12-19), `nas` `ssh://pi5/mnt/nas/zalohy/git/laborator.git` (na minipc `X:/zalohy/git/laborator.git` + záložní `nas-pi`); linuxová kopie na ThinkCentru `/home/alfonc/projekty/laborator`
 
 ## Co vystavuje
@@ -42,7 +42,7 @@ Zatím nic (není kód). Platí v0.7; vyhlášky V0010 a V0011 (deskriptor v3, `
 
 ## Nabízí / potřebuje / převzal
 
-- **Nabízí:** zatím nic.
+- **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json`, `docs/PLATNO_GRAFU_NAVRH.md`) pro sdílené plátno volných a silových grafů (Laboratoř, `adel-4x`, Domov Admin).
 - **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
 - **Převzal:** šablony (`AGENTS.md`), vývěsku (`5467046`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-26).
 
