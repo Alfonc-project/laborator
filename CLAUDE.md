@@ -58,6 +58,7 @@ laborator/
 ├─ CLAUDE.md, CHANGELOG.md
 ├─ README.md        přehled nástrojů a fronta potřeb
 ├─ dekompozice/     SPEC v0.2 + harness (Python, `bash spust.sh` → Dell)
+├─ platno/          fyzikální jádro plátna grafů (`jadro.mjs`, čistý JS)
 ├─ schema/          lab_finding v1, graph v1;  znalosti.jsonl = nálezy (append-only)
 ├─ testy/           `npm test` (schémata, později fyzikální jádro plátna)
 ├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH, PLATNO_GRAFU_NAVRH
@@ -71,7 +72,7 @@ laborator/
 
 **Fáze L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`, Adam schválil 2026-12-26):**
 - [x] **Krok A1:** návrh plátna, schéma `graph` v1 (`schema/graph.v1.schema.json`), kandidát Ústavy a testy schématu.
-- [ ] **Krok A2:** čisté deterministické fyzikální jádro `platno/jadro.mjs` (zamknuté, rovnovážné síly, volný let, náhodné) + testy.
+- [x] **Krok A2:** čisté deterministické fyzikální jádro `platno/jadro.mjs` (zamknuté, rovnovážné síly, volný let, náhodné) + testy.
 - [ ] **Krok A3:** adaptér `vztahy.json` → `graph` v1 + ukázkové grafy Laboratoře a `adel-4x` + testy.
 - [ ] **Krok A4:** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`) s živým laděním sil a import/export JSON.
 - **Hotovo, když:** webové plátno běží lokálně nad `graph` v1 se všemi režimy rozložení a třemi reálnými ukázkami, testy procházejí a `adel-4x` i `domov` dostanou odkaz na společný tvar.

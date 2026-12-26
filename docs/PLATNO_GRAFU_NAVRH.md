@@ -59,8 +59,8 @@ Aby stejný základ fungoval na webu (ThinkCentre + mobil v síti) a dal se pozd
 | Krok | Co | Stav |
 |---|---|---|
 | **A1** | Návrh, schéma `schema/graph.v1.schema.json`, kandidát Ústavy, testy schématu (`testy/graph.test.mjs`) | **hotovo** (2026-12-26) |
-| **A2** | Deterministické fyzikální jádro `platno/jadro.mjs` + testy | navrženo (další krok) |
-| **A3** | Adaptér `vztahy.json` → `graph` v1 + ukázky Laboratoře a `adel-4x` + testy | navrženo |
+| **A2** | Deterministické fyzikální jádro `platno/jadro.mjs` + testy (`testy/jadro.test.mjs`) | **hotovo** (2026-12-26) |
+| **A3** | Adaptér `vztahy.json` → `graph` v1 + ukázky Laboratoře a `adel-4x` + testy | navrženo (další krok) |
 | **A4** | Lokální webové plátno `platno/server.mjs` + `platno/web/` | navrženo |
 | **A5** | Oznámení `adel-4x` a `domov`; první pokus lore Adel → `graph` v1 a zápis `lab_finding` | výhled (nezařazeno) |
 

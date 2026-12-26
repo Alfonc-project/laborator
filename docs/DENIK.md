@@ -17,6 +17,20 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L1 Krok A2: deterministické fyzikální jádro `platno/jadro.mjs`
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Napsáno čisté deterministické jádro `platno/jadro.mjs` bez vnějších závislostí (Mulberry32 PRNG, režimy `pinned | force | free | random`, ohraničení `none | contain | bounce | wrap`, globální odpuzování s `charge`/`repulsion_max_distance`, kolize uzlů, gravitace, síly hran `attract`/`repel`/`ideal_distance`+`stiffness`/`min_distance`/`max_distance`/`asymmetric`, více paralelních hran, přepínání předvoleb `presets` a validní export zpět do `graph` v1).
+- Přidány jednotkové testy `testy/jadro.test.mjs` (determinismus, zamknuté kotvy, přitahování/odpuzování/rovnovážná vzdálenost, duální a asymetrické hrany, `bounce`/`wrap`, usazení u stěn `contain`, validita exportu). Při ověřování test odhalil předčasné zastavení v úvrati kmitu pružiny (nulová rychlost při nenulové síle) — opraveno kontrolou kinetické energie i efektivní zbytkové síly.
+- Ověřeno: `npm test` 12/12.
+**Rozhodnuto:** — (v rámci schváleného plánu L1).
+**Rozdělané:** nic (Krok A2 uzavřen).
+**Další krok:** Krok A3 — adaptér `vztahy.json` → `graph` v1 + ukázkové grafy Laboratoře a `adel-4x` + testy.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — L0→L1 Krok A1: návrh a schéma `graph` v1 (sdílené plátno volných grafů)
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
