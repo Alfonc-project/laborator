@@ -17,6 +17,23 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L1 oprava mobilního zobrazení plátna
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Podle Adamova screenshotu z mobilu (`/mnt/nas/pracovni/Screenshot_20261226-201948.jpg`) opraveno mobilní zobrazení v `platno/web/`:
+  - na displejích `<= 820px` začínají pravý panel i rozbalovací horní lišta sbalené, takže graf zabírá skoro celý displej;
+  - doplněna tlačítka `⚙ Lišta`, `☰ Panel`, `✕ Zavřít` v hlavičce panelu, klepnutí na plátno na mobilu panel samo sbalí;
+  - přidán plovoucí panel rychlých tlačítek (`▶/⏸`, `+`, `−`, `◎`) a dvouprstý pinch-to-zoom;
+  - opraven CSS konflikt s `[hidden]` (`!important`) a přetékání polí `Ukázka` / `Seed` (`minmax(0, 1fr)`, `min-width: 0`).
+- Ověřeno: `npm test` 15/15, kontrola syntaxe `platno/web/app.js`, živý server na `192.168.0.108:4310` i `100.100.253.67:4310` servíruje novou verzi (HTTP 200).
+**Rozhodnuto:** —
+**Rozdělané:** běží zkušební server plátna na portu 4310, čeká se na další zkoušku Adama na mobilu.
+**Další krok:** vyzkoušet mobilní pohled, případně zařadit stálou službu nebo Krok A5 (`adel-4x`, `domov`).
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — L1 Krok A4: tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`)
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

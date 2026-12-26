@@ -25,7 +25,7 @@ ustava: 0.7.0
 - **L1 Krok A1 hotový:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json`, kandidát `graph` v1 v `docs/USTAVA_KANDIDATI.md` a `docs/PROFIL.md`.
 - **L1 Krok A2 hotový:** čisté deterministické fyzikální jádro `platno/jadro.mjs` + testy `testy/jadro.test.mjs`.
 - **L1 Krok A3 hotový:** adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (58 vazeb z `vztahy.json`), ukázky `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, testy `testy/ukazky.test.mjs`.
-- **L1 Krok A4 hotový:** lokální server `platno/server.mjs` (`npm run platno`, `HOST=0.0.0.0` pro mobil v síti) + webové rozhraní `platno/web/` nad sdíleným `/jadro.mjs` + integrační testy `testy/server.test.mjs`; celkem `npm test` 15/15.
+- **L1 Krok A4 hotový + mobilní oprava:** lokální server `platno/server.mjs` (`npm run platno`, `HOST=0.0.0.0` pro mobil v síti) + webové rozhraní `platno/web/` nad sdíleným `/jadro.mjs` (na mobilu výchozí celoobrazovkový graf, sbalitelná lišta a panel s `✕ Zavřít`, plovoucí `▶/⏸ + − ◎`, dvouprstý pinch-to-zoom) + integrační testy `testy/server.test.mjs`; celkem `npm test` 15/15.
 
 ## Rozdělané
 

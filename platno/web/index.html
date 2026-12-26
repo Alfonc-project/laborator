@@ -2,23 +2,27 @@
 <html lang="cs">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Laboratoř — Sdílené plátno grafů (graph v1)</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">
-        <strong>Laboratoř</strong>
-        <span class="tag">graph v1</span>
+      <div class="topbar-main">
+        <div class="brand">
+          <strong>Laboratoř</strong>
+          <span class="tag">graph v1</span>
+        </div>
+
+        <select id="select-example" class="example-select" aria-label="Ukázka grafu"></select>
+
+        <div class="topbar-actions">
+          <button id="btn-topbar-toggle" title="Zobrazit / sbalit horní lištu">⚙ Lišta</button>
+          <button id="btn-panel-toggle" class="primary" title="Zobrazit / sbalit panel fyziky a detailu">☰ Panel</button>
+        </div>
       </div>
 
-      <div class="controls-row">
-        <label class="field-inline">
-          <span>Ukázka</span>
-          <select id="select-example"></select>
-        </label>
-
+      <div class="topbar-extra" id="topbar-extra">
         <label class="field-inline" id="wrap-eko-all" hidden>
           <input type="checkbox" id="chk-eko-all" />
           <span>Všech 58 vazeb</span>
@@ -50,7 +54,6 @@
         <div class="btn-group">
           <button id="btn-import">Import JSON</button>
           <button id="btn-export">Export JSON</button>
-          <button id="btn-panel-toggle" title="Zobrazit / skrýt pravý panel">Panel</button>
         </div>
         <input type="file" id="file-import" accept=".json,application/json" hidden />
       </div>
@@ -59,16 +62,29 @@
     <main class="workspace">
       <section class="canvas-wrap">
         <canvas id="graph-canvas"></canvas>
+
+        <div class="canvas-fab" aria-label="Rychlé ovládání plátna">
+          <button id="fab-toggle" class="primary" title="Spustit / pozastavit">⏸</button>
+          <button id="fab-zoom-in" title="Přiblížit">+</button>
+          <button id="fab-zoom-out" title="Oddálit">−</button>
+          <button id="fab-fit" title="Vycentrovat graf">◎</button>
+        </div>
+
         <div class="hud-bottom">
           <span id="hud-title">Načítám…</span>
           <span id="hud-stats"></span>
         </div>
         <div class="hud-hint">
-          Táhni uzel · dvojklik = zamknout/odemknout · táhni pozadí = posun · kolečko = zoom
+          Táhni uzel · dvojklik = zamknout/odemknout · táhni pozadí = posun · kolečko / dva prsty = zoom
         </div>
       </section>
 
       <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <strong>Fyzika a detail</strong>
+          <button id="btn-panel-close" class="primary" title="Minimalizovat panel zpět na graf">✕ Zavřít</button>
+        </div>
+
         <section class="card">
           <h2>Fyzika a plocha</h2>
           <div class="grid-2">

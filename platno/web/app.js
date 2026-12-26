@@ -22,6 +22,10 @@ let vybranaHranaId = null;
 // Kamera (svět -> obrazovka)
 const kamera = { x: 0, y: 0, zoom: 1 };
 
+// Víceprsté gesto (pinch-to-zoom na mobilu)
+const aktivniPrsty = new Map();
+let pinch = null;
+
 // Stav ukazatele (táhnutí uzlu nebo posun plochy)
 const tah = {
   aktivni: false,
@@ -34,6 +38,33 @@ const tah = {
   kamStartY: 0,
   pohnulSe: false,
 };
+
+function jeMobil() {
+  return window.innerWidth <= 820;
+}
+
+function aktualizujTlacitkaBehu() {
+  $("btn-toggle").textContent = bezi ? "⏸ Pauza" : "▶ Běh";
+  $("fab-toggle").textContent = bezi ? "⏸" : "▶";
+}
+
+function nastavPanel(otevreny) {
+  $("sidebar").classList.toggle("collapsed", !otevreny);
+  $("btn-panel-toggle").textContent = otevreny ? "✕ Panel" : "☰ Panel";
+  setTimeout(() => {
+    upravVelikostCanvasu();
+    vykresli();
+  }, 20);
+}
+
+function nastavHorniListu(otevrena) {
+  $("topbar-extra").classList.toggle("collapsed", !otevrena);
+  $("btn-topbar-toggle").textContent = otevrena ? "▲ Lišta" : "⚙ Lišta";
+  setTimeout(() => {
+    upravVelikostCanvasu();
+    vykresli();
+  }, 20);
+}
 
 function ukazZpravu(text, jeChyba = false) {
   const el = $("status-banner");
@@ -51,9 +82,21 @@ function obrazovkaNaSvet(sx, sy) {
   };
 }
 
+function priblizVeStredu(faktor) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = rect.width / 2;
+  const sy = rect.height / 2;
+  const pred = obrazovkaNaSvet(sx, sy);
+  kamera.zoom = Math.min(3, Math.max(0.2, kamera.zoom * faktor));
+  kamera.x = sx - pred.x * kamera.zoom;
+  kamera.y = sy - pred.y * kamera.zoom;
+  vykresli();
+}
+
 function vycentrujPohled() {
   if (!stav || stav.nodes.length === 0) return;
   const rect = canvas.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return;
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const n of stav.nodes) {
     minX = Math.min(minX, n.x - n.radius - 40);
@@ -63,7 +106,7 @@ function vycentrujPohled() {
   }
   const w = Math.max(100, maxX - minX);
   const h = Math.max(100, maxY - minY);
-  const zoom = Math.min(1.3, Math.max(0.25, Math.min((rect.width - 40) / w, (rect.height - 80) / h)));
+  const zoom = Math.min(1.3, Math.max(0.22, Math.min((rect.width - 30) / w, (rect.height - 64) / h)));
   kamera.zoom = zoom;
   kamera.x = rect.width / 2 - ((minX + maxX) / 2) * zoom;
   kamera.y = rect.height / 2 - ((minY + maxY) / 2) * zoom;
@@ -232,13 +275,11 @@ function vykresli() {
     ctx.strokeStyle = jeVybrany ? "#f8fafc" : barva;
     ctx.stroke();
 
-    // Jemné zabarvení uvnitř
     ctx.globalAlpha = 0.22;
     ctx.fillStyle = barva;
     ctx.fill();
     ctx.globalAlpha = 1;
 
-    // Popisek uzlu
     ctx.font = "600 12px system-ui, sans-serif";
     ctx.fillStyle = "#f1f5f9";
     ctx.textAlign = "center";
@@ -260,27 +301,26 @@ function vykresli() {
 
   ctx.restore();
 
-  // HUD telemetrie
   $("hud-title").textContent = stav.title;
   const stavText =
     stav.layout.mode === "pinned"
       ? "zamknuto"
       : stav.layout.mode === "random"
-        ? "náhodný rozptyl"
+        ? "náhodně"
         : stav.settled
           ? "rovnováha"
           : bezi
-            ? "simulace běží"
+            ? "běží"
             : "pauza";
   $("hud-stats").textContent =
-    `${stav.nodes.length} uzlů · ${stav.edges.length} vztahů · krok ${stav.stepCount} · energie ${stav.energy.toFixed(3)} · ${stavText}`;
+    `${stav.nodes.length} uzlů · ${stav.edges.length} vztahů · krok ${stav.stepCount} · ${stavText}`;
 }
 
 function najdiUzel(wx, wy) {
   for (let i = stav.nodes.length - 1; i >= 0; i--) {
     const n = stav.nodes[i];
-    const rx = Math.max(n.radius * 1.25, n.label.length * 3.4 + 12);
-    const ry = n.radius * 1.1;
+    const rx = Math.max(n.radius * 1.35, n.label.length * 3.5 + 14);
+    const ry = n.radius * 1.25;
     const dx = (wx - n.x) / rx;
     const dy = (wy - n.y) / ry;
     if (dx * dx + dy * dy <= 1) return n;
@@ -291,7 +331,7 @@ function najdiUzel(wx, wy) {
 function najdiHranu(wx, wy) {
   const krivosti = spocitejKrivostiHran(stav.edges);
   let nej = null;
-  let minD = 12 / kamera.zoom;
+  let minD = 14 / kamera.zoom;
   for (const e of stav.edges) {
     const a = stav.nodes[e.fromIdx];
     const b = stav.nodes[e.toIdx];
@@ -414,6 +454,7 @@ function nactiGraf(graf) {
   obnovPredvolby();
   obnovOvladaceFyziky();
   obnovInspektor();
+  upravVelikostCanvasu();
   vycentrujPohled();
   vykresli();
 }
@@ -430,21 +471,50 @@ async function nactiUkazkuPodleKlice(klic) {
   nactiGraf(graf);
 }
 
-// --- Události myši a dotyku ---
+// --- Události myši a dotyku (včetně pinch-to-zoom) ---
+
+function zrusTahUzlu() {
+  if (tah.aktivni && tah.typ === "node" && tah.uzel) {
+    tah.uzel.pinned = tah.puvodnePinned;
+  }
+  tah.aktivni = false;
+  tah.uzel = null;
+  canvas.classList.remove("dragging");
+}
 
 canvas.addEventListener("pointerdown", (ev) => {
   if (!stav) return;
   const rect = canvas.getBoundingClientRect();
   const sx = ev.clientX - rect.left;
   const sy = ev.clientY - rect.top;
-  const { x: wx, y: wy } = obrazovkaNaSvet(sx, sy);
+  aktivniPrsty.set(ev.pointerId, { sx, sy });
+  canvas.setPointerCapture(ev.pointerId);
 
+  // Na mobilu klepnutí na plátno sbalí otevřený panel, ať nebrání výhledu
+  if (jeMobil() && !$("sidebar").classList.contains("collapsed")) {
+    nastavPanel(false);
+  }
+
+  // Dva prsty = pinch-to-zoom
+  if (aktivniPrsty.size === 2) {
+    zrusTahUzlu();
+    const [p1, p2] = [...aktivniPrsty.values()];
+    pinch = {
+      vzdalenost: Math.hypot(p2.sx - p1.sx, p2.sy - p1.sy) || 1,
+      zoomStart: kamera.zoom,
+      stredSvet: obrazovkaNaSvet((p1.sx + p2.sx) / 2, (p1.sy + p2.sy) / 2),
+    };
+    return;
+  }
+
+  if (aktivniPrsty.size > 2) return;
+
+  const { x: wx, y: wy } = obrazovkaNaSvet(sx, sy);
   const uzel = najdiUzel(wx, wy);
   tah.aktivni = true;
   tah.startX = sx;
   tah.startY = sy;
   tah.pohnulSe = false;
-  canvas.setPointerCapture(ev.pointerId);
   canvas.classList.add("dragging");
 
   if (uzel) {
@@ -473,10 +543,25 @@ canvas.addEventListener("pointerdown", (ev) => {
 });
 
 canvas.addEventListener("pointermove", (ev) => {
-  if (!tah.aktivni || !stav) return;
+  if (!stav || !aktivniPrsty.has(ev.pointerId)) return;
   const rect = canvas.getBoundingClientRect();
   const sx = ev.clientX - rect.left;
   const sy = ev.clientY - rect.top;
+  aktivniPrsty.set(ev.pointerId, { sx, sy });
+
+  if (aktivniPrsty.size === 2 && pinch) {
+    const [p1, p2] = [...aktivniPrsty.values()];
+    const novaVzd = Math.hypot(p2.sx - p1.sx, p2.sy - p1.sy) || 1;
+    const stredX = (p1.sx + p2.sx) / 2;
+    const stredY = (p1.sy + p2.sy) / 2;
+    kamera.zoom = Math.min(3, Math.max(0.2, pinch.zoomStart * (novaVzd / pinch.vzdalenost)));
+    kamera.x = stredX - pinch.stredSvet.x * kamera.zoom;
+    kamera.y = stredY - pinch.stredSvet.y * kamera.zoom;
+    vykresli();
+    return;
+  }
+
+  if (!tah.aktivni) return;
   if (Math.hypot(sx - tah.startX, sy - tah.startY) > 3) tah.pohnulSe = true;
 
   if (tah.typ === "node" && tah.uzel) {
@@ -493,16 +578,15 @@ canvas.addEventListener("pointermove", (ev) => {
   vykresli();
 });
 
-canvas.addEventListener("pointerup", (ev) => {
-  if (!tah.aktivni) return;
-  if (tah.typ === "node" && tah.uzel) {
-    tah.uzel.pinned = tah.puvodnePinned;
-  }
-  tah.aktivni = false;
-  tah.uzel = null;
-  canvas.classList.remove("dragging");
+function ukonciUkazatel(ev) {
+  aktivniPrsty.delete(ev.pointerId);
+  if (aktivniPrsty.size < 2) pinch = null;
+  if (aktivniPrsty.size === 0) zrusTahUzlu();
   try { canvas.releasePointerCapture(ev.pointerId); } catch {}
-});
+}
+
+canvas.addEventListener("pointerup", ukonciUkazatel);
+canvas.addEventListener("pointercancel", ukonciUkazatel);
 
 canvas.addEventListener("dblclick", (ev) => {
   if (!stav) return;
@@ -558,15 +642,21 @@ $("select-mode").addEventListener("change", (e) => {
   vykresli();
 });
 
-$("btn-toggle").addEventListener("click", () => {
+function prepniBeh() {
   bezi = !bezi;
-  $("btn-toggle").textContent = bezi ? "⏸ Pauza" : "▶ Běh";
-});
+  aktualizujTlacitkaBehu();
+}
+
+$("btn-toggle").addEventListener("click", prepniBeh);
+$("fab-toggle").addEventListener("click", prepniBeh);
+$("fab-zoom-in").addEventListener("click", () => priblizVeStredu(1.2));
+$("fab-zoom-out").addEventListener("click", () => priblizVeStredu(1 / 1.2));
+$("fab-fit").addEventListener("click", () => { vycentrujPohled(); vykresli(); });
 
 $("btn-step").addEventListener("click", () => {
   if (!stav) return;
   bezi = false;
-  $("btn-toggle").textContent = "▶ Běh";
+  aktualizujTlacitkaBehu();
   krok(stav);
   vykresli();
 });
@@ -592,8 +682,13 @@ $("btn-fit").addEventListener("click", () => {
 });
 
 $("btn-panel-toggle").addEventListener("click", () => {
-  $("sidebar").classList.toggle("collapsed");
-  setTimeout(upravVelikostCanvasu, 20);
+  nastavPanel($("sidebar").classList.contains("collapsed"));
+});
+
+$("btn-panel-close").addEventListener("click", () => nastavPanel(false));
+
+$("btn-topbar-toggle").addEventListener("click", () => {
+  nastavHorniListu($("topbar-extra").classList.contains("collapsed"));
 });
 
 // Živé posuvníky fyziky
@@ -810,14 +905,23 @@ function smycka() {
   requestAnimationFrame(smycka);
 }
 
-// Start
 window.addEventListener("resize", () => {
   upravVelikostCanvasu();
   vykresli();
 });
 
 async function start() {
+  // Na mobilu začneme s čistým celoobrazovkovým grafem (lišta i panel sbalené)
+  if (jeMobil()) {
+    nastavPanel(false);
+    nastavHorniListu(false);
+  } else {
+    nastavPanel(true);
+    nastavHorniListu(true);
+  }
+  aktualizujTlacitkaBehu();
   upravVelikostCanvasu();
+
   const resp = await fetch("/api/examples");
   const { examples } = await resp.json();
   const sel = $("select-example");

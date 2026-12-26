@@ -24,6 +24,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 - L1 Krok A1 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát Ústavy `graph` v1 pro sdílené plátno volných a silových grafů — Laboratoř, `adel-4x`, Domov Admin) a testy `testy/graph.test.mjs`.
 
 ### Změněno
+- Mobilní zobrazení plátna `platno/web/` (Gemini, Antigravity, vysoké úsilí, 2026-12-26): na úzkém displeji začínají panel i rozbalovací lišta sbalené, přidáno `✕ Zavřít`, plovoucí tlačítka (`▶/⏸`, `+`, `−`, `◎`), dvouprstý pinch-to-zoom a oprava CSS `[hidden]` a přetékání polí.
 - `CLAUDE.md` 0.2.0 a `docs/PROFIL.md` (Gemini, Antigravity, vysoké úsilí, 2026-12-26): přechod z L0 do L1, doplněna role aktivní pomoci projektům a aktuální stav ThinkCentra.
 - Uvedení agenta Gemini (Antigravity, vysoké úsilí) na ThinkCentru (2026-12-26): stažena vývěska Knihovny (`5467046`), provedeny a v `docs/PROFIL.md` potvrzeny vyhlášky V0018–V0022 (`AGENTS.md` podle šablony 0.1.0, `GEMINI.md`, hooky `.claude/settings.json` s čerstvostí kopie a cestami od kořene projektu), opraveno odtajnění Adel v `docs/KONTEXT_NAVRH.md` a `docs/LABORATOR_NAVRH.md`, doplněn stav stroje ThinkCentre do `docs/ARCHITEKTURA.md`.
 
