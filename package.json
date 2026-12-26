@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"testy/**/*.test.mjs\"",
-    "platno": "node platno/server.mjs"
+    "platno": "node platno/server.mjs",
+    "over-graf": "node platno/over-graf.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0"

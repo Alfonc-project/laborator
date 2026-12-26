@@ -4,46 +4,12 @@ import http from "node:http";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import Ajv2020 from "ajv/dist/2020.js";
 import { prevedVztahyNaGraf } from "./adaptery/vztahy_ekosystemu.mjs";
 import { nactiUkazky } from "./ukazky/index.mjs";
+import { vytvorValidatorGrafu } from "./over-graf.mjs";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const VYCHOZI_ROOT = resolve(__dirname, "..");
-
-function vytvorValidator(rootDir) {
-  const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
-  ajv.addSchema(
-    JSON.parse(readFileSync(join(rootDir, "docs/ekosystem/common/common.defs.schema.json"), "utf8")),
-  );
-  const validujSchema = ajv.compile(
-    JSON.parse(readFileSync(join(rootDir, "schema/graph.v1.schema.json"), "utf8")),
-  );
-
-  return function validujGraf(graf) {
-    const okSchema = validujSchema(graf);
-    if (!okSchema) {
-      return {
-        ok: false,
-        errors: (validujSchema.errors ?? []).map((e) => `${e.instancePath || "/"}: ${e.message}`),
-      };
-    }
-    const chyby = [];
-    const uzly = new Set();
-    for (const n of graf.nodes) {
-      if (uzly.has(n.id)) chyby.push(`duplicitní uzel: ${n.id}`);
-      uzly.add(n.id);
-    }
-    const hrany = new Set();
-    for (const e of graf.edges) {
-      if (hrany.has(e.id)) chyby.push(`duplicitní hrana: ${e.id}`);
-      hrany.add(e.id);
-      if (!uzly.has(e.from)) chyby.push(`hrana ${e.id}: neznámý uzel from=${e.from}`);
-      if (!uzly.has(e.to)) chyby.push(`hrana ${e.id}: neznámý uzel to=${e.to}`);
-    }
-    return chyby.length === 0 ? { ok: true, errors: [] } : { ok: false, errors: chyby };
-  };
-}
 
 function posliJson(res, status, data) {
   const telo = JSON.stringify(data);
@@ -82,7 +48,7 @@ function prectiTelo(req, maxBytes = 2 * 1024 * 1024) {
 }
 
 export function vytvorServer({ rootDir = VYCHOZI_ROOT } = {}) {
-  const validujGraf = vytvorValidator(rootDir);
+  const validujGraf = vytvorValidatorGrafu(rootDir);
   const webDir = join(rootDir, "platno/web");
   const staticke = new Map([
     ["/", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
