@@ -27,8 +27,8 @@ ustava: 0.7.0
 - Do webového plátna `platno/web/` přidána rychlá lišta výběru pro mobil (`📌 Zamknout`, `✎ Upravit`, zobrazení `flow/capacity` u dodávek) a automatické ukládání rozpracovaných úprav do `localStorage` s tlačítkem `↺ Obnovit`.
 - Ověřeno: `npm test` 18/18, CLI `npm run over-graf -- platno/ukazky/adel_vztahy.json --usad`, kontrola syntaxe `platno/web/app.js`, běžící server na portu 4310 podává aktualizované soubory.
 **Rozhodnuto:** `adel-4x` + Laboratoř: `graph` v1 funguje jako pohled na herní stav (toky a pravidla počítá `adel-engine`, fyzika plátna jen rozmisťuje uzly).
-**Rozdělané:** zkušební server plátna běží na `:4310`; zítra hlubší průchod plátna s Adamem a případný scénář z `adel-4x`.
-**Další krok:** projít plátno hlouběji s Adamem, zapracovat scénář od `adel-4x` a poslat odkaz i Domovu (Krok A5).
+**Rozdělané:** nic (session čistě uzavřena 2026-12-26; zkušební server na `:4310` zastaven, zítra se spustí přes `HOST=0.0.0.0 npm run platno`; ve schránce 0 nevyřízených zpráv).
+**Další krok:** zítra projít plátno hlouběji s Adamem, zapracovat scénář od `adel-4x` a poslat odkaz i Domovu (Krok A5).
 **Otázky na Adama:** —
 
 ---

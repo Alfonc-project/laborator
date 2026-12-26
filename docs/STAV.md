@@ -28,11 +28,11 @@ ustava: 0.7.0
 
 ## Rozdělané
 
-Zkušební server plátna běží lokálně na portu `4310` (`192.168.0.108:4310` / `100.100.253.67:4310`); zítra hlubší průchod s Adamem.
+Nic (session uzavřena 2026-12-26; zkušební server plátna zastaven, pro zítřejší prohlížení z mobilu stačí `HOST=0.0.0.0 npm run platno` → `http://192.168.0.108:4310` nebo `http://100.100.253.67:4310`).
 
 ## Další krok
 
-1. Projit plátno hlouběji s Adamem a zapracovat případný scénář od `adel-4x`.
+1. Zítra projít plátno hlouběji s Adamem (fyzika, ovládání, nápady pro jednotlivé aplikace) a zapracovat případný scénář od `adel-4x`.
 2. Poslat zprávu i Domovu (`domov`) s odkazem na `graph` v1 a `platno/jadro.mjs`, a navrhnout první srovnávací pokus pro `znalosti.jsonl`.
 
 ## Známé problémy
