@@ -1,0 +1,839 @@
+import {
+  vytvorStav,
+  krok,
+  usad,
+  zmenRozlozeni,
+  aplikujPredvolbu,
+  rozptylNahodne,
+  exportujGraf,
+} from "/jadro.mjs";
+
+const $ = (id) => document.getElementById(id);
+
+const canvas = $("graph-canvas");
+const ctx = canvas.getContext("2d");
+
+let aktualniGraf = null;
+let stav = null;
+let bezi = true;
+let vybranyUzelId = null;
+let vybranaHranaId = null;
+
+// Kamera (svět -> obrazovka)
+const kamera = { x: 0, y: 0, zoom: 1 };
+
+// Stav ukazatele (táhnutí uzlu nebo posun plochy)
+const tah = {
+  aktivni: false,
+  typ: null, // "node" | "pan"
+  uzel: null,
+  puvodnePinned: false,
+  startX: 0,
+  startY: 0,
+  kamStartX: 0,
+  kamStartY: 0,
+  pohnulSe: false,
+};
+
+function ukazZpravu(text, jeChyba = false) {
+  const el = $("status-banner");
+  el.textContent = text;
+  el.classList.toggle("error", jeChyba);
+  el.hidden = false;
+  clearTimeout(ukazZpravu._t);
+  ukazZpravu._t = setTimeout(() => { el.hidden = true; }, 4500);
+}
+
+function obrazovkaNaSvet(sx, sy) {
+  return {
+    x: (sx - kamera.x) / kamera.zoom,
+    y: (sy - kamera.y) / kamera.zoom,
+  };
+}
+
+function vycentrujPohled() {
+  if (!stav || stav.nodes.length === 0) return;
+  const rect = canvas.getBoundingClientRect();
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of stav.nodes) {
+    minX = Math.min(minX, n.x - n.radius - 40);
+    maxX = Math.max(maxX, n.x + n.radius + 40);
+    minY = Math.min(minY, n.y - n.radius - 40);
+    maxY = Math.max(maxY, n.y + n.radius + 40);
+  }
+  const w = Math.max(100, maxX - minX);
+  const h = Math.max(100, maxY - minY);
+  const zoom = Math.min(1.3, Math.max(0.25, Math.min((rect.width - 40) / w, (rect.height - 80) / h)));
+  kamera.zoom = zoom;
+  kamera.x = rect.width / 2 - ((minX + maxX) / 2) * zoom;
+  kamera.y = rect.height / 2 - ((minY + maxY) / 2) * zoom;
+}
+
+function upravVelikostCanvasu() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// --- Kreslení ---
+
+function spocitejKrivostiHran(edges) {
+  const skupiny = new Map();
+  for (const e of edges) {
+    const klic = e.from < e.to ? `${e.from}::${e.to}` : `${e.to}::${e.from}`;
+    if (!skupiny.has(klic)) skupiny.set(klic, []);
+    skupiny.get(klic).push(e);
+  }
+  const offsety = new Map();
+  for (const seznam of skupiny.values()) {
+    const n = seznam.length;
+    for (let i = 0; i < n; i++) {
+      const e = seznam[i];
+      const smer = e.from < e.to ? 1 : -1;
+      const posun = n === 1 ? 0 : (i - (n - 1) / 2) * 34 * smer;
+      offsety.set(e.id, posun);
+    }
+  }
+  return offsety;
+}
+
+function bodyKrivkyHrany(a, b, krivost) {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  return { cx: mx + nx * krivost, cy: my + ny * krivost };
+}
+
+function nakresliTvarUzlu(n) {
+  const r = n.radius;
+  const shape = n.style?.shape ?? "pill";
+  ctx.beginPath();
+  if (shape === "circle") {
+    ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+  } else if (shape === "diamond") {
+    ctx.moveTo(n.x, n.y - r * 1.15);
+    ctx.lineTo(n.x + r * 1.25, n.y);
+    ctx.lineTo(n.x, n.y + r * 1.15);
+    ctx.lineTo(n.x - r * 1.25, n.y);
+    ctx.closePath();
+  } else if (shape === "hex") {
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const px = n.x + Math.cos(a) * r * 1.12;
+      const py = n.y + Math.sin(a) * r * 1.12;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  } else if (shape === "rect") {
+    const w = Math.max(r * 2.5, n.label.length * 6.8 + 22);
+    const h = r * 1.55;
+    ctx.roundRect(n.x - w / 2, n.y - h / 2, w, h, 8);
+  } else {
+    const w = Math.max(r * 2.4, n.label.length * 6.6 + 24);
+    const h = r * 1.45;
+    ctx.roundRect(n.x - w / 2, n.y - h / 2, w, h, h / 2);
+  }
+}
+
+function vykresli() {
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  if (!stav) return;
+
+  ctx.save();
+  ctx.translate(kamera.x, kamera.y);
+  ctx.scale(kamera.zoom, kamera.zoom);
+
+  // Rámeček ohraničení plochy (bounds)
+  if (stav.bounds.mode !== "none") {
+    ctx.save();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 1.5 / kamera.zoom;
+    ctx.setLineDash([6, 6]);
+    ctx.strokeRect(0, 0, stav.bounds.width, stav.bounds.height);
+    ctx.restore();
+  }
+
+  // Hrany
+  const krivosti = spocitejKrivostiHran(stav.edges);
+  for (const e of stav.edges) {
+    const a = stav.nodes[e.fromIdx];
+    const b = stav.nodes[e.toIdx];
+    if (!a || !b) continue;
+
+    const jeVybrana = e.id === vybranaHranaId;
+    const krivost = krivosti.get(e.id) ?? 0;
+    const { cx, cy } = bodyKrivkyHrany(a, b, krivost);
+    const barva = e.style?.color ?? "#64748b";
+    const sirka = (e.style?.width ?? 1.8) + (jeVybrana ? 1.8 : 0);
+
+    ctx.save();
+    ctx.strokeStyle = jeVybrana ? "#38bdf8" : barva;
+    ctx.lineWidth = sirka;
+    if (e.style?.line === "dashed") ctx.setLineDash([7, 5]);
+    else if (e.style?.line === "dotted") ctx.setLineDash([2.5, 4.5]);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(cx, cy, b.x, b.y);
+    ctx.stroke();
+
+    // Šipka u směrované hrany
+    if (e.directed) {
+      const t = 0.78;
+      const px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
+      const py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+      const tx = 2 * (1 - t) * (cx - a.x) + 2 * t * (b.x - cx);
+      const ty = 2 * (1 - t) * (cy - a.y) + 2 * t * (b.y - cy);
+      const uhel = Math.atan2(ty, tx);
+      const delka = 9;
+      ctx.setLineDash([]);
+      ctx.fillStyle = jeVybrana ? "#38bdf8" : barva;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - delka * Math.cos(uhel - 0.42), py - delka * Math.sin(uhel - 0.42));
+      ctx.lineTo(px - delka * Math.cos(uhel + 0.42), py - delka * Math.sin(uhel + 0.42));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Popisek hrany ve středu křivky
+    if (e.label) {
+      const lx = 0.25 * a.x + 0.5 * cx + 0.25 * b.x;
+      const ly = 0.25 * a.y + 0.5 * cy + 0.25 * b.y;
+      ctx.setLineDash([]);
+      ctx.font = "11px system-ui, sans-serif";
+      const tw = ctx.measureText(e.label).width;
+      ctx.fillStyle = "rgba(11, 17, 32, 0.82)";
+      ctx.fillRect(lx - tw / 2 - 4, ly - 8, tw + 8, 16);
+      ctx.fillStyle = jeVybrana ? "#e0f2fe" : "#cbd5e1";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(e.label, lx, ly);
+    }
+    ctx.restore();
+  }
+
+  // Uzly
+  for (const n of stav.nodes) {
+    const jeVybrany = n.id === vybranyUzelId;
+    const barva = n.style?.color ?? "#3b82f6";
+    ctx.save();
+    nakresliTvarUzlu(n);
+    ctx.fillStyle = "#111827";
+    ctx.fill();
+    ctx.lineWidth = jeVybrany ? 3.2 : 2;
+    ctx.strokeStyle = jeVybrany ? "#f8fafc" : barva;
+    ctx.stroke();
+
+    // Jemné zabarvení uvnitř
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = barva;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Popisek uzlu
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.fillStyle = "#f1f5f9";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(n.label, n.x, n.y);
+
+    // Značka kotvy (pinned)
+    if (n.pinned) {
+      ctx.beginPath();
+      ctx.arc(n.x + n.radius * 0.85, n.y - n.radius * 0.72, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fill();
+      ctx.strokeStyle = "#0b1120";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
+
+  // HUD telemetrie
+  $("hud-title").textContent = stav.title;
+  const stavText =
+    stav.layout.mode === "pinned"
+      ? "zamknuto"
+      : stav.layout.mode === "random"
+        ? "náhodný rozptyl"
+        : stav.settled
+          ? "rovnováha"
+          : bezi
+            ? "simulace běží"
+            : "pauza";
+  $("hud-stats").textContent =
+    `${stav.nodes.length} uzlů · ${stav.edges.length} vztahů · krok ${stav.stepCount} · energie ${stav.energy.toFixed(3)} · ${stavText}`;
+}
+
+function najdiUzel(wx, wy) {
+  for (let i = stav.nodes.length - 1; i >= 0; i--) {
+    const n = stav.nodes[i];
+    const rx = Math.max(n.radius * 1.25, n.label.length * 3.4 + 12);
+    const ry = n.radius * 1.1;
+    const dx = (wx - n.x) / rx;
+    const dy = (wy - n.y) / ry;
+    if (dx * dx + dy * dy <= 1) return n;
+  }
+  return null;
+}
+
+function najdiHranu(wx, wy) {
+  const krivosti = spocitejKrivostiHran(stav.edges);
+  let nej = null;
+  let minD = 12 / kamera.zoom;
+  for (const e of stav.edges) {
+    const a = stav.nodes[e.fromIdx];
+    const b = stav.nodes[e.toIdx];
+    const { cx, cy } = bodyKrivkyHrany(a, b, krivosti.get(e.id) ?? 0);
+    for (let s = 1; s < 16; s++) {
+      const t = s / 16;
+      const px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
+      const py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+      const d = Math.hypot(wx - px, wy - py);
+      if (d < minD) {
+        minD = d;
+        nej = e;
+      }
+    }
+  }
+  return nej;
+}
+
+// --- Synchronizace formulářů ---
+
+function obnovOvladaceFyziky() {
+  if (!stav) return;
+  $("select-mode").value = stav.layout.mode;
+  $("in-bounds").value = stav.bounds.mode;
+  $("in-seed").value = stav.physics.seed;
+  $("in-repulsion").value = stav.physics.repulsion;
+  $("val-repulsion").textContent = String(stav.physics.repulsion);
+  $("in-gravity").value = stav.physics.gravity;
+  $("val-gravity").textContent = stav.physics.gravity.toFixed(3);
+  $("in-damping").value = stav.physics.damping;
+  $("val-damping").textContent = stav.physics.damping.toFixed(3);
+  $("in-collision").value = stav.physics.collision_strength;
+  $("val-collision").textContent = stav.physics.collision_strength.toFixed(2);
+  $("in-maxspeed").value = stav.physics.max_speed;
+  $("val-maxspeed").textContent = String(stav.physics.max_speed);
+}
+
+function obnovPredvolby() {
+  const sel = $("select-preset");
+  sel.innerHTML = "";
+  const prazdna = document.createElement("option");
+  prazdna.value = "";
+  prazdna.textContent = "— vlastní —";
+  sel.appendChild(prazdna);
+  for (const p of stav.presets) {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.label;
+    sel.appendChild(opt);
+  }
+}
+
+function obnovInspektor() {
+  const uzel = stav?.nodes.find((n) => n.id === vybranyUzelId) ?? null;
+  const hrana = stav?.edges.find((e) => e.id === vybranaHranaId) ?? null;
+
+  $("inspector-empty").hidden = Boolean(uzel || hrana);
+  $("inspector-node").hidden = !uzel;
+  $("inspector-edge").hidden = !hrana;
+
+  if (uzel) {
+    $("node-label").value = uzel.label;
+    $("node-kind").value = uzel.kind;
+    $("node-shape").value = uzel.style?.shape ?? "pill";
+    $("node-color").value = uzel.style?.color ?? "#3b82f6";
+    $("node-pinned").checked = uzel.pinned;
+    $("node-mass").value = uzel.mass;
+    $("node-radius").value = uzel.radius;
+    $("node-charge").value = uzel.charge;
+    $("node-vx").value = Number(uzel.vx.toFixed(2));
+    $("node-vy").value = Number(uzel.vy.toFixed(2));
+    const info = {};
+    if (uzel.ref) info.ref = uzel.ref;
+    if (uzel.data) info.data = uzel.data;
+    $("node-data").textContent = Object.keys(info).length ? JSON.stringify(info, null, 2) : "(bez dat)";
+  }
+
+  if (hrana) {
+    $("edge-endpoints").textContent = `${hrana.from} → ${hrana.to} (${hrana.id})`;
+    $("edge-label").value = hrana.label ?? "";
+    $("edge-kind").value = hrana.kind;
+    $("edge-line").value = hrana.style?.line ?? "solid";
+    $("edge-color").value = hrana.style?.color ?? "#64748b";
+    $("edge-directed").checked = hrana.directed;
+    const f = hrana.forces ?? {};
+    $("edge-attract").value = f.attract ?? 0;
+    $("val-e-attract").textContent = Number(f.attract ?? 0).toFixed(2);
+    $("edge-repel").value = f.repel ?? 0;
+    $("val-e-repel").textContent = Number(f.repel ?? 0).toFixed(2);
+    $("edge-ideal").value = f.ideal_distance ?? "";
+    $("edge-stiff").value = f.stiffness ?? 0;
+    $("edge-asym").checked = Boolean(f.asymmetric);
+    $("edge-data").textContent = hrana.data ? JSON.stringify(hrana.data, null, 2) : "(bez dat)";
+  }
+}
+
+function obnovSelectyProNovouHranu() {
+  if (!stav) return;
+  for (const id of ["new-edge-from", "new-edge-to"]) {
+    const sel = $(id);
+    sel.innerHTML = "";
+    for (const n of stav.nodes) {
+      const opt = document.createElement("option");
+      opt.value = n.id;
+      opt.textContent = `${n.label} (${n.id})`;
+      sel.appendChild(opt);
+    }
+  }
+  if (stav.nodes.length >= 2) {
+    $("new-edge-from").value = vybranyUzelId ?? stav.nodes[0].id;
+    $("new-edge-to").value = stav.nodes.find((n) => n.id !== $("new-edge-from").value)?.id ?? stav.nodes[1].id;
+  }
+}
+
+function nactiGraf(graf) {
+  aktualniGraf = graf;
+  stav = vytvorStav(graf);
+  vybranyUzelId = null;
+  vybranaHranaId = null;
+  obnovPredvolby();
+  obnovOvladaceFyziky();
+  obnovInspektor();
+  vycentrujPohled();
+  vykresli();
+}
+
+async function nactiUkazkuPodleKlice(klic) {
+  $("wrap-eko-all").hidden = klic !== "ekosystem";
+  const query = klic === "ekosystem" && $("chk-eko-all").checked ? "?grouped=0" : "";
+  const resp = await fetch(`/api/examples/${encodeURIComponent(klic)}${query}`);
+  if (!resp.ok) {
+    ukazZpravu("Nepodařilo se načíst ukázku.", true);
+    return;
+  }
+  const graf = await resp.json();
+  nactiGraf(graf);
+}
+
+// --- Události myši a dotyku ---
+
+canvas.addEventListener("pointerdown", (ev) => {
+  if (!stav) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = ev.clientX - rect.left;
+  const sy = ev.clientY - rect.top;
+  const { x: wx, y: wy } = obrazovkaNaSvet(sx, sy);
+
+  const uzel = najdiUzel(wx, wy);
+  tah.aktivni = true;
+  tah.startX = sx;
+  tah.startY = sy;
+  tah.pohnulSe = false;
+  canvas.setPointerCapture(ev.pointerId);
+  canvas.classList.add("dragging");
+
+  if (uzel) {
+    tah.typ = "node";
+    tah.uzel = uzel;
+    tah.puvodnePinned = uzel.pinned;
+    uzel.pinned = true;
+    vybranyUzelId = uzel.id;
+    vybranaHranaId = null;
+    obnovInspektor();
+  } else {
+    tah.typ = "pan";
+    tah.kamStartX = kamera.x;
+    tah.kamStartY = kamera.y;
+    const hrana = najdiHranu(wx, wy);
+    if (hrana) {
+      vybranaHranaId = hrana.id;
+      vybranyUzelId = null;
+    } else {
+      vybranyUzelId = null;
+      vybranaHranaId = null;
+    }
+    obnovInspektor();
+  }
+  vykresli();
+});
+
+canvas.addEventListener("pointermove", (ev) => {
+  if (!tah.aktivni || !stav) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = ev.clientX - rect.left;
+  const sy = ev.clientY - rect.top;
+  if (Math.hypot(sx - tah.startX, sy - tah.startY) > 3) tah.pohnulSe = true;
+
+  if (tah.typ === "node" && tah.uzel) {
+    const { x: wx, y: wy } = obrazovkaNaSvet(sx, sy);
+    tah.uzel.x = wx;
+    tah.uzel.y = wy;
+    tah.uzel.vx = 0;
+    tah.uzel.vy = 0;
+    stav.settled = false;
+  } else if (tah.typ === "pan") {
+    kamera.x = tah.kamStartX + (sx - tah.startX);
+    kamera.y = tah.kamStartY + (sy - tah.startY);
+  }
+  vykresli();
+});
+
+canvas.addEventListener("pointerup", (ev) => {
+  if (!tah.aktivni) return;
+  if (tah.typ === "node" && tah.uzel) {
+    tah.uzel.pinned = tah.puvodnePinned;
+  }
+  tah.aktivni = false;
+  tah.uzel = null;
+  canvas.classList.remove("dragging");
+  try { canvas.releasePointerCapture(ev.pointerId); } catch {}
+});
+
+canvas.addEventListener("dblclick", (ev) => {
+  if (!stav) return;
+  const rect = canvas.getBoundingClientRect();
+  const { x: wx, y: wy } = obrazovkaNaSvet(ev.clientX - rect.left, ev.clientY - rect.top);
+  const uzel = najdiUzel(wx, wy);
+  if (uzel) {
+    uzel.pinned = !uzel.pinned;
+    uzel.vx = 0;
+    uzel.vy = 0;
+    stav.settled = false;
+    vybranyUzelId = uzel.id;
+    obnovInspektor();
+    vykresli();
+  }
+});
+
+canvas.addEventListener("wheel", (ev) => {
+  ev.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const sx = ev.clientX - rect.left;
+  const sy = ev.clientY - rect.top;
+  const pred = obrazovkaNaSvet(sx, sy);
+  const faktor = ev.deltaY < 0 ? 1.1 : 0.9;
+  kamera.zoom = Math.min(3, Math.max(0.2, kamera.zoom * faktor));
+  kamera.x = sx - pred.x * kamera.zoom;
+  kamera.y = sy - pred.y * kamera.zoom;
+  vykresli();
+}, { passive: false });
+
+// --- Události lišty a panelu ---
+
+$("select-example").addEventListener("change", (e) => nactiUkazkuPodleKlice(e.target.value));
+$("chk-eko-all").addEventListener("change", () => nactiUkazkuPodleKlice($("select-example").value));
+
+$("select-preset").addEventListener("change", (e) => {
+  if (!stav || !e.target.value) return;
+  aplikujPredvolbu(stav, e.target.value);
+  obnovOvladaceFyziky();
+  vykresli();
+});
+
+$("select-mode").addEventListener("change", (e) => {
+  if (!stav) return;
+  zmenRozlozeni(stav, {
+    ...stav.layout,
+    mode: e.target.value,
+    bounds: { ...stav.bounds },
+    physics: { ...stav.physics },
+  });
+  $("select-preset").value = "";
+  obnovOvladaceFyziky();
+  vykresli();
+});
+
+$("btn-toggle").addEventListener("click", () => {
+  bezi = !bezi;
+  $("btn-toggle").textContent = bezi ? "⏸ Pauza" : "▶ Běh";
+});
+
+$("btn-step").addEventListener("click", () => {
+  if (!stav) return;
+  bezi = false;
+  $("btn-toggle").textContent = "▶ Běh";
+  krok(stav);
+  vykresli();
+});
+
+$("btn-settle").addEventListener("click", () => {
+  if (!stav) return;
+  const res = usad(stav, { maxSteps: 600 });
+  vykresli();
+  ukazZpravu(res.settled ? `Usazeno v rovnováze za ${res.steps} kroků.` : `Po ${res.steps} krocích stále v pohybu (energie ${res.energy.toFixed(3)}).`);
+});
+
+$("btn-shuffle").addEventListener("click", () => {
+  if (!stav) return;
+  const novySeed = (stav.physics.seed || 1) + 1;
+  rozptylNahodne(stav, novySeed);
+  $("in-seed").value = novySeed;
+  vykresli();
+});
+
+$("btn-fit").addEventListener("click", () => {
+  vycentrujPohled();
+  vykresli();
+});
+
+$("btn-panel-toggle").addEventListener("click", () => {
+  $("sidebar").classList.toggle("collapsed");
+  setTimeout(upravVelikostCanvasu, 20);
+});
+
+// Živé posuvníky fyziky
+function aktualizujFyzikuZPanelu() {
+  if (!stav) return;
+  stav.bounds.mode = $("in-bounds").value;
+  stav.layout.bounds = { ...stav.bounds };
+  stav.physics.seed = Math.trunc(Number($("in-seed").value)) || 1;
+  stav.physics.repulsion = Number($("in-repulsion").value);
+  stav.physics.gravity = Number($("in-gravity").value);
+  stav.physics.damping = Number($("in-damping").value);
+  stav.physics.collision_strength = Number($("in-collision").value);
+  stav.physics.max_speed = Number($("in-maxspeed").value);
+  stav.layout.physics = { ...stav.physics };
+  stav.settled = false;
+  $("select-preset").value = "";
+  obnovOvladaceFyziky();
+}
+
+for (const id of ["in-bounds", "in-seed", "in-repulsion", "in-gravity", "in-damping", "in-collision", "in-maxspeed"]) {
+  $(id).addEventListener("input", aktualizujFyzikuZPanelu);
+  $(id).addEventListener("change", aktualizujFyzikuZPanelu);
+}
+
+// Editor uzlu
+function aktualizujVybranyUzel() {
+  const u = stav?.nodes.find((n) => n.id === vybranyUzelId);
+  if (!u) return;
+  u.label = $("node-label").value || u.id;
+  u.kind = ($("node-kind").value || "tile").toLowerCase().replace(/[^a-z0-9_.-]/g, "-").replace(/^[^a-z0-9]+/, "") || "tile";
+  u.style = { ...(u.style ?? {}), shape: $("node-shape").value, color: $("node-color").value };
+  u.pinned = $("node-pinned").checked;
+  u.mass = Math.max(0.1, Number($("node-mass").value) || 1);
+  u.radius = Math.max(8, Number($("node-radius").value) || 20);
+  u.charge = Number($("node-charge").value) || 0;
+  u.vx = Number($("node-vx").value) || 0;
+  u.vy = Number($("node-vy").value) || 0;
+  stav.settled = false;
+  vykresli();
+}
+
+for (const id of ["node-label", "node-kind", "node-shape", "node-color", "node-pinned", "node-mass", "node-radius", "node-charge", "node-vx", "node-vy"]) {
+  $(id).addEventListener("input", aktualizujVybranyUzel);
+  $(id).addEventListener("change", aktualizujVybranyUzel);
+}
+
+$("btn-del-node").addEventListener("click", () => {
+  if (!stav || !vybranyUzelId) return;
+  const g = exportujGraf(stav, aktualniGraf ?? {});
+  g.nodes = g.nodes.filter((n) => n.id !== vybranyUzelId);
+  g.edges = g.edges.filter((e) => e.from !== vybranyUzelId && e.to !== vybranyUzelId);
+  nactiGraf(g);
+});
+
+// Editor hrany
+function aktualizujVybranouHranu() {
+  const e = stav?.edges.find((x) => x.id === vybranaHranaId);
+  if (!e) return;
+  e.label = $("edge-label").value || null;
+  e.kind = ($("edge-kind").value || "relation").toLowerCase().replace(/[^a-z0-9_.-]/g, "-").replace(/^[^a-z0-9]+/, "") || "relation";
+  e.directed = $("edge-directed").checked;
+  e.style = { ...(e.style ?? {}), line: $("edge-line").value, color: $("edge-color").value };
+  const attract = Number($("edge-attract").value) || 0;
+  const repel = Number($("edge-repel").value) || 0;
+  const idealRaw = $("edge-ideal").value;
+  const ideal = idealRaw !== "" && Number(idealRaw) > 0 ? Number(idealRaw) : null;
+  const stiffness = Number($("edge-stiff").value) || 0;
+  const asymmetric = $("edge-asym").checked;
+  e.hasCustomForces = true;
+  e.forces = { attract, repel, ideal_distance: ideal, stiffness, asymmetric };
+  $("val-e-attract").textContent = attract.toFixed(2);
+  $("val-e-repel").textContent = repel.toFixed(2);
+  stav.settled = false;
+  vykresli();
+}
+
+for (const id of ["edge-label", "edge-kind", "edge-line", "edge-color", "edge-directed", "edge-attract", "edge-repel", "edge-ideal", "edge-stiff", "edge-asym"]) {
+  $(id).addEventListener("input", aktualizujVybranouHranu);
+  $(id).addEventListener("change", aktualizujVybranouHranu);
+}
+
+$("btn-del-edge").addEventListener("click", () => {
+  if (!stav || !vybranaHranaId) return;
+  const g = exportujGraf(stav, aktualniGraf ?? {});
+  g.edges = g.edges.filter((e) => e.id !== vybranaHranaId);
+  nactiGraf(g);
+});
+
+// Přidávání uzlů a vztahů
+$("btn-add-node").addEventListener("click", () => {
+  if (!stav) return;
+  const g = exportujGraf(stav, aktualniGraf ?? {});
+  const cislo = g.nodes.length + 1;
+  let id = `uzel-${cislo}`;
+  while (g.nodes.some((n) => n.id === id)) id += "x";
+  const stred = stav.physics.gravity_center;
+  g.nodes.push({
+    id,
+    label: `Uzel ${cislo}`,
+    kind: "tile",
+    pos: { x: stred.x + ((cislo * 37) % 120) - 60, y: stred.y + ((cislo * 53) % 120) - 60 },
+    pinned: false,
+    mass: 1.5,
+    radius: 22,
+    charge: 1,
+    style: { color: "#38bdf8", shape: "pill" },
+  });
+  nactiGraf(g);
+  vybranyUzelId = id;
+  obnovInspektor();
+});
+
+$("btn-add-edge").addEventListener("click", () => {
+  if (!stav || stav.nodes.length < 2) {
+    ukazZpravu("Pro vztah potřebuješ aspoň 2 uzly.", true);
+    return;
+  }
+  obnovSelectyProNovouHranu();
+  $("add-edge-box").hidden = false;
+});
+
+$("btn-cancel-edge").addEventListener("click", () => {
+  $("add-edge-box").hidden = true;
+});
+
+$("btn-create-edge").addEventListener("click", () => {
+  if (!stav) return;
+  const from = $("new-edge-from").value;
+  const to = $("new-edge-to").value;
+  if (!from || !to || from === to) {
+    ukazZpravu("Vyber dva různé uzly.", true);
+    return;
+  }
+  const typ = $("new-edge-preset").value;
+  const g = exportujGraf(stav, aktualniGraf ?? {});
+  let id = `vztah-${g.edges.length + 1}`;
+  while (g.edges.some((e) => e.id === id)) id += "x";
+
+  const predvolba =
+    typ === "attract"
+      ? { kind: "attract", forces: { attract: 0.5 }, style: { color: "#22c55e", width: 2, line: "solid" } }
+      : typ === "repel"
+        ? { kind: "repel", forces: { repel: 0.65 }, style: { color: "#ef4444", width: 2, line: "dashed" } }
+        : { kind: "equilibrium", forces: { ideal_distance: 170, stiffness: 0.3 }, style: { color: "#a855f7", width: 2, line: "solid" } };
+
+  g.edges.push({
+    id,
+    from,
+    to,
+    directed: true,
+    kind: predvolba.kind,
+    label: $("new-edge-label").value.trim() || predvolba.kind,
+    forces: predvolba.forces,
+    style: predvolba.style,
+  });
+  $("add-edge-box").hidden = true;
+  $("new-edge-label").value = "";
+  nactiGraf(g);
+  vybranaHranaId = id;
+  obnovInspektor();
+});
+
+// Import / Export JSON (ověřený schématem graph v1 na serveru)
+$("btn-export").addEventListener("click", async () => {
+  if (!stav) return;
+  const graf = exportujGraf(stav, aktualniGraf ?? {});
+  const resp = await fetch("/api/validate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(graf),
+  });
+  const check = await resp.json();
+  if (!check.ok) {
+    ukazZpravu(`Export neprošel schématem: ${check.errors.join("; ")}`, true);
+    return;
+  }
+  const blob = new Blob([JSON.stringify(graf, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${graf.id}.graph.v1.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  ukazZpravu(`Exportován platný graph v1 (${graf.id}).`);
+});
+
+$("btn-import").addEventListener("click", () => $("file-import").click());
+$("file-import").addEventListener("change", async (ev) => {
+  const soubor = ev.target.files?.[0];
+  ev.target.value = "";
+  if (!soubor) return;
+  const text = await soubor.text();
+  const resp = await fetch("/api/validate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: text,
+  });
+  const check = await resp.json();
+  if (!check.ok) {
+    ukazZpravu(`Neplatný graph v1: ${check.errors.join("; ")}`, true);
+    return;
+  }
+  nactiGraf(JSON.parse(text));
+  ukazZpravu(`Načten ověřený graf z ${soubor.name}.`);
+});
+
+// Animační smyčka
+function smycka() {
+  if (stav && bezi && (stav.layout.mode === "force" || stav.layout.mode === "free")) {
+    if (!stav.settled || stav.layout.mode === "free") {
+      krok(stav, 1);
+      vykresli();
+    }
+  }
+  requestAnimationFrame(smycka);
+}
+
+// Start
+window.addEventListener("resize", () => {
+  upravVelikostCanvasu();
+  vykresli();
+});
+
+async function start() {
+  upravVelikostCanvasu();
+  const resp = await fetch("/api/examples");
+  const { examples } = await resp.json();
+  const sel = $("select-example");
+  sel.innerHTML = "";
+  for (const ex of examples) {
+    const opt = document.createElement("option");
+    opt.value = ex.key;
+    opt.textContent = `${ex.title} (${ex.nodes}/${ex.edges})`;
+    sel.appendChild(opt);
+  }
+  const vychozi = examples.some((e) => e.key === "adel") ? "adel" : examples[0]?.key;
+  if (vychozi) {
+    sel.value = vychozi;
+    await nactiUkazkuPodleKlice(vychozi);
+  }
+  requestAnimationFrame(smycka);
+}
+
+start();

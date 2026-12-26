@@ -17,6 +17,20 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L1 Krok A4: tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`)
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Postaven lokální HTTP server `platno/server.mjs` (`npm run platno`, port `4310`, volitelně `HOST=0.0.0.0` pro mobil v síti) se statickým servírováním webu i sdíleného jádra `/jadro.mjs`, endpointy `/api/examples`, `/api/examples/:key` (včetně `?grouped=0` pro všech 58 vazeb ekosystému) a `/api/validate` (serverová validace `graph` v1 přes Ajv + integrita odkazů).
+- Postaveno čisté interaktivní rozhraní `platno/web/` (`index.html`, `style.css`, `app.js`): Canvas s podporou myši i dotyku (táhnutí uzlů, dvojklik = zamknutí/odemknutí kotvy, posun a zoom), vykreslování oblouků pro více paralelních hran najednou, přepínač tří ukázek a předvoleb, režimy `force | pinned | free | random`, živé posuvníky fyziky, přidávání/úprava/mazání uzlů a vztahů (včetně `attract`, `repel`, `ideal_distance`, `stiffness`, `asymmetric`) a ověřený import/export JSON `graph` v1.
+- Přidány integrační testy `testy/server.test.mjs`; ověřeno `npm test` 15/15 a kontrola syntaxe `platno/web/app.js`.
+**Rozhodnuto:** — (dokončení schváleného plánu A1–A4).
+**Rozdělané:** nic (Kroky A1–A4 fáze L1 hotové; čeká se na živou zkoušku Adama a případné předání odkazu do `adel-4x` a `domov`).
+**Další krok:** Adam si plátno vyzkouší (`npm run platno` nebo `HOST=0.0.0.0 npm run platno`), případně pošleme zprávu `adel-4x` a `domov` (A5) a vybereme další směr (první srovnávací pokus lore Adel → `graph` v1 a `lab_finding`, nebo další díl Laboratoře).
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — L1 Krok A3: adaptér `vztahy.json` a tři reálné ukázky
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

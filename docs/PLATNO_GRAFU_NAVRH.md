@@ -61,8 +61,8 @@ Aby stejný základ fungoval na webu (ThinkCentre + mobil v síti) a dal se pozd
 | **A1** | Návrh, schéma `schema/graph.v1.schema.json`, kandidát Ústavy, testy schématu (`testy/graph.test.mjs`) | **hotovo** (2026-12-26) |
 | **A2** | Deterministické fyzikální jádro `platno/jadro.mjs` + testy (`testy/jadro.test.mjs`) | **hotovo** (2026-12-26) |
 | **A3** | Adaptér `vztahy.json` → `graph` v1 + ukázky Laboratoře a `adel-4x` + testy (`testy/ukazky.test.mjs`) | **hotovo** (2026-12-26) |
-| **A4** | Lokální webové plátno `platno/server.mjs` + `platno/web/` | navrženo (další krok) |
-| **A5** | Oznámení `adel-4x` a `domov`; první pokus lore Adel → `graph` v1 a zápis `lab_finding` | výhled (nezařazeno) |
+| **A4** | Lokální webové plátno `platno/server.mjs` + `platno/web/` + testy (`testy/server.test.mjs`) | **hotovo** (2026-12-26) |
+| **A5** | Oznámení `adel-4x` a `domov`; první pokus lore Adel → `graph` v1 a zápis `lab_finding` | další volitelný krok (čeká na Adama) |
 
 ## Changelog
 

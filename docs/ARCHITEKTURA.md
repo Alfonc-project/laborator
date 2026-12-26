@@ -17,7 +17,7 @@ ustava: 0.7.0
 ## Existuje v kódu a na strojích
 
 - **ThinkCentre (Linux):** `/home/alfonc/projekty/laborator` (`ssh thinkcentre-ubuntu`, od 2026-12-24). Node testy (`npm test`) i Python harness (`python3 dekompozice/laborator_dekompozice.py`) běží lokálně bez potřeby Dellu; disk s Linuxem má ~76 GB volného místa, grafika GT 710 na lokální LLM modely nestačí (zpráva Knihovny `M-68a4a8fbab70`).
-- **Kód a schémata:** harness dekompozice (`dekompozice/`, fake implementace bez LLM), schéma `schema/lab_finding.v1.schema.json` + prázdný append-only `znalosti.jsonl`, schéma `schema/graph.v1.schema.json` a čisté deterministické fyzikální jádro `platno/jadro.mjs` (bez závislostí), testy v `testy/`.
+- **Kód a schémata:** harness dekompozice (`dekompozice/`, fake implementace bez LLM), schéma `schema/lab_finding.v1.schema.json` + prázdný append-only `znalosti.jsonl`, schéma `schema/graph.v1.schema.json`, sdílené plátno grafů v `platno/` (čisté deterministické jádro `jadro.mjs`, adaptér `vztahy_ekosystemu.mjs`, 3 ukázky, lokální server `server.mjs` + webové rozhraní `web/`, spuštění `npm run platno`), testy v `testy/`.
 
 ## Záměr
 

@@ -58,7 +58,7 @@ laborator/
 ├─ CLAUDE.md, CHANGELOG.md
 ├─ README.md        přehled nástrojů a fronta potřeb
 ├─ dekompozice/     SPEC v0.2 + harness (Python, `bash spust.sh` → Dell)
-├─ platno/          fyzikální jádro plátna grafů (`jadro.mjs`, čistý JS)
+├─ platno/          plátno grafů: `jadro.mjs`, `adaptery/`, `ukazky/`, `server.mjs`, `web/` (`npm run platno`)
 ├─ schema/          lab_finding v1, graph v1;  znalosti.jsonl = nálezy (append-only)
 ├─ testy/           `npm test` (schémata, později fyzikální jádro plátna)
 ├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH, PLATNO_GRAFU_NAVRH
@@ -74,14 +74,14 @@ laborator/
 - [x] **Krok A1:** návrh plátna, schéma `graph` v1 (`schema/graph.v1.schema.json`), kandidát Ústavy a testy schématu.
 - [x] **Krok A2:** čisté deterministické fyzikální jádro `platno/jadro.mjs` (zamknuté, rovnovážné síly, volný let, náhodné) + testy.
 - [x] **Krok A3:** adaptér `vztahy.json` → `graph` v1 + ukázkové grafy Laboratoře a `adel-4x` + testy.
-- [ ] **Krok A4:** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`) s živým laděním sil a import/export JSON.
-- **Hotovo, když:** webové plátno běží lokálně nad `graph` v1 se všemi režimy rozložení a třemi reálnými ukázkami, testy procházejí a `adel-4x` i `domov` dostanou odkaz na společný tvar.
+- [x] **Krok A4:** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`) s živým laděním sil a import/export JSON.
+- **Stav L1:** Kroky A1–A4 jsou hotové (2026-12-26); čeká se na vyzkoušení Adamem a případné oznámení `adel-4x` a `domov` (krok A5 / další fáze).
 
 **Mimo aktuální fázi nic nestav.** Nápady do `docs/POZNAMKY_A_PRO_CLAUDE_CODE.md` nebo návrhu projektu.
 
 ## 6. Specifika práce v projektu
 
-- Testy: `npm test` (schéma `lab_finding` a soubor znalostí; po prvním `npm install`). Harness: `bash spust.sh` (Dell, ověřeno deterministické 2026-12-19).
+- Testy: `npm test` (schémata `lab_finding` v1 a `graph` v1, fyzikální jádro, ukázky a server plátna; po prvním `npm install`). Plátno: `npm run platno` (lokálně na `http://127.0.0.1:4310`, z mobilu v síti `HOST=0.0.0.0 npm run platno`). Harness: `python3 dekompozice/laborator_dekompozice.py` (z minipc `bash spust.sh` na Dell).
 - Zastav a hlas navíc k základu: cokoli, co utrácí peníze (API), co pouští agenta ven z izolace, nebo co posílá data třetí straně.
 
 ## 7. Výjimky ze základu

@@ -1,0 +1,164 @@
+// Lokální HTTP server pro interaktivní plátno volných a silových grafů (L1 Krok A4).
+// Spuštění: npm run platno   (nebo: HOST=0.0.0.0 PORT=4310 node platno/server.mjs)
+import http from "node:http";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import Ajv2020 from "ajv/dist/2020.js";
+import { prevedVztahyNaGraf } from "./adaptery/vztahy_ekosystemu.mjs";
+import { nactiUkazky } from "./ukazky/index.mjs";
+
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
+const VYCHOZI_ROOT = resolve(__dirname, "..");
+
+function vytvorValidator(rootDir) {
+  const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
+  ajv.addSchema(
+    JSON.parse(readFileSync(join(rootDir, "docs/ekosystem/common/common.defs.schema.json"), "utf8")),
+  );
+  const validujSchema = ajv.compile(
+    JSON.parse(readFileSync(join(rootDir, "schema/graph.v1.schema.json"), "utf8")),
+  );
+
+  return function validujGraf(graf) {
+    const okSchema = validujSchema(graf);
+    if (!okSchema) {
+      return {
+        ok: false,
+        errors: (validujSchema.errors ?? []).map((e) => `${e.instancePath || "/"}: ${e.message}`),
+      };
+    }
+    const chyby = [];
+    const uzly = new Set();
+    for (const n of graf.nodes) {
+      if (uzly.has(n.id)) chyby.push(`duplicitní uzel: ${n.id}`);
+      uzly.add(n.id);
+    }
+    const hrany = new Set();
+    for (const e of graf.edges) {
+      if (hrany.has(e.id)) chyby.push(`duplicitní hrana: ${e.id}`);
+      hrany.add(e.id);
+      if (!uzly.has(e.from)) chyby.push(`hrana ${e.id}: neznámý uzel from=${e.from}`);
+      if (!uzly.has(e.to)) chyby.push(`hrana ${e.id}: neznámý uzel to=${e.to}`);
+    }
+    return chyby.length === 0 ? { ok: true, errors: [] } : { ok: false, errors: chyby };
+  };
+}
+
+function posliJson(res, status, data) {
+  const telo = JSON.stringify(data);
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
+  res.end(telo);
+}
+
+function posliSoubor(res, cesta, mime) {
+  const obsah = readFileSync(cesta);
+  res.writeHead(200, {
+    "Content-Type": mime,
+    "Cache-Control": "no-store",
+  });
+  res.end(obsah);
+}
+
+function prectiTelo(req, maxBytes = 2 * 1024 * 1024) {
+  return new Promise((resolvePromise, reject) => {
+    const kusy = [];
+    let celkem = 0;
+    req.on("data", (kus) => {
+      celkem += kus.length;
+      if (celkem > maxBytes) {
+        reject(new Error("Tělo požadavku překročilo limit 2 MB."));
+        req.destroy();
+        return;
+      }
+      kusy.push(kus);
+    });
+    req.on("end", () => resolvePromise(Buffer.concat(kusy).toString("utf8")));
+    req.on("error", reject);
+  });
+}
+
+export function vytvorServer({ rootDir = VYCHOZI_ROOT } = {}) {
+  const validujGraf = vytvorValidator(rootDir);
+  const webDir = join(rootDir, "platno/web");
+  const staticke = new Map([
+    ["/", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
+    ["/index.html", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
+    ["/style.css", { path: join(webDir, "style.css"), mime: "text/css; charset=utf-8" }],
+    ["/app.js", { path: join(webDir, "app.js"), mime: "application/javascript; charset=utf-8" }],
+    ["/jadro.mjs", { path: join(rootDir, "platno/jadro.mjs"), mime: "application/javascript; charset=utf-8" }],
+  ]);
+
+  return http.createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url ?? "/", "http://localhost");
+      const cesta = url.pathname;
+
+      if (req.method === "GET" && staticke.has(cesta)) {
+        const s = staticke.get(cesta);
+        posliSoubor(res, s.path, s.mime);
+        return;
+      }
+
+      if (req.method === "GET" && cesta === "/api/examples") {
+        const ukazky = nactiUkazky(rootDir);
+        posliJson(res, 200, { examples: ukazky.seznam });
+        return;
+      }
+
+      if (req.method === "GET" && cesta.startsWith("/api/examples/")) {
+        const key = decodeURIComponent(cesta.slice("/api/examples/".length));
+        if (key === "ekosystem") {
+          const seskupitPary = url.searchParams.get("grouped") !== "0";
+          const jenAktivni = url.searchParams.get("active") === "1";
+          const raw = JSON.parse(
+            readFileSync(join(rootDir, "docs/ekosystem/data/vztahy.json"), "utf8"),
+          );
+          posliJson(res, 200, prevedVztahyNaGraf(raw, { seskupitPary, jenAktivni }));
+          return;
+        }
+        const ukazky = nactiUkazky(rootDir);
+        const graf = ukazky.dej(key);
+        if (!graf) {
+          posliJson(res, 404, { error: `Neznámá ukázka: ${key}` });
+          return;
+        }
+        posliJson(res, 200, graf);
+        return;
+      }
+
+      if (req.method === "POST" && cesta === "/api/validate") {
+        const raw = await prectiTelo(req);
+        let parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          posliJson(res, 400, { ok: false, errors: ["Neplatný JSON."] });
+          return;
+        }
+        const vysledek = validujGraf(parsed);
+        posliJson(res, vysledek.ok ? 200 : 400, vysledek);
+        return;
+      }
+
+      posliJson(res, 404, { error: "Nenalezeno." });
+    } catch (err) {
+      posliJson(res, 500, { error: err?.message ?? String(err) });
+    }
+  });
+}
+
+// Přímé spuštění z příkazové řádky
+const jeHlavni = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (jeHlavni) {
+  const port = Number(process.env.PORT ?? 4310);
+  const host = process.env.HOST ?? "127.0.0.1";
+  const server = vytvorServer();
+  server.listen(port, host, () => {
+    console.log(`Plátno Laboratoře běží na http://${host}:${port}`);
+    console.log("Pro přístup z mobilu v místní síti spusť: HOST=0.0.0.0 npm run platno");
+  });
+}

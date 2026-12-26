@@ -25,7 +25,7 @@ Sada nástrojů a technik pro práci s LLM, kterou projekty nutí růst: pracant
 ## Fáze a verze
 
 - Verze: žádná (není kód)
-- Fáze: L1 — sdílené plátno volných a silových grafů (L0 hotova; Krok A1 `graph` v1 hotový)
+- Fáze: L1 — sdílené plátno volných a silových grafů (Kroky A1–A4 hotové, čeká na zkoušku Adama a oznámení `adel-4x` a `domov`)
 - Repo: `origin` GitHub `Alfonc-project/laborator` (od 2026-12-19), `nas` `ssh://pi5/mnt/nas/zalohy/git/laborator.git` (na minipc `X:/zalohy/git/laborator.git` + záložní `nas-pi`); linuxová kopie na ThinkCentru `/home/alfonc/projekty/laborator`
 
 ## Co vystavuje
@@ -42,7 +42,7 @@ Zatím nic (není kód). Platí v0.7; vyhlášky V0010 a V0011 (deskriptor v3, `
 
 ## Nabízí / potřebuje / převzal
 
-- **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json`, `docs/PLATNO_GRAFU_NAVRH.md`) pro sdílené plátno volných a silových grafů (Laboratoř, `adel-4x`, Domov Admin).
+- **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json`), čisté deterministické fyzikální jádro `platno/jadro.mjs` a lokální webové plátno `npm run platno` (pro Laboratoř, `adel-4x` i Domov Admin; návrh `docs/PLATNO_GRAFU_NAVRH.md`).
 - **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
 - **Převzal:** šablony (`AGENTS.md`), vývěsku (`5467046`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-26).
 

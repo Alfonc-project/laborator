@@ -17,22 +17,24 @@ ustava: 0.7.0
 
 ## Fáze
 
-**L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`, Adam schválil 2026-12-26).** Kroky A1–A3 hotové, zbývá Krok A4.
+**L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`): Kroky A1–A4 HOTOVÉ (2026-12-26).** Čeká na živé vyzkoušení Adamem a případné oznámení `adel-4x` a `domov`.
 
 ## Hotovo
 
 - **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `5467046`, vyhlášky V0001–V0022, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
 - **L1 Krok A1 hotový:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json`, kandidát `graph` v1 v `docs/USTAVA_KANDIDATI.md` a `docs/PROFIL.md`.
 - **L1 Krok A2 hotový:** čisté deterministické fyzikální jádro `platno/jadro.mjs` + testy `testy/jadro.test.mjs`.
-- **L1 Krok A3 hotový:** adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (58 vazeb z `vztahy.json`), ukázky `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, registr `platno/ukazky/index.mjs`, testy `npm test` 14/14.
+- **L1 Krok A3 hotový:** adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (58 vazeb z `vztahy.json`), ukázky `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, testy `testy/ukazky.test.mjs`.
+- **L1 Krok A4 hotový:** lokální server `platno/server.mjs` (`npm run platno`, `HOST=0.0.0.0` pro mobil v síti) + webové rozhraní `platno/web/` nad sdíleným `/jadro.mjs` + integrační testy `testy/server.test.mjs`; celkem `npm test` 15/15.
 
 ## Rozdělané
 
-Nic (Krok A3 dokončen, přecházím na Krok A4).
+Nic (Kroky A1–A4 hotové, čeká se na Adama).
 
 ## Další krok
 
-1. **Krok A4 (L1.3):** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`).
+1. Vyzkoušet plátno naživo (`npm run platno` / `HOST=0.0.0.0 npm run platno`) a případně doladit chování sil či ovládání.
+2. **Krok A5 (volitelný):** poslat zprávu `adel-4x` a `domov` s odkazem na hotový tvar `graph` v1 a jádro `platno/jadro.mjs`; navrhnout první srovnávací pokus (převod lore Adel → `graph` v1 a první záznam do `znalosti.jsonl`).
 
 ## Známé problémy
 
