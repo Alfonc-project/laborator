@@ -18,6 +18,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- L1 Krok A3 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (reálná data `vztahy.json` → `graph` v1), ukázkové grafy `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, registr `platno/ukazky/index.mjs` a testy `testy/ukazky.test.mjs`.
 - L1 Krok A2 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): deterministické fyzikální jádro `platno/jadro.mjs` (bez vnějších závislostí, všechny režimy plochy, ohraničení, síly hran a export `graph` v1) a jednotkové testy `testy/jadro.test.mjs`.
 - L1 Krok A1 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát Ústavy `graph` v1 pro sdílené plátno volných a silových grafů — Laboratoř, `adel-4x`, Domov Admin) a testy `testy/graph.test.mjs`.
 

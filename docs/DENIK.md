@@ -17,6 +17,20 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L1 Krok A3: adaptér `vztahy.json` a tři reálné ukázky
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Napsán čistý adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (převod 58 reálných vazeb z `docs/ekosystem/data/vztahy.json` na `graph` v1, podpora seskupení párů i plného režimu a filtru `jenAktivni`).
+- Přidány ukázky `platno/ukazky/laborator_prompty.json` (řetězec promptů s větvením, validací, sloučením a lidskou bránou) a `platno/ukazky/adel_vztahy.json` (zamknutá místa + volní aktéři/artefakt s duálním přitahováním a odpuzováním) a katalog `platno/ukazky/index.mjs`.
+- Přidány testy `testy/ukazky.test.mjs`: ověřeno `npm test` 14/14 (všechny 3 ukázky i 58vazbový výstup procházejí schématem, deterministicky se usadí v `jadro.mjs` a exportují platný `graph` v1).
+**Rozhodnuto:** — (v rámci schváleného plánu L1).
+**Rozdělané:** nic (Krok A3 uzavřen).
+**Další krok:** Krok A4 — tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`).
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — L1 Krok A2: deterministické fyzikální jádro `platno/jadro.mjs`
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

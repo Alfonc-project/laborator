@@ -1,0 +1,225 @@
+{
+  "type": "graph",
+  "schema_version": 1,
+  "id": "laborator-prompty-ukazka",
+  "title": "Laboratoř — plátno promptů (větvení, čekání a kontrola)",
+  "description": "Ukázkový graf pro plátno s prompty (docs/LABORATOR_NAVRH.md §3): dvě paralelní větve nad stejným zadáním, deterministická validace, čekání na sloučení, zastavení pro Adama a zápis nálezu.",
+  "source_project": "laborator",
+  "layout": {
+    "mode": "pinned",
+    "bounds": { "mode": "contain", "width": 1200, "height": 760, "padding": 48 },
+    "physics": {
+      "repulsion": 1100,
+      "gravity": 0.03,
+      "gravity_center": { "x": 600, "y": 380 },
+      "damping": 0.85,
+      "collision_strength": 0.8,
+      "max_speed": 35,
+      "settle_threshold": 0.02,
+      "seed": 7
+    }
+  },
+  "presets": [
+    {
+      "id": "tok-zamknuty",
+      "label": "Zamknutý tok zleva doprava",
+      "layout": { "mode": "pinned", "bounds": { "mode": "contain", "width": 1200, "height": 760, "padding": 48 } }
+    },
+    {
+      "id": "silova-rovnovaha",
+      "label": "Silová rovnováha (kotevní vstup/výstup)",
+      "layout": {
+        "mode": "force",
+        "bounds": { "mode": "contain", "width": 1200, "height": 760, "padding": 48 },
+        "physics": { "repulsion": 1100, "gravity": 0.02, "damping": 0.85, "collision_strength": 0.8, "seed": 7 }
+      }
+    },
+    {
+      "id": "volny-prostor",
+      "label": "Volný pohyb",
+      "layout": {
+        "mode": "free",
+        "bounds": { "mode": "bounce", "width": 1200, "height": 760, "padding": 48 },
+        "physics": { "repulsion": 500, "gravity": 0, "damping": 0.985, "seed": 7 }
+      }
+    },
+    {
+      "id": "nahodny",
+      "label": "Náhodný rozptyl",
+      "layout": {
+        "mode": "random",
+        "bounds": { "mode": "contain", "width": 1200, "height": 760, "padding": 48 },
+        "physics": { "seed": 7 }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zadani",
+      "label": "Zadání + kontext",
+      "kind": "input",
+      "group": "vstup",
+      "pos": { "x": 140, "y": 380 },
+      "pinned": true,
+      "mass": 3,
+      "radius": 28,
+      "style": { "color": "#3b82f6", "shape": "rect" },
+      "data": { "role": "Vstupní zadání a výřez z Kartotéky" }
+    },
+    {
+      "id": "prompt-codex",
+      "label": "Prompt: Codex",
+      "kind": "prompt",
+      "group": "llm",
+      "pos": { "x": 380, "y": 230 },
+      "pinned": false,
+      "mass": 2,
+      "radius": 26,
+      "style": { "color": "#10b981", "shape": "pill" },
+      "data": { "provider": "openai", "ukol": "Navrhni datovou strukturu a pravidla" }
+    },
+    {
+      "id": "prompt-gemini",
+      "label": "Prompt: Gemini",
+      "kind": "prompt",
+      "group": "llm",
+      "pos": { "x": 380, "y": 530 },
+      "pinned": false,
+      "mass": 2,
+      "radius": 26,
+      "style": { "color": "#06b6d4", "shape": "pill" },
+      "data": { "provider": "google", "ukol": "Navrhni totéž s ohledem na lore a čitelnost" }
+    },
+    {
+      "id": "validator",
+      "label": "Validátor schématu",
+      "kind": "deterministic",
+      "group": "kontrola",
+      "pos": { "x": 620, "y": 230 },
+      "pinned": false,
+      "mass": 2,
+      "radius": 24,
+      "style": { "color": "#f59e0b", "shape": "diamond" },
+      "data": { "bez_llm": true, "kotva": "JSON Schema + testy" }
+    },
+    {
+      "id": "slouceni",
+      "label": "Čekej a porovnej",
+      "kind": "join",
+      "group": "orchestrace",
+      "pos": { "x": 680, "y": 420 },
+      "pinned": false,
+      "mass": 2.5,
+      "radius": 26,
+      "style": { "color": "#8b5cf6", "shape": "hex" },
+      "data": { "ceka_na": ["validator", "prompt-gemini"] }
+    },
+    {
+      "id": "zastav-adam",
+      "label": "Zastav pro Adama",
+      "kind": "human_gate",
+      "group": "kontrola",
+      "pos": { "x": 900, "y": 380 },
+      "pinned": false,
+      "mass": 2,
+      "radius": 26,
+      "style": { "color": "#ef4444", "shape": "diamond" },
+      "data": { "akce": "Ukaž srovnání a počkej na rozhodnutí" }
+    },
+    {
+      "id": "nalez",
+      "label": "Zápis lab_finding",
+      "kind": "output",
+      "group": "vystup",
+      "pos": { "x": 1080, "y": 380 },
+      "pinned": true,
+      "mass": 3,
+      "radius": 28,
+      "style": { "color": "#22c55e", "shape": "rect" },
+      "ref": { "project": "laborator", "type": "stream", "id": "znalosti.jsonl" },
+      "data": { "cil": "znalosti.jsonl (append-only s původem)" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "zadani",
+      "to": "prompt-codex",
+      "directed": true,
+      "kind": "flow",
+      "label": "předej zadání",
+      "forces": { "ideal_distance": 210, "stiffness": 0.25 },
+      "style": { "color": "#60a5fa", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e2",
+      "from": "zadani",
+      "to": "prompt-gemini",
+      "directed": true,
+      "kind": "flow",
+      "label": "předej zadání",
+      "forces": { "ideal_distance": 210, "stiffness": 0.25 },
+      "style": { "color": "#60a5fa", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e-odstup",
+      "from": "prompt-codex",
+      "to": "prompt-gemini",
+      "directed": false,
+      "kind": "parallel",
+      "label": "paralelní větve (odstup)",
+      "forces": { "repel": 0.45, "max_distance": 340 },
+      "style": { "color": "#94a3b8", "width": 1.2, "line": "dotted" }
+    },
+    {
+      "id": "e3",
+      "from": "prompt-codex",
+      "to": "validator",
+      "directed": true,
+      "kind": "flow",
+      "label": "výstup JSON",
+      "forces": { "ideal_distance": 180, "stiffness": 0.25 },
+      "style": { "color": "#34d399", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e4",
+      "from": "validator",
+      "to": "slouceni",
+      "directed": true,
+      "kind": "wait",
+      "label": "čeká na validaci",
+      "forces": { "ideal_distance": 180, "stiffness": 0.25 },
+      "style": { "color": "#fbbf24", "width": 2, "line": "dashed" }
+    },
+    {
+      "id": "e5",
+      "from": "prompt-gemini",
+      "to": "slouceni",
+      "directed": true,
+      "kind": "wait",
+      "label": "čeká na větev",
+      "forces": { "ideal_distance": 210, "stiffness": 0.25 },
+      "style": { "color": "#22d3ee", "width": 2, "line": "dashed" }
+    },
+    {
+      "id": "e6",
+      "from": "slouceni",
+      "to": "zastav-adam",
+      "directed": true,
+      "kind": "flow",
+      "label": "srovnání",
+      "forces": { "ideal_distance": 185, "stiffness": 0.28 },
+      "style": { "color": "#a78bfa", "width": 2.2, "line": "solid" }
+    },
+    {
+      "id": "e7",
+      "from": "zastav-adam",
+      "to": "nalez",
+      "directed": true,
+      "kind": "approve",
+      "label": "schválený nález",
+      "forces": { "ideal_distance": 180, "stiffness": 0.28 },
+      "style": { "color": "#4ade80", "width": 2.2, "line": "solid" }
+    }
+  ]
+}

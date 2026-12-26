@@ -1,0 +1,305 @@
+{
+  "type": "graph",
+  "schema_version": 1,
+  "id": "adel-vztahy-sveta",
+  "title": "Adel 4X — živý svět (přitahování, odpuzování i obojí zároveň)",
+  "description": "Ukázková síť inspirovaná adel-4x/docs/ZIVOST_SVETA.md: zamknutá místa na mapě + volné rody, instituce, postavy a artefakt. Mezi Hornickým rodem a Kněžskou radou působí obchod (přitahuje) i spor o svatyni (odpuzuje) zároveň.",
+  "source_project": "adel-4x",
+  "layout": {
+    "mode": "force",
+    "bounds": { "mode": "contain", "width": 1200, "height": 800, "padding": 48 },
+    "physics": {
+      "repulsion": 950,
+      "gravity": 0.025,
+      "gravity_center": { "x": 600, "y": 400 },
+      "damping": 0.85,
+      "collision_strength": 0.85,
+      "max_speed": 35,
+      "settle_threshold": 0.02,
+      "seed": 19
+    }
+  },
+  "presets": [
+    {
+      "id": "rovnovaha",
+      "label": "Rovnováha sil kolem míst",
+      "layout": {
+        "mode": "force",
+        "bounds": { "mode": "contain", "width": 1200, "height": 800, "padding": 48 },
+        "physics": { "repulsion": 950, "gravity": 0.025, "damping": 0.85, "collision_strength": 0.85, "seed": 19 }
+      }
+    },
+    {
+      "id": "mapa",
+      "label": "Zamknutá mapa",
+      "layout": { "mode": "pinned", "bounds": { "mode": "contain", "width": 1200, "height": 800, "padding": 48 } }
+    },
+    {
+      "id": "volny-svet",
+      "label": "Volný let (odrazy)",
+      "layout": {
+        "mode": "free",
+        "bounds": { "mode": "bounce", "width": 1200, "height": 800, "padding": 48 },
+        "physics": { "repulsion": 450, "gravity": 0, "damping": 0.99, "collision_strength": 0.7, "seed": 19 }
+      }
+    },
+    {
+      "id": "nahodny",
+      "label": "Náhodný rozptyl",
+      "layout": {
+        "mode": "random",
+        "bounds": { "mode": "contain", "width": 1200, "height": 800, "padding": 48 },
+        "physics": { "seed": 19 }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "misto-svatyne",
+      "label": "Zatopená svatyně",
+      "kind": "place",
+      "group": "mista",
+      "pos": { "x": 600, "y": 400 },
+      "pinned": true,
+      "mass": 5,
+      "radius": 30,
+      "charge": 0.6,
+      "style": { "color": "#3b82f6", "shape": "hex" },
+      "data": { "meritko": "region", "poznamka": "Místo se skrytým hlasem z podzemí" }
+    },
+    {
+      "id": "misto-doly",
+      "label": "Hornická oblast",
+      "kind": "place",
+      "group": "mista",
+      "pos": { "x": 240, "y": 270 },
+      "pinned": true,
+      "mass": 4,
+      "radius": 28,
+      "charge": 0.5,
+      "style": { "color": "#64748b", "shape": "hex" },
+      "data": { "meritko": "region", "poznamka": "Průraz do podzemního komplexu" }
+    },
+    {
+      "id": "misto-metropole",
+      "label": "Hlavní město",
+      "kind": "place",
+      "group": "mista",
+      "pos": { "x": 960, "y": 290 },
+      "pinned": true,
+      "mass": 4.5,
+      "radius": 28,
+      "charge": 0.6,
+      "style": { "color": "#0ea5e9", "shape": "hex" },
+      "data": { "meritko": "region", "poznamka": "Sídlo dvora a univerzity" }
+    },
+    {
+      "id": "rod-horniku",
+      "label": "Hornický rod",
+      "kind": "actor",
+      "group": "rody",
+      "pos": { "x": 380, "y": 350 },
+      "vel": { "x": 2.2, "y": -1.4 },
+      "pinned": false,
+      "mass": 2.2,
+      "radius": 24,
+      "charge": 1.1,
+      "style": { "color": "#f59e0b", "shape": "pill" },
+      "data": { "agenda": "moc a těžba", "vztah_poznamka": "Zbohatl na nálezu v podzemí" }
+    },
+    {
+      "id": "rada-knezstvi",
+      "label": "Kněžská rada",
+      "kind": "actor",
+      "group": "instituce",
+      "pos": { "x": 660, "y": 540 },
+      "vel": { "x": -1.8, "y": -1.1 },
+      "pinned": false,
+      "mass": 2,
+      "radius": 24,
+      "charge": 1,
+      "style": { "color": "#a855f7", "shape": "pill" },
+      "data": { "agenda": "výklad víry a ochrana svatyně" }
+    },
+    {
+      "id": "dvorni-ucenci",
+      "label": "Univerzita a učenci",
+      "kind": "actor",
+      "group": "instituce",
+      "pos": { "x": 820, "y": 210 },
+      "vel": { "x": -1.5, "y": 1.8 },
+      "pinned": false,
+      "mass": 1.8,
+      "radius": 23,
+      "charge": 1,
+      "style": { "color": "#06b6d4", "shape": "pill" },
+      "data": { "agenda": "výzkum a kronika", "tajemstvi": "Profesor z výpravy možná lže" }
+    },
+    {
+      "id": "odpurci-vlady",
+      "label": "Odpůrci přehrady",
+      "kind": "actor",
+      "group": "frakce",
+      "pos": { "x": 510, "y": 620 },
+      "vel": { "x": 1.4, "y": -2.0 },
+      "pinned": false,
+      "mass": 1.6,
+      "radius": 22,
+      "charge": 1,
+      "style": { "color": "#ef4444", "shape": "pill" },
+      "data": { "agenda": "brání zatopení tří vesnic" }
+    },
+    {
+      "id": "prezivsi",
+      "label": "Přeživší výpravy",
+      "kind": "character",
+      "group": "postavy",
+      "pos": { "x": 360, "y": 500 },
+      "vel": { "x": 2.5, "y": 1.2 },
+      "pinned": false,
+      "mass": 1.1,
+      "radius": 19,
+      "charge": 0.9,
+      "style": { "color": "#22c55e", "shape": "circle" },
+      "data": { "nadani": "zvláštní schopnosti z podzemí" }
+    },
+    {
+      "id": "artefakt-mec",
+      "label": "Runový meč kultu",
+      "kind": "artifact",
+      "group": "artefakty",
+      "pos": { "x": 770, "y": 470 },
+      "vel": { "x": -2.1, "y": 1.5 },
+      "pinned": false,
+      "mass": 1.3,
+      "radius": 20,
+      "charge": 0.8,
+      "style": { "color": "#ec4899", "shape": "diamond" },
+      "data": { "povest": "Legenda se rozchází se skutečnou historií" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-doly-rod",
+      "from": "rod-horniku",
+      "to": "misto-doly",
+      "directed": true,
+      "kind": "territory",
+      "label": "ovládá doly",
+      "forces": { "ideal_distance": 150, "stiffness": 0.3, "asymmetric": true },
+      "style": { "color": "#f59e0b", "width": 2.2, "line": "solid" }
+    },
+    {
+      "id": "e-obchod",
+      "from": "rod-horniku",
+      "to": "rada-knezstvi",
+      "directed": false,
+      "kind": "trade",
+      "label": "obchod (přitahuje)",
+      "forces": { "attract": 0.45 },
+      "style": { "color": "#22c55e", "width": 2, "line": "solid" },
+      "data": { "duvera": 0.35 }
+    },
+    {
+      "id": "e-spor",
+      "from": "rod-horniku",
+      "to": "rada-knezstvi",
+      "directed": false,
+      "kind": "rivalry",
+      "label": "spor o výklad (odpuzuje)",
+      "forces": { "repel": 0.65 },
+      "style": { "color": "#ef4444", "width": 2, "line": "dashed" },
+      "data": { "krivda": 0.7 }
+    },
+    {
+      "id": "e-ucta",
+      "from": "rada-knezstvi",
+      "to": "misto-svatyne",
+      "directed": true,
+      "kind": "worship",
+      "label": "stráží svatyni",
+      "forces": { "ideal_distance": 140, "stiffness": 0.35, "asymmetric": true },
+      "style": { "color": "#a855f7", "width": 2.4, "line": "solid" }
+    },
+    {
+      "id": "e-ucenci-mesto",
+      "from": "dvorni-ucenci",
+      "to": "misto-metropole",
+      "directed": true,
+      "kind": "seat",
+      "label": "sídlo univerzity",
+      "forces": { "ideal_distance": 145, "stiffness": 0.3, "asymmetric": true },
+      "style": { "color": "#06b6d4", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e-ucenci-svatyne",
+      "from": "dvorni-ucenci",
+      "to": "misto-svatyne",
+      "directed": true,
+      "kind": "research",
+      "label": "výprava a zkoumání",
+      "forces": { "ideal_distance": 240, "stiffness": 0.14 },
+      "style": { "color": "#38bdf8", "width": 1.6, "line": "dashed" }
+    },
+    {
+      "id": "e-odpor-mesto",
+      "from": "odpurci-vlady",
+      "to": "misto-metropole",
+      "directed": true,
+      "kind": "hostility",
+      "label": "odpor proti dvoru",
+      "forces": { "repel": 0.7, "asymmetric": true },
+      "style": { "color": "#ef4444", "width": 2, "line": "dashed" }
+    },
+    {
+      "id": "e-odpor-svatyne",
+      "from": "odpurci-vlady",
+      "to": "misto-svatyne",
+      "directed": true,
+      "kind": "protect",
+      "label": "brání vesnice u svatyně",
+      "forces": { "ideal_distance": 165, "stiffness": 0.25, "asymmetric": true },
+      "style": { "color": "#fb923c", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e-prezivsi-rod",
+      "from": "prezivsi",
+      "to": "rod-horniku",
+      "directed": false,
+      "kind": "origin",
+      "label": "pochází z dolů",
+      "forces": { "ideal_distance": 130, "stiffness": 0.28 },
+      "style": { "color": "#4ade80", "width": 1.8, "line": "solid" }
+    },
+    {
+      "id": "e-prezivsi-ucenci",
+      "from": "prezivsi",
+      "to": "dvorni-ucenci",
+      "directed": true,
+      "kind": "distrust",
+      "label": "nedůvěra (skrývá se)",
+      "forces": { "repel": 0.6, "max_distance": 380, "asymmetric": true },
+      "style": { "color": "#f43f5e", "width": 1.6, "line": "dotted" }
+    },
+    {
+      "id": "e-kult-mec",
+      "from": "artefakt-mec",
+      "to": "rada-knezstvi",
+      "directed": false,
+      "kind": "cult",
+      "label": "kult meče",
+      "forces": { "ideal_distance": 145, "stiffness": 0.24 },
+      "style": { "color": "#ec4899", "width": 2, "line": "solid" }
+    },
+    {
+      "id": "e-mec-rod",
+      "from": "rod-horniku",
+      "to": "artefakt-mec",
+      "directed": true,
+      "kind": "claim",
+      "label": "nárok na relikvii",
+      "forces": { "attract": 0.25, "ideal_distance": 210, "stiffness": 0.1 },
+      "style": { "color": "#f472b6", "width": 1.5, "line": "dashed" }
+    }
+  ]
+}
