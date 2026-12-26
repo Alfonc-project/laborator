@@ -300,6 +300,17 @@
       "label": "nárok na relikvii",
       "forces": { "attract": 0.25, "ideal_distance": 210, "stiffness": 0.1 },
       "style": { "color": "#f472b6", "width": 1.5, "line": "dashed" }
+    },
+    {
+      "id": "e-dodavka-zeleza",
+      "from": "misto-doly",
+      "to": "misto-metropole",
+      "directed": true,
+      "kind": "supply",
+      "label": "dodávka železa (85/120)",
+      "forces": {},
+      "style": { "color": "#38bdf8", "width": 2.6, "line": "solid" },
+      "data": { "resource": "iron", "capacity": 120, "flow": 85, "computed_by": "adel-engine" }
     }
   ]
 }

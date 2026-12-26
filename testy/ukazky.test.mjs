@@ -52,6 +52,20 @@ test("všechny tři vestavěné ukázky (ekosystém, laboratoř, adel) projdou s
   }
 });
 
+test("ukázka adel ověřuje souběžný obchod+rivalitu i směrovanou dodávku s kapacitou a tokem v data", () => {
+  const ukazky = nactiUkazky(root);
+  const adel = ukazky.dej("adel");
+  const obchod = adel.edges.find((e) => e.from === "rod-horniku" && e.to === "rada-knezstvi" && e.kind === "trade");
+  const rivalita = adel.edges.find((e) => e.from === "rod-horniku" && e.to === "rada-knezstvi" && e.kind === "rivalry");
+  assert.ok(obchod && rivalita, "adel má mít souběžný obchod i rivalitu mezi stejnými uzly");
+
+  const dodavka = adel.edges.find((e) => e.kind === "supply" && e.directed === true);
+  assert.ok(dodavka, "adel má mít směrovanou dodávku");
+  assert.equal(typeof dodavka.data?.capacity, "number");
+  assert.equal(typeof dodavka.data?.flow, "number");
+  assert.ok(dodavka.data.flow <= dodavka.data.capacity);
+});
+
 test("adaptér vztahy.json zvládne i neseskupený režim (všech 58 vazeb) a filtr jenAktivni", () => {
   const raw = JSON.parse(readFileSync(join(root, "docs/ekosystem/data/vztahy.json"), "utf8"));
   const plny = prevedVztahyNaGraf(raw, { seskupitPary: false });

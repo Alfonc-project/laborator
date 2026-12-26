@@ -4,7 +4,7 @@ schema_version: 1
 kind: jiny
 project: laborator
 version: null
-updated: 2026-12-19
+updated: 2026-12-26
 status: active
 superseded_by: null
 ustava: 0.7.0
@@ -23,11 +23,12 @@ otázky a data mají projekty, laboratoř jim dává nástroje. Nic se nestaví 
 
 | Co | Kde | Stav |
 |---|---|---|
+| Sdílené plátno volných grafů (L1) | `platno/`, `schema/graph.v1.schema.json`, `docs/PLATNO_GRAFU_NAVRH.md` | **hotovo A1–A4** (2026-12-26): `graph` v1, deterministické fyzikální jádro `platno/jadro.mjs`, adaptér `vztahy.json` + 3 ukázky, webové plátno `npm run platno` (funkční i z mobilu) |
 | Laboratoř dekompozice — SPEC v0.2 | `dekompozice/SPEC_laborator_dekompozice.md` | převzato z artefaktu 2026-10-22 (K4.1) |
-| Harness (krok 1, fake) | `dekompozice/laborator_dekompozice.py` | převzato beze změny; běží, **deterministický** (2 běhy bitově shodné, ověřeno 2026-10-22) |
-| Spuštění | `spust.sh` | `bash spust.sh` — Python 3.12 na Dellu přes ssh (stdin, na Dellu nic nevzniká; minipc Python nemá) |
+| Harness (krok 1, fake) | `dekompozice/laborator_dekompozice.py` | převzato beze změny; běží lokálně na ThinkCentru (`python3`), **deterministický** |
+| Spuštění (minipc → Dell) | `spust.sh` | `bash spust.sh` — Python 3.12 na Dellu přes ssh (na ThinkCentru není nutný) |
 | Znalosti laboratoře | `znalosti.jsonl` | formát hotový, **zatím prázdné** — žádný nález se nevymýšlí |
-| Schéma znalostí | `schema/lab_finding.v1.schema.json` | testy `npm test` (`testy/laborator.test.mjs`) |
+| Schémata a testy | `schema/*.schema.json`, `testy/` | `npm test` (`lab_finding` v1, `graph` v1, jádro, ukázky, server plátna) |
 
 Harness: konstantní pozorovací aparát + tři vyměnitelné švy (`Rozhodovac`, `Vykonavatel`, `RidiciPolitika`)
 s fake implementací, `Manazer` jako orchestrátor; výstup = strom rozkladu, metriky, trajektorie smyčky, záznam

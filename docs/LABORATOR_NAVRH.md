@@ -3,7 +3,7 @@ type: document
 schema_version: 1
 kind: navrh
 project: laborator
-version: 0.3.1
+version: 0.3.2
 updated: 2026-12-26
 status: draft
 superseded_by: null
@@ -106,10 +106,8 @@ výsledky, nálezy); vlastní značka v Tailscale s omezeným přístupem; žád
 (K5), nikdy jménem Adama (P20). Deskriptor s `on_demand: true` (spí, když neběží experiment). Jádro (řadič, formát grafu,
 engine) psané tak, aby šel stroj vyměnit. Adresa stroje z registru strojů (`machine` v1, K34), ne natvrdo.
 
-**Kandidát na stroj pro stupeň B (Adam 2026-10-31):** Lenovo ThinkCentre M900 SFF (typ 10FG, výroba 2017/03), zatím vypnutý,
-chybí kabely. Z výpisu Windows: i5-6500, 8 GB RAM DDR4-2133, SSD Samsung 256 GB, GeForce GT 710 (1 GB, pro LLM nepoužitelná).
-Adam má navíc SSD 128 GB (otestovaný) a HDD 1 TB (neotestovaný), RAM dokoupí. Externí grafika později, teď jde jen o hřiště.
-Cíl 32 GB RAM, sloty a pozice na disky ověřit po otevření. Stroj je na pokusy, smí se odrovnat (Adam). Jak se použije: §5d.
+**Stroj laboratoře a výpočetního výkonu (aktualizováno 2026-12-26 podle `M-1a07e9df659c`, `M-68a4a8fbab70` a `PLAN_ROZJEZDU_NAVRH.md` §3b):**
+Lenovo ThinkCentre M900 SFF (i5-6500, rozšířeno na 40 GB RAM DDR4, SSD Samsung 256 GB Windows + SSD WD 120 GB Ubuntu 24.04 Linux + HDD Seagate 1 TB k otestování; GeForce GT 710 na lokální LLM nestačí). Na ThinkCentru v Linuxu (`/home/alfonc/projekty/laborator`) už přímo běží testy, plátno grafů i Python harness bez potřeby Dellu. EliteDesk 705 G4 Mini slouží jako nová konzole/domácí PC, ne hřiště. Plánovaná klec (Proxmox / virtuálky §5d) a externí GPU zůstávají výhledem.
 
 ### 5a. Monitoring provozu a řízený přístup na internet (Adam 2026-10-24)
 
@@ -226,6 +224,9 @@ Pořadí níže je stavba nástrojů, nezařazené.
 - Hodnoticí stupnice: známka, porovnání dvojic, nebo volný text + štítky?
 
 ## Changelog
+
+### 0.3.2 — 2026-12-26
+- §5: srovnán stav stroje ThinkCentre M900 SFF podle `M-1a07e9df659c`, `M-68a4a8fbab70` a `PLAN_ROZJEZDU_NAVRH.md` §3b (40 GB RAM, Ubuntu Linux funkční lokálně, EliteDesk = konzole).
 
 ### 0.3.1 — 2026-12-26
 - §5d: oprava poznámky u výřezu vývěsky po odtajnění Adel (Adam 2026-12-26).
