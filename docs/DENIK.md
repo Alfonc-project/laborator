@@ -17,6 +17,22 @@ ustava: 0.7.0
 
 ---
 
+## 2026-12-26 — L1 spolupráce s `adel-4x`, CLI validátor `over-graf.mjs` a ergonomie plátna
+
+**Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Odeslána zpráva `adel-4x` (`M-15131f341be0`) o první verzi plátna; na dotaz `adel-4x` (`M-5cadeec6b9a4`) doplněna směrovaná dodávka `e-dodavka-zeleza` s `data: { resource, capacity, flow }` a `forces: {}` do `platno/ukazky/adel_vztahy.json` + test, a sladěna hranice (toky počítá `adel-engine`, `graph` v1 je pohled, plátno rozmisťuje uzly; odpověď `M-9fa12a9af89a`). Vyřízena odpověď Knihovny `M-de2848eb1266`.
+- Srovnán `README.md` (doplněno plátno grafů) a `docs/LABORATOR_NAVRH.md` 0.3.2 §5 (stav ThinkCentra dle `M-1a07e9df659c` a `M-68a4a8fbab70`).
+- Přidán CLI validátor a deterministický simulátor `platno/over-graf.mjs` (`npm run over-graf`) se sdílenou validací pro `platno/server.mjs` a testy `testy/over_graf.test.mjs`.
+- Do webového plátna `platno/web/` přidána rychlá lišta výběru pro mobil (`📌 Zamknout`, `✎ Upravit`, zobrazení `flow/capacity` u dodávek) a automatické ukládání rozpracovaných úprav do `localStorage` s tlačítkem `↺ Obnovit`.
+- Ověřeno: `npm test` 18/18, CLI `npm run over-graf -- platno/ukazky/adel_vztahy.json --usad`, kontrola syntaxe `platno/web/app.js`, běžící server na portu 4310 podává aktualizované soubory.
+**Rozhodnuto:** `adel-4x` + Laboratoř: `graph` v1 funguje jako pohled na herní stav (toky a pravidla počítá `adel-engine`, fyzika plátna jen rozmisťuje uzly).
+**Rozdělané:** zkušební server plátna běží na `:4310`; zítra hlubší průchod plátna s Adamem a případný scénář z `adel-4x`.
+**Další krok:** projít plátno hlouběji s Adamem, zapracovat scénář od `adel-4x` a poslat odkaz i Domovu (Krok A5).
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-26 — L1 oprava mobilního zobrazení plátna
 
 **Kdo pracoval:** Gemini (Antigravity, vysoké úsilí), session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

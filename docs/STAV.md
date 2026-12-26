@@ -17,26 +17,25 @@ ustava: 0.7.0
 
 ## Fáze
 
-**L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`): Kroky A1–A4 HOTOVÉ (2026-12-26).** Čeká na živé vyzkoušení Adamem a případné oznámení `adel-4x` a `domov`.
+**L1 — Sdílené plátno volných a silových grafů (`docs/PLATNO_GRAFU_NAVRH.md`): Kroky A1–A4 HOTOVÉ + mobilní ergonomie + CLI kotva `over-graf.mjs` + propojení s `adel-4x` (2026-12-26).**
 
 ## Hotovo
 
 - **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `5467046`, vyhlášky V0001–V0022, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
-- **L1 Krok A1 hotový:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json`, kandidát `graph` v1 v `docs/USTAVA_KANDIDATI.md` a `docs/PROFIL.md`.
-- **L1 Krok A2 hotový:** čisté deterministické fyzikální jádro `platno/jadro.mjs` + testy `testy/jadro.test.mjs`.
-- **L1 Krok A3 hotový:** adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (58 vazeb z `vztahy.json`), ukázky `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, testy `testy/ukazky.test.mjs`.
-- **L1 Krok A4 hotový + mobilní oprava:** lokální server `platno/server.mjs` (`npm run platno`, `HOST=0.0.0.0` pro mobil v síti) + webové rozhraní `platno/web/` nad sdíleným `/jadro.mjs` (na mobilu výchozí celoobrazovkový graf, sbalitelná lišta a panel s `✕ Zavřít`, plovoucí `▶/⏸ + − ◎`, dvouprstý pinch-to-zoom) + integrační testy `testy/server.test.mjs`; celkem `npm test` 15/15.
+- **L1 Krok A1–A4 hotové:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1), deterministické fyzikální jádro `platno/jadro.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` (`npm run platno`) + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, rychlá lišta výběru, auto-save v `localStorage`).
+- **CLI kotva:** `platno/over-graf.mjs` (`npm run over-graf`), sdílená validace i pro server; celkem `npm test` 18/18.
+- **Spolupráce s `adel-4x`:** zpráva odeslána (`M-15131f341be0`) a sladěna hranice pohledu na stav (`M-9fa12a9af89a`). Srovnány `README.md` a `docs/LABORATOR_NAVRH.md` §5.
 
 ## Rozdělané
 
-Nic (Kroky A1–A4 hotové, čeká se na Adama).
+Zkušební server plátna běží lokálně na portu `4310` (`192.168.0.108:4310` / `100.100.253.67:4310`); zítra hlubší průchod s Adamem.
 
 ## Další krok
 
-1. Vyzkoušet plátno naživo (`npm run platno` / `HOST=0.0.0.0 npm run platno`) a případně doladit chování sil či ovládání.
-2. **Krok A5 (volitelný):** poslat zprávu `adel-4x` a `domov` s odkazem na hotový tvar `graph` v1 a jádro `platno/jadro.mjs`; navrhnout první srovnávací pokus (převod lore Adel → `graph` v1 a první záznam do `znalosti.jsonl`).
+1. Projit plátno hlouběji s Adamem a zapracovat případný scénář od `adel-4x`.
+2. Poslat zprávu i Domovu (`domov`) s odkazem na `graph` v1 a `platno/jadro.mjs`, a navrhnout první srovnávací pokus pro `znalosti.jsonl`.
 
 ## Známé problémy
 
 - V kódu žádné.
-- Při stahování vývěsky z `/mnt/nas/zalohy/git/knihovna.git` na ThinkCentru hlásí git `dubious ownership` (nahlášeno Knihovně `M-83ff240afacc`).
+- Opravené stahování vývěsky z NAS a `--id` u instalátoru vyjdou s příští vývěskou Knihovny (`M-de2848eb1266`).

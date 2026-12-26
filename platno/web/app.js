@@ -14,10 +14,38 @@ const canvas = $("graph-canvas");
 const ctx = canvas.getContext("2d");
 
 let aktualniGraf = null;
+let aktualniKlic = null;
 let stav = null;
 let bezi = true;
 let vybranyUzelId = null;
 let vybranaHranaId = null;
+
+function klicUlozeni() {
+  return aktualniKlic ? `laborator:platno:draft:${aktualniKlic}` : null;
+}
+
+function ulozKoncept() {
+  const klic = klicUlozeni();
+  if (!klic || !stav) return;
+  try {
+    localStorage.setItem(klic, JSON.stringify(exportujGraf(stav, aktualniGraf ?? {})));
+  } catch {}
+}
+
+function nactiKoncept(klic) {
+  try {
+    const raw = localStorage.getItem(`laborator:platno:draft:${klic}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function smazKoncept() {
+  const klic = klicUlozeni();
+  if (!klic) return;
+  try { localStorage.removeItem(klic); } catch {}
+}
 
 // Kamera (svět -> obrazovka)
 const kamera = { x: 0, y: 0, zoom: 1 };
@@ -51,6 +79,7 @@ function aktualizujTlacitkaBehu() {
 function nastavPanel(otevreny) {
   $("sidebar").classList.toggle("collapsed", !otevreny);
   $("btn-panel-toggle").textContent = otevreny ? "✕ Panel" : "☰ Panel";
+  obnovInspektor();
   setTimeout(() => {
     upravVelikostCanvasu();
     vykresli();
@@ -392,6 +421,26 @@ function obnovInspektor() {
   $("inspector-node").hidden = !uzel;
   $("inspector-edge").hidden = !hrana;
 
+  const selBar = $("selection-bar");
+  const panelZavreny = $("sidebar").classList.contains("collapsed");
+  if ((uzel || hrana) && panelZavreny) {
+    selBar.hidden = false;
+    if (uzel) {
+      $("sel-summary").textContent = `${uzel.label} (${uzel.kind})${uzel.pinned ? " · kotva" : ""}`;
+      $("sel-pin").hidden = false;
+      $("sel-pin").textContent = uzel.pinned ? "🔓 Odemknout" : "📌 Zamknout";
+    } else if (hrana) {
+      const tok =
+        hrana.data && typeof hrana.data.flow === "number" && typeof hrana.data.capacity === "number"
+          ? ` · tok ${hrana.data.flow}/${hrana.data.capacity}`
+          : "";
+      $("sel-summary").textContent = `${hrana.label || hrana.kind} (${hrana.from} → ${hrana.to})${tok}`;
+      $("sel-pin").hidden = true;
+    }
+  } else {
+    selBar.hidden = true;
+  }
+
   if (uzel) {
     $("node-label").value = uzel.label;
     $("node-kind").value = uzel.kind;
@@ -459,9 +508,23 @@ function nactiGraf(graf) {
   vykresli();
 }
 
-async function nactiUkazkuPodleKlice(klic) {
+async function nactiUkazkuPodleKlice(klic, { ignorujKoncept = false } = {}) {
+  aktualniKlic = klic;
   $("wrap-eko-all").hidden = klic !== "ekosystem";
-  const query = klic === "ekosystem" && $("chk-eko-all").checked ? "?grouped=0" : "";
+  const pouzijVse58 = klic === "ekosystem" && $("chk-eko-all").checked;
+  const konceptKlic = pouzijVse58 ? `${klic}-all` : klic;
+  aktualniKlic = konceptKlic;
+
+  if (!ignorujKoncept) {
+    const ulozeny = nactiKoncept(konceptKlic);
+    if (ulozeny) {
+      nactiGraf(ulozeny);
+      ukazZpravu("Obnoveny tvé rozpracované úpravy (tlačítko ↺ Obnovit vrátí výchozí).");
+      return;
+    }
+  }
+
+  const query = pouzijVse58 ? "?grouped=0" : "";
   const resp = await fetch(`/api/examples/${encodeURIComponent(klic)}${query}`);
   if (!resp.ok) {
     ukazZpravu("Nepodařilo se načíst ukázku.", true);
@@ -579,9 +642,13 @@ canvas.addEventListener("pointermove", (ev) => {
 });
 
 function ukonciUkazatel(ev) {
+  const bylTahUzlu = tah.aktivni && tah.typ === "node" && tah.pohnulSe;
   aktivniPrsty.delete(ev.pointerId);
   if (aktivniPrsty.size < 2) pinch = null;
-  if (aktivniPrsty.size === 0) zrusTahUzlu();
+  if (aktivniPrsty.size === 0) {
+    zrusTahUzlu();
+    if (bylTahUzlu) ulozKoncept();
+  }
   try { canvas.releasePointerCapture(ev.pointerId); } catch {}
 }
 
@@ -600,6 +667,7 @@ canvas.addEventListener("dblclick", (ev) => {
     stav.settled = false;
     vybranyUzelId = uzel.id;
     obnovInspektor();
+    ulozKoncept();
     vykresli();
   }
 });
@@ -687,6 +755,37 @@ $("btn-panel-toggle").addEventListener("click", () => {
 
 $("btn-panel-close").addEventListener("click", () => nastavPanel(false));
 
+$("sel-edit").addEventListener("click", () => {
+  nastavPanel(true);
+  const target = vybranyUzelId ? $("inspector-node") : $("inspector-edge");
+  target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+$("sel-pin").addEventListener("click", () => {
+  const u = stav?.nodes.find((n) => n.id === vybranyUzelId);
+  if (!u) return;
+  u.pinned = !u.pinned;
+  u.vx = 0;
+  u.vy = 0;
+  stav.settled = false;
+  obnovInspektor();
+  ulozKoncept();
+  vykresli();
+});
+
+$("sel-clear").addEventListener("click", () => {
+  vybranyUzelId = null;
+  vybranaHranaId = null;
+  obnovInspektor();
+  vykresli();
+});
+
+$("btn-reset").addEventListener("click", () => {
+  smazKoncept();
+  nactiUkazkuPodleKlice($("select-example").value, { ignorujKoncept: true });
+  ukazZpravu("Obnovena výchozí ukázka.");
+});
+
 $("btn-topbar-toggle").addEventListener("click", () => {
   nastavHorniListu($("topbar-extra").classList.contains("collapsed"));
 });
@@ -706,6 +805,7 @@ function aktualizujFyzikuZPanelu() {
   stav.settled = false;
   $("select-preset").value = "";
   obnovOvladaceFyziky();
+  ulozKoncept();
 }
 
 for (const id of ["in-bounds", "in-seed", "in-repulsion", "in-gravity", "in-damping", "in-collision", "in-maxspeed"]) {
@@ -727,6 +827,7 @@ function aktualizujVybranyUzel() {
   u.vx = Number($("node-vx").value) || 0;
   u.vy = Number($("node-vy").value) || 0;
   stav.settled = false;
+  ulozKoncept();
   vykresli();
 }
 
@@ -762,6 +863,7 @@ function aktualizujVybranouHranu() {
   $("val-e-attract").textContent = attract.toFixed(2);
   $("val-e-repel").textContent = repel.toFixed(2);
   stav.settled = false;
+  ulozKoncept();
   vykresli();
 }
 
@@ -799,6 +901,7 @@ $("btn-add-node").addEventListener("click", () => {
   nactiGraf(g);
   vybranyUzelId = id;
   obnovInspektor();
+  ulozKoncept();
 });
 
 $("btn-add-edge").addEventListener("click", () => {
@@ -849,6 +952,7 @@ $("btn-create-edge").addEventListener("click", () => {
   nactiGraf(g);
   vybranaHranaId = id;
   obnovInspektor();
+  ulozKoncept();
 });
 
 // Import / Export JSON (ověřený schématem graph v1 na serveru)

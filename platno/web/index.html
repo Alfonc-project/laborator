@@ -54,6 +54,7 @@
         <div class="btn-group">
           <button id="btn-import">Import JSON</button>
           <button id="btn-export">Export JSON</button>
+          <button id="btn-reset" title="Obnovit původní ukázku (zahodí místní úpravy)">↺ Obnovit</button>
         </div>
         <input type="file" id="file-import" accept=".json,application/json" hidden />
       </div>
@@ -68,6 +69,15 @@
           <button id="fab-zoom-in" title="Přiblížit">+</button>
           <button id="fab-zoom-out" title="Oddálit">−</button>
           <button id="fab-fit" title="Vycentrovat graf">◎</button>
+        </div>
+
+        <div class="selection-bar" id="selection-bar" hidden>
+          <span id="sel-summary"></span>
+          <div class="sel-actions">
+            <button id="sel-pin" hidden>📌 Zamknout</button>
+            <button id="sel-edit" class="primary">✎ Upravit</button>
+            <button id="sel-clear" title="Zrušit výběr">✕</button>
+          </div>
         </div>
 
         <div class="hud-bottom">
