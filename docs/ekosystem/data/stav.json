@@ -107,6 +107,10 @@
     {
      "number": "V0022",
      "mandatory": true
+    },
+    {
+     "number": "V0023",
+     "mandatory": false
     }
    ],
    "problems": [
@@ -122,9 +126,9 @@
    "state": "aktivni",
    "version": "0.10.0",
    "last_commit": {
-    "hash": "996401b",
+    "hash": "745276d",
     "date": "2026-12-27",
-    "message": "Společné vydání nasazené a vydané: deník, stav, changelog"
+    "message": "Plán Diskuze agentů, deník a stav po vydání Domov Admin 0.85.0"
    },
    "descriptor_version": 3,
    "components": [
@@ -132,19 +136,26 @@
     "admin"
    ],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "aktuální (stav/katalog starší)",
+   "notice_board": "zastaralá (1 norem)",
    "profile": "ano",
-   "pending_notices": [],
-   "problems": []
+   "pending_notices": [
+    {
+     "number": "V0023",
+     "mandatory": false
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+   ]
   },
   {
    "id": "knihovna",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "26b02d1",
+    "hash": "3e300e3",
     "date": "2026-12-27",
-    "message": "Zkouška docs/PLAN.md: jedno místo pro co dál, krátký STAV, přehled plánů projektů"
+    "message": "Zprávy a nástěnka poznají projekt s pomlčkou (adel-4x), vyhláška V0023"
    },
    "descriptor_version": null,
    "components": [],
@@ -159,51 +170,72 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "b47434b",
+    "hash": "cb34758",
     "date": "2026-12-27",
-    "message": "Hlídač 0.4.2 běží na Dellu"
+    "message": "Postup ostré zkoušky H5 (Dell po výpadku proudu, vypnutí Pi)"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "aktuální (stav/katalog starší)",
+   "notice_board": "zastaralá (1 norem)",
    "profile": "ano",
-   "pending_notices": [],
-   "problems": []
+   "pending_notices": [
+    {
+     "number": "V0023",
+     "mandatory": false
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+   ]
   },
   {
    "id": "laborator",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "854ca26",
+    "hash": "4ab756e",
     "date": "2026-12-27",
-    "message": "L1: opravy UX, ukládání konceptu a dosahu sil ve webovém plátně"
+    "message": "Vývěska Knihovny 39baf2f (vyhlášky stále V0001–V0022, opravený stahni-vyvesku a data z 27. 12.)"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "aktuální (stav/katalog starší)",
+   "notice_board": "zastaralá (1 norem)",
    "profile": "ano",
-   "pending_notices": [],
-   "problems": []
+   "pending_notices": [
+    {
+     "number": "V0023",
+     "mandatory": false
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+   ]
   },
   {
    "id": "adel-4x",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "eb5218e",
+    "hash": "a393ea7",
     "date": "2026-12-27",
-    "message": "A0: tři začátky hry bez LLM a samostatná měřítka partií"
+    "message": "A0: návrh zkoušky změny podrobnosti města mimo mapu"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "aktuální (stav/katalog starší)",
+   "notice_board": "zastaralá (1 norem)",
    "profile": "ano",
-   "pending_notices": [],
-   "problems": []
+   "pending_notices": [
+    {
+     "number": "V0023",
+     "mandatory": false
+    }
+   ],
+   "problems": [
+    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+   ]
   },
   {
    "id": "thinkcentre",
@@ -217,7 +249,7 @@
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (5 norem)",
+   "notice_board": "zastaralá (6 norem)",
    "profile": "ano",
    "pending_notices": [
     {
@@ -235,10 +267,14 @@
     {
      "number": "V0022",
      "mandatory": true
+    },
+    {
+     "number": "V0023",
+     "mandatory": false
     }
    ],
    "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md, vyhlasky/V0022-cesty-hooku.md",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md, vyhlasky/V0022-cesty-hooku.md, vyhlasky/V0023-projekt-s-pomlckou.md",
     "nepotvrzená povinná vyhláška"
    ]
   }

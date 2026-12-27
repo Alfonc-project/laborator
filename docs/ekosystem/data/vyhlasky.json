@@ -307,6 +307,23 @@
    "deadline": null,
    "relates_to": null,
    "path": "vyveska/vyhlasky/V0022-cesty-hooku.md"
+  },
+  {
+   "number": "V0023",
+   "title": "Zprávy a nástěnka poznají projekt s pomlčkou ve jménu",
+   "severity": "doporuceni",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-27",
+   "deadline": null,
+   "relates_to": "V0014",
+   "path": "vyveska/vyhlasky/V0023-projekt-s-pomlckou.md"
   }
  ]
 }

@@ -33,7 +33,7 @@ import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { jmeno } from "./drzitel.mjs";
-import { bezpecneJmeno, ctiZNas, naPi, nasSlozka, SLUZBA, vychoziId, zapisNaPi } from "./nastenka.mjs";
+import { bezpecneJmeno, ctiZNas, naPi, nasSlozka, rozdelId, SLUZBA, vychoziId, zapisNaPi } from "./nastenka.mjs";
 
 export const MAX_INLINE = 500; // delší text jde do obsah/<id>.md, ve zprávě začátek + odkaz (Edo: MAX_INLINE_OBSAH)
 const NAHLED = 300;
@@ -47,7 +47,7 @@ const poznamky = () => process.env.ZPRAVY_POZNAMKY || null;
 const odchozi = () => process.env.ZPRAVY_ODCHOZI || join(homedir(), ".ekosystem", "zpravy_odchozi.jsonl");
 const bezpecnyRef = (ref) => typeof ref === "string" && /^obsah\/[A-Za-z0-9_-]+\.md$/.test(ref);
 
-export const projektZ = (id) => (id ? id.split("-")[0] : null);
+export const projektZ = (id) => (id ? rozdelId(id)[0] : null);
 
 // Záznam: tvar message v1 (kandidát K35). Všechna pole vždy, nevyužitá null.
 export function zaznam({ from, action = "send", to = [], kind = null, subject = null, text = null,

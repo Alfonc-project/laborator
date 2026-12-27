@@ -21,7 +21,7 @@ ustava: 0.7.0
 
 ## Hotovo
 
-- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `39baf2f`, vyhlášky V0001–V0022, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
+- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `40a41ea`, vyhlášky V0001–V0023, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
 - **L1 Krok A1–A4 hotové:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1), deterministické fyzikální jádro `platno/jadro.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` (`npm run platno`) + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, rychlá lišta výběru, auto-save v `localStorage`).
 - **CLI kotva:** `platno/over-graf.mjs` (`npm run over-graf`), sdílená validace i pro server; celkem `npm test` 18/18.
 - **Spolupráce s `adel-4x`:** zpráva odeslána (`M-15131f341be0`) a sladěna hranice pohledu na stav (`M-9fa12a9af89a`). Srovnány `README.md` a `docs/LABORATOR_NAVRH.md` §5.

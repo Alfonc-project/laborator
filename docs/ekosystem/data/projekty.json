@@ -292,6 +292,37 @@
     ]
    },
    "note": "Založeno 2026-12-24 (Adam). Malá laboratoř na jednom stroji: hardware, dva systémy, společný disk, poznatky. Pracuje se přímo na ThinkCentru; kopie na minipc jen pro čtení Knihovnou."
+  },
+  {
+   "id": "forum",
+   "name": "Fórum",
+   "state": "aktivni",
+   "tag": null,
+   "repo": {
+    "origin": "git@github.com:Alfonc-project/forum.git",
+    "nas": "X:/zalohy/git/forum.git"
+   },
+   "locations": [
+    {
+     "machine": "thinkcentre-linux",
+     "path": "/home/alfonc/projekty/forum"
+    },
+    {
+     "machine": "desktop-rjil2ar",
+     "path": "C:/Users/user/Documents/forum"
+    }
+   ],
+   "docs": {
+    "include": [
+     "README.md",
+     "diskuze/**/*.md"
+    ],
+    "exclude": [],
+    "top": [
+     "README.md"
+    ]
+   },
+   "note": "Založeno 2026-12-27 (Adam). Diskuze Adama se všemi agenty, není to projekt: nemá profil, plán ani vývěsku (ekosystem/FORUM_NAVRH.md)."
   }
  ]
 }

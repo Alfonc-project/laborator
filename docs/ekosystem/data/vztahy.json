@@ -664,12 +664,29 @@
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "28 odkazů živých dokumentů",
+   "what": "38 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "domov:AGENTS.md",
     "domov:CLAUDE.md",
     "domov:docs/DENIK.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-forum-knihovna",
+   "from": "forum",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "38 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "forum:diskuze/2026-12-27-tvar-planu/00-otazka.md",
+    "forum:diskuze/2026-12-27-tvar-planu/1-claude.md",
+    "forum:diskuze/2026-12-27-tvar-planu/1-codex.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -793,6 +810,23 @@
    "generated": true
   },
   {
+   "id": "G-forum-domov",
+   "from": "forum",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "4 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "forum:diskuze/2026-12-27-tvar-planu/1-claude.md",
+    "forum:diskuze/2026-12-27-tvar-planu/2-gemini.md",
+    "forum:diskuze/2026-12-27-tvar-planu/zaver.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
    "id": "G-thinkcentre-oko",
    "from": "thinkcentre",
    "to": "oko",
@@ -874,6 +908,37 @@
    "generated": true
   },
   {
+   "id": "G-forum-oko",
+   "from": "forum",
+   "to": "oko",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "2 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "forum:diskuze/2026-12-27-tvar-planu/1-claude.md",
+    "forum:diskuze/2026-12-27-tvar-planu/2-gemini.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-knihovna-forum",
+   "from": "knihovna",
+   "to": "forum",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "knihovna:ekosystem/DENIKY_A_PLANY_NAVRH.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
    "id": "G-domov-laborator",
    "from": "domov",
    "to": "laborator",
@@ -943,6 +1008,21 @@
    "state": "plati",
    "sources": [
     "edo_dell:dokumenty/USTAVA_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-forum-laborator",
+   "from": "forum",
+   "to": "laborator",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "forum:diskuze/2026-12-27-tvar-planu/1-gemini.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",

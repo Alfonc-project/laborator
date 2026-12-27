@@ -26,7 +26,7 @@ ustava: 0.6.0
 | `CLAUDE_ZAKLAD.md` | společný základ pro Claude Code; projektový `CLAUDE.md` ho importuje | 0.2.13 |
 | `ULOZ_SESSION.md` | **ulož session**: postup pro všechny agenty (pokyn z appky, značka `ULOŽENO` / `NEULOŽENO`), V0018 | 0.1.0 |
 | `UVEDENI_AGENTA.md` | **uvedení agenta do projektu**: první kroky pro Codex, Gemini a další | 0.1.0 |
-| `vyhlasky/` | oběžníky Knihovny (append-only, číslované) | V0001–V0022 |
+| `vyhlasky/` | oběžníky Knihovny (append-only, číslované) | V0001–V0023 |
 | `sablony/` | šablony základních dokumentů (včetně `CLAUDE.md`, `AGENTS.md` pro ostatní agenty (V0021) a poznámek Adama) | k řádu 0.3.1 |
 | `common/` | **JSON Schema kanonických tvarů Ústavy** (Ústava ve spustitelné podobě) | `common/v0.7.0` |
 | `schema/` | JSON Schema hlavičky dokumentu | `document.v1` |

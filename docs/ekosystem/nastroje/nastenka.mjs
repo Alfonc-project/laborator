@@ -10,6 +10,7 @@
 //   node <cesta>/nastenka.mjs                       výpis všech sessions (--json pro skripty)
 //   node <cesta>/nastenka.mjs zapis "co dělám" [--krok "rozdělaný krok"] [--dotyka "soubor,zdroj"] [--potrebuje "…"]
 //   --id <projekt-stroj>   jinak z repa a jména stroje (knihovna-minipc, domov-minipc, domov-dell)
+import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { hostname } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -34,6 +35,18 @@ export function vychoziId(koren = korenRepa()) {
   return `${REPO_NA_PROJEKT[repo] ?? repo}-${STROJE[h] ?? (/^desktop-|^minipc/.test(h) ? "minipc" : h)}`;
 }
 
+// Id session → [projekt, zbytek]. Jméno projektu smí mít pomlčku (adel-4x), proto se hledá v registru projektů z vývěsky a vyhrává
+// nejdelší. Projekt, který v registru není (nebo registr chybí), se bere jako text před první pomlčkou.
+let znameProjekty = null;
+export function rozdelId(id) {
+  if (!znameProjekty) {
+    try { znameProjekty = JSON.parse(readFileSync(new URL("../data/projekty.json", import.meta.url), "utf8")).items.map((p) => p.id); }
+    catch { znameProjekty = []; }
+  }
+  const projekt = znameProjekty.filter((p) => id === p || id.startsWith(`${p}-`)).sort((a, b) => b.length - a.length)[0] ?? id.split("-")[0];
+  return [projekt, id.slice(projekt.length + 1) || null];
+}
+
 // Jméno souboru z id session nebo odesílatele: jen bezpečné znaky (jde do shellu na Pi).
 export const bezpecneJmeno = (s) => typeof s === "string" && /^[A-Za-z0-9_.-]+$/.test(s) && !s.startsWith(".");
 
@@ -56,9 +69,9 @@ export const zapisNaPi = (cil, text, pripojit = false) =>
 
 // Záznam: tvar nastenka_zaznam v1 (kandidát K27).
 export function zaznam({ id, cinnost, krok = null, dotyka = [], potrebuje = [] }, cas = new Date()) {
-  const [project, ...stroj] = id.split("-");
+  const [project, machine] = rozdelId(id);
   return {
-    type: "nastenka_zaznam", schema_version: 1, id, project, machine: stroj.join("-") || null,
+    type: "nastenka_zaznam", schema_version: 1, id, project, machine,
     updated: cas.toISOString(), activity: cinnost, step: krok, touches: dotyka, needs: potrebuje,
   };
 }
