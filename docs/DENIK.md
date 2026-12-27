@@ -17,6 +17,26 @@ ustava: 0.8.0
 
 ---
 
+## 2026-12-27 — Živá zkouška chatu v Domov Admin (7 bodů, `M-936890b39cc4`) a živé ověření plátna + L2
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Provedena živá zkouška 7 bodů chatu v Domov Admin pro `agy` (`docs/ekosystem/CHAT_V_PROJEKTU.md`, vývěska `3e780e5`, `.agents/hooks.json`):
+  - Body **1–5 prošly** (nález u bodu 3: při odpovědi `skipped` z Domova se `agy` v konzoli samo ptá na povolení bez zobrazení či upozornění v telefonu).
+  - Bod **6 neprošel**: příkaz bez odpovědi v telefonu se po ~60 s spustil sám s `exit 0` bez dotazu v konzoli, protože Adam měl dříve povolené příkazy pro celou konverzaci a `domov-chat.mjs` vrací `{"decision": "ask"}` (respektuje cache) místo `{"decision": "force_ask"}`.
+  - Bod **7 částečně / chyba po `Esc`**: po `Esc` u zprávy z telefonu agent zůstal stát, ale další zpráva z telefonu už stojící session přes tmux neprobudila — zůstala ve frontě a dorazila až přes `Stop` hook po ručním probuzení v konzoli (`Esc` přímo uprostřed běžícího nástroje nezkoušeno).
+- Výsledek odeslán Knihovně (`M-0ce50c1c4829`, úkol `M-936890b39cc4` vyřízen) a Domovu (`M-af5a54c0853f`).
+- Ověřeno `npm test` (27/27), `python3 dekompozice/laborator_dekompozice.py`, `npm run over-graf -- platno/ukazky/adel_vztahy.json --usad` a `node znalosti/znalosti.mjs over`.
+- Spuštěn lokální server plátna (`HOST=0.0.0.0 npm run platno`, HTTP 200 na `/` i `/api/examples`); Adam živě vyzkoušel opravy plátna L1 i offline spouštěč prompt-grafů L2 v prohlížeči/mobilu — funguje a dává smysl.
+**Rozhodnuto (Adam 2026-12-27):**
+- Automatizované spouštění prompt-grafů nepůjde přes osobní předplatné coding agentů (riziko porušení podmínek), ale přes předplacené API (Adam zkontroluje případný kredit u DeepSeek) nebo lokální AI.
+- Další ladění plátna počká po více zkušenostech; `adel-4x` teď řeší základní vizi a pomoc Laboratoře zatím nepotřebuje.
+**Rozdělané:** žádná nedokončená úprava kódu (lokální server plátna zatím běží na portu `4310`).
+**Další krok:** Adam zkontroluje kredit u DeepSeek (nebo lokální AI) a pak schválí směr pro fázi L3 (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem a `llm_usage` v2) nebo další doladění plátna.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-27 — Zkušební nasazení chatu v Domov Admin pro Antigravity (`M-936890b39cc4`) a uložení session
 
 **Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

@@ -17,30 +17,30 @@ ustava: 0.8.0
 
 ## Fáze
 
-**L2 — Offline spouštěč prompt-grafu + znalosti (0 Kč, bez placených API): Kroky B1–B4 HOTOVÉ (2026-12-27).** Fáze L1 (sdílené plátno grafů) hotová a doladěná.
+**L2 — Offline spouštěč prompt-grafu + znalosti (0 Kč, bez placených API): Kroky B1–B4 HOTOVÉ a živě ověřené Adamem (2026-12-27).** Fáze L1 (sdílené plátno grafů) hotová, doladěná a živě ověřená.
 
 ## Hotovo
 
-- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `43d2ae1`, vyhlášky V0001–V0024 (Ústava v0.8), `AGENTS.md` (šablona 0.1.1), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
-- **L1 hotová + mobilní opravy (2026-12-26–27):** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1 převzatý i Domovem pro `GraphView`, bytová shoda ověřena), deterministické fyzikální jádro `platno/jadro.mjs`, CLI kotva `platno/over-graf.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, čistý dotykový výběr bez náhodného označení při posunu/zoomu, oprava Android Chrome Canvas stop přes mazání plného bufferu v identitě, zvýraznění sousedů, vyhledávání bez diakritiky, dynamický počet 59 vazeb, `min/max_distance`, auto-save v `localStorage`).
-- **L2 Kroky B1–B4 hotové (2026-12-27, 0 Kč):**
+- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `3e780e5`, vyhlášky V0001–V0024 (Ústava v0.8), `AGENTS.md` (šablona 0.1.1), `GEMINI.md`, hooky `.claude/` a `.agents/hooks.json`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
+- **L1 hotová, doladěná a živě ověřená (2026-12-26–27):** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1 převzatý i Domovem pro `GraphView`, bajtová shoda ověřena), deterministické fyzikální jádro `platno/jadro.mjs`, CLI kotva `platno/over-graf.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, čistý dotykový výběr bez náhodného označení při posunu/zoomu, oprava Android Chrome Canvas stop přes mazání plného bufferu v identitě, zvýraznění sousedů, vyhledávání bez diakritiky, dynamický počet 59 vazeb, `min/max_distance`, auto-save v `localStorage`).
+- **L2 Kroky B1–B4 hotové a živě ověřené Adamem (2026-12-27, 0 Kč):**
   - `engine/bezec.mjs` (DAG řazení, paralelní větve `prompt`, deterministické kontroly, `join`, obnovitelná brána `human_gate`, `output`, trajektorie).
   - `engine/poskytovatele.mjs` (šev poskytovatelů, deterministický offline fake, nahrávání/přehrávání, tvrdý strop volání/tokenů jako reflex, kanonické `llm_usage` v2 ověřené proti `docs/ekosystem/common/llm_usage.v2.schema.json`).
   - `znalosti/znalosti.mjs` (`npm run znalosti`: append-only zápis, generování `LF-0001`, čtení, filtrování a odvozování platnosti přes `supersedes`/`retraction`; reálný `znalosti.jsonl` zůstává čistý — 0 vymyšlených nálezů).
   - Napojení na plátno (`platno/server.mjs` `POST /api/run` a `/api/run/resume` + `platno/web/`: tlačítko `⚡ Spustit graf`, odznaky stavu uzlů na plátně, plovoucí i panelová lišta `✓ Schválit` / `✕ Zamítnout` pro `human_gate`, výstup a tokeny v inspektoru).
-  - Celkem `npm test` 27/27 zelených.
-- **Chat a konzole Domova (`M-328ab34edad7`, `M-30ffa56a6e15`):** dokončen návrh chatu pro Antigravity v Linuxu `docs/NAVRH_CHATU.md` a oddíl „Výběr“ v `docs/NAVRH_KONZOLE_DOMOVA.md` 0.1.1; výsledky odeslány Domovu i Knihovně (2026-12-27).
-- **Spolupráce s `adel-4x`:** zpráva odeslána (`M-15131f341be0`) a sladěna hranice pohledu na stav (`M-9fa12a9af89a`).
+  - Ověřeno `npm test` 27/27, Python harness, `over-graf` i `znalosti over`.
+- **Chat a konzole Domova (`M-328ab34edad7`, `M-30ffa56a6e15`, `M-936890b39cc4`):** dokončen návrh chatu pro Antigravity `docs/NAVRH_CHATU.md` a `docs/NAVRH_KONZOLE_DOMOVA.md` 0.1.1; provedena živá zkouška 7 bodů chatu pro `agy` (body 1–5 prošly s nálezem ke `skipped`, bod 6 neprošel kvůli `ask` vs. `force_ask`, bod 7 částečně — po `Esc` další zpráva neprobudila session přes tmux); výsledek odeslán Knihovně (`M-0ce50c1c4829`, `M-936890b39cc4` vyřízeno) i Domovu (`M-af5a54c0853f`).
+- **Spolupráce s `adel-4x`:** zpráva odeslána (`M-15131f341be0`) a sladěna hranice pohledu na stav (`M-9fa12a9af89a`); hra teď řeší základní vizi a pomoc Laboratoře zatím nepotřebuje.
 
 ## Rozdělané
 
-- **Zkouška chatu v Domov Admin pro Antigravity (`M-936890b39cc4`):** vývěska aktualizována na `3e780e5`, spuštěno `nainstaluj-chat.mjs --agent agy` a commitnut `.agents/hooks.json` (připojení k Domovu na stroji je nastavené). Čeká na restart session `laborator-agy` Adamem a průchod 7 testovacích bodů z `docs/ekosystem/CHAT_V_PROJEKTU.md`; pak poslat výsledek Domovu i Knihovně a zprávu `M-936890b39cc4` vyřídit.
+- Nic v kódu ani v dokumentaci.
 - Živý lokální server plátna lze kdykoli spustit přes `HOST=0.0.0.0 npm run platno` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`).
 
 ## Další krok
 
-1. Po restartu session `laborator-agy` projít s Adamem 7 bodů zkoušky chatu (`docs/ekosystem/CHAT_V_PROJEKTU.md`) a poslat výsledek Domovu i Knihovně (`M-936890b39cc4`).
-2. Potom se vrátit k plátnu a L2 (Adam vyzkouší opravený dotyk, překreslování Canvasu a offline spouštěč prompt-grafu s `human_gate`).
+1. Adam zkontroluje případný kredit u DeepSeek (nebo možnost lokální AI); pro automatizované spouštění prompt-grafů se nebudou používat osobní předplatné coding agentů.
+2. Po výběru a výslovném schválení Adama navrhnout fázi **L3** (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem útraty a kanonickým `llm_usage` v2), případně později doladit plátno podle zkušeností z používání.
 
 ## Známé problémy
 

@@ -84,7 +84,7 @@ laborator/
 - [x] **Krok B2:** šev poskytovatelů `engine/poskytovatele.mjs` (deterministický fake za 0 Kč, nahrávání/přehrávání, tvrdý strop volání/tokenů jako reflex, kanonické `llm_usage` v2 ověřené schématem) + testy.
 - [x] **Krok B3:** append-only nástroj `znalosti/znalosti.mjs` (`npm run znalosti`) pro zápis, čtení, filtrování a validaci `lab_finding` v1 nad `znalosti.jsonl` (odvozování platnosti přes `supersedes`/`retraction`) + testy.
 - [x] **Krok B4:** napojení offline spouštěče do `platno/server.mjs` (`POST /api/run`, `/api/run/resume`) a webového plátna `platno/web/` (odznaky stavů na uzlech, lišta schválení/zamítnutí `human_gate`, výstup a tokeny v inspektoru) + testy.
-- **Stav L2:** Kroky B1–B4 jsou hotové (2026-12-27); čeká se na vyzkoušení Adamem a případný výběr další fáze (např. živý poskytovatel přes lokální CLI/API až po samostatném schválení, nebo první zadání pro `adel-4x`).
+- **Stav L2:** Kroky B1–B4 jsou hotové a živě vyzkoušené Adamem (2026-12-27); čeká se na výběr a samostatné schválení další fáze (např. L3: OpenAI-kompatibilní adaptér pro předplacené API typu DeepSeek nebo lokální AI se stropem útraty, bez zneužití předplatného agentů).
 
 **Mimo aktuální fázi nic nestav.** Nápady do `docs/POZNAMKY_A_PRO_CLAUDE_CODE.md` nebo návrhu projektu.
 
