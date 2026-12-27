@@ -34,13 +34,15 @@ ustava: 0.8.0
 
 ## Rozdělané
 
-- Nic v kódu ani v dokumentaci.
+- Nic v kódu ani v dokumentaci; lokální server plátna na portu `4310` čistě vypnut.
+- Ve schránce čeká úkol `M-f7808d130443` od Knihovny (na příští práci po potvrzení Adama): Domov opravil obě závady chatu (vývěska `9588065`) — stáhnout vývěsku, commitnout a po restartu session zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md`.
 - Živý lokální server plátna lze kdykoli spustit přes `HOST=0.0.0.0 npm run platno` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`).
 
 ## Další krok
 
-1. Adam zkontroluje případný kredit u DeepSeek (nebo možnost lokální AI); pro automatizované spouštění prompt-grafů se nebudou používat osobní předplatné coding agentů.
-2. Po výběru a výslovném schválení Adama navrhnout fázi **L3** (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem útraty a kanonickým `llm_usage` v2), případně později doladit plátno podle zkušeností z používání.
+1. Při příští práci po potvrzení Adama stáhnout vývěsku `9588065` a po novém spuštění session zopakovat body 6 a 7 zkoušky chatu (`M-f7808d130443`).
+2. Adam zkontroluje případný kredit u DeepSeek (nebo možnost lokální AI); pro automatizované spouštění prompt-grafů se nebudou používat osobní předplatné coding agentů.
+3. Po výběru a výslovném schválení Adama navrhnout fázi **L3** (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem útraty a kanonickým `llm_usage` v2), případně později doladit plátno podle zkušeností z používání.
 
 ## Známé problémy
 

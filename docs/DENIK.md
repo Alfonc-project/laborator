@@ -31,8 +31,10 @@ ustava: 0.8.0
 **Rozhodnuto (Adam 2026-12-27):**
 - Automatizované spouštění prompt-grafů nepůjde přes osobní předplatné coding agentů (riziko porušení podmínek), ale přes předplacené API (Adam zkontroluje případný kredit u DeepSeek) nebo lokální AI.
 - Další ladění plátna počká po více zkušenostech; `adel-4x` teď řeší základní vizi a pomoc Laboratoře zatím nepotřebuje.
-**Rozdělané:** žádná nedokončená úprava kódu (lokální server plátna zatím běží na portu `4310`).
-**Další krok:** Adam zkontroluje kredit u DeepSeek (nebo lokální AI) a pak schválí směr pro fázi L3 (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem a `llm_usage` v2) nebo další doladění plátna.
+**Rozdělané:**
+- Žádná nedokončená úprava kódu; lokální server plátna na portu `4310` čistě vypnut.
+- Ve schránce čeká nová zpráva `M-f7808d130443` od `knihovna-minipc` (záměrně nevyřízená, „při příští práci po potvrzení Adama“): Domov opravil obě závady chatu (vývěska `9588065`), při příští práci po potvrzení Adama stáhnout vývěsku, commitnout a po novém spuštění session zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md`.
+**Další krok:** při příští práci po potvrzení Adama vyřídit `M-f7808d130443` (vývěska `9588065` + opakování bodů 6 a 7 chatu); pak Adam zkontroluje kredit u DeepSeek (nebo lokální AI) a schválí směr pro fázi L3 nebo další doladění plátna.
 **Otázky na Adama:** —
 
 ---
