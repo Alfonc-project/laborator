@@ -4,16 +4,36 @@ schema_version: 1
 kind: denik
 project: laborator
 version: null
-updated: 2026-12-26
+updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 ---
 
 # Deník práce
 
 *Append-only, nejnovější nahoře. Jeden záznam = jedna session (nebo uzavřený úsek práce).*
 *Aktuální snímek je v `docs/STAV.md`; tady je historie, jak se k němu došlo.*
+
+---
+
+## 2026-12-27 — Vyhlášky V0023–V0024, návrh chatu/konzole Domova, mobilní opravy L1 a celá fáze L2 (B1–B4)
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Stažena vývěska Knihovny (`43d2ae1`), provedeny a v `docs/PROFIL.md` potvrzeny vyhlášky V0023 a V0024 (Ústava v0.8, `AGENTS.md` 0.1.1, obnoven skill `zpravy`, zapsáno známé riziko k §6.2 bodům 5–6).
+- Vyřízeny úkoly pro Domov a Knihovnu (`M-328ab34edad7`, `M-30ffa56a6e15`): sepsány `docs/NAVRH_KONZOLE_DOMOVA.md` 0.1.1 (včetně oddílu Výběr) a `docs/NAVRH_CHATU.md` (empiricky ověřeno na kopii reálného `transcript.jsonl` proti lokálnímu HTTPS serveru), výsledek poslán Domovu i Knihovně (`M-eeaa53607b20`).
+- Doladění L1 plátna (`platno/web/`): plovoucí `#status-banner`, dosah sil `min/max_distance`, auto-save, zvýraznění sousedů po vzoru Domov `GraphView`, vyhledávání bez diakritiky, ověřená bajtová shoda `graph` v1 s Domovem, oprava dotykového výběru (až při čistém `pointerup` bez pohybu/pinche) a oprava rozmazaných stop na Android Chrome (podle Adamových screenshotů z NAS: reset transformace do identity a mazání celého fyzického `canvas.width × canvas.height` + listenery `visibilitychange`/`pageshow`/`visualViewport`).
+- **Dokončena fáze L2 (Kroky B1–B4, 0 Kč, bez placených API):**
+  - B1: `engine/bezec.mjs` + `testy/bezec.test.mjs` (DAG, paralelní větve, `deterministic`, `join`, obnovitelná `human_gate`, `output`, trajektorie).
+  - B2: `engine/poskytovatele.mjs` + `testy/poskytovatele.test.mjs` (fake poskytovatel, record/replay, tvrdý strop volání/tokenů, kanonické `llm_usage` v2 ověřené schématem).
+  - B3: `znalosti/znalosti.mjs` + `testy/znalosti_nastroj.test.mjs` (`npm run znalosti`: append-only zápis `lab_finding` v1, odvozování platnosti přes `supersedes`/`retraction`; reálný `znalosti.jsonl` zůstal prázdný).
+  - B4: `platno/server.mjs` (`POST /api/run`, `/api/run/resume`) + `platno/web/` (živé offline spuštění grafu na plátně, stavové odznaky uzlů, schválení/zamítnutí `human_gate`, výstup a tokeny v inspektoru) + `testy/server.test.mjs`.
+- Ověřeno: `npm test` 27/27, `node --check platno/server.mjs`, `node --check platno/web/app.js`, `node znalosti/znalosti.mjs over`, živý HTTP test serveru na `:4310`.
+**Rozhodnuto:** Adam schválil celou fázi L2 (B1–B4, offline za 0 Kč) a ponechání `width`/`height` z Domova zatím v `data`.
+**Rozdělané:** běží živý server plátna (`HOST=0.0.0.0 npm run platno`) pro Adamovu zkoušku na mobilu.
+**Další krok:** po Adamově kontrole v prohlížeči/mobilu vybrat směr další fáze (např. reálný lokální/API experiment nebo zadání pro `adel-4x`).
+**Otázky na Adama:** —
 
 ---
 

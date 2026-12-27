@@ -25,7 +25,7 @@ Sada nástrojů a technik pro práci s LLM, kterou projekty nutí růst: pracant
 ## Fáze a verze
 
 - Verze: žádná (není kód)
-- Fáze: L1 — sdílené plátno volných a silových grafů (Kroky A1–A4 hotové, čeká na zkoušku Adama a oznámení `adel-4x` a `domov`)
+- Fáze: L2 — offline spouštěč prompt-grafu + znalosti (Kroky B1–B4 hotové za 0 Kč; L1 plátno grafů hotové a doladěné)
 - Repo: `origin` GitHub `Alfonc-project/laborator` (od 2026-12-19), `nas` `ssh://pi5/mnt/nas/zalohy/git/laborator.git` (na minipc `X:/zalohy/git/laborator.git` + záložní `nas-pi`); linuxová kopie na ThinkCentru `/home/alfonc/projekty/laborator`
 
 ## Co vystavuje
@@ -42,7 +42,7 @@ Platí v0.8 (hranice pro agenty §6.2; projekt bez služby nepotřebuje deskript
 
 ## Nabízí / potřebuje / převzal
 
-- **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json` — už převzatý i Domovem pro diskuze fóra, připravený k posouzení do Ústavy dle §11), čisté deterministické fyzikální jádro `platno/jadro.mjs` a lokální webové plátno `npm run platno` (pro Laboratoř, `adel-4x` i Domov Admin; návrh `docs/PLATNO_GRAFU_NAVRH.md`).
+- **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json` — už převzatý i Domovem pro diskuze fóra, připravený k posouzení do Ústavy dle §11), čisté deterministické fyzikální jádro `platno/jadro.mjs`, lokální webové plátno `npm run platno` (pro Laboratoř, `adel-4x` i Domov Admin; návrh `docs/PLATNO_GRAFU_NAVRH.md`), offline spouštěč prompt-grafů `engine/` (DAG, `human_gate`, replay, strop, kanonické `llm_usage` v2) a append-only nástroj `znalosti/znalosti.mjs` (`lab_finding` v1).
 - **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
 - **Převzal:** šablony (`AGENTS.md`), vývěsku (`43d2ae1`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-27); vzor ztlumení nesousedících uzlů a hran při výběru převzat z Domov `GraphView` (`app/packages/vzhled/lib/src/graph_view.dart`, 2026-12-27).
 

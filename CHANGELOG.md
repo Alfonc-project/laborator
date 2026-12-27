@@ -18,6 +18,11 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- L2 Kroky B1–B4 — Offline spouštěč prompt-grafu + znalosti za 0 Kč (Antigravity, Gemini, vysoké úsilí, 2026-12-27):
+  - `engine/bezec.mjs` + `testy/bezec.test.mjs`: offline DAG spouštěč nad `graph` v1 (paralelní `prompt` větve, `deterministic`, `join`, obnovitelná lidská brána `human_gate`, `output`, trajektorie).
+  - `engine/poskytovatele.mjs` + `testy/poskytovatele.test.mjs`: šev poskytovatelů s deterministickým offline fake poskytovatelem, nahráváním/přehráváním, tvrdým stropem volání/tokenů (`obalStropem`) a kanonickými záznamy `llm_usage` v2 ověřenými proti schématu ekosystému.
+  - `znalosti/znalosti.mjs` (`npm run znalosti`) + `testy/znalosti_nastroj.test.mjs`: striktně append-only zapisovač, čtečka, validátor a vyhledávač pro `lab_finding` v1 (`znalosti.jsonl`, odvozování platnosti přes `supersedes`/`retraction`).
+  - `platno/server.mjs` (`POST /api/run`, `POST /api/run/resume`) + `platno/web/` + `testy/server.test.mjs`: živé offline spouštění grafů z plátna, stavové odznaky na uzlech, lišta schválení/zamítnutí lidské brány a výstup s tokeny v inspektoru.
 - Návrh chatu z Domov Admin pro Antigravity (`agy`) v Linuxu `docs/NAVRH_CHATU.md` a oddíl „Výběr“ (top 3 změny konzole po srovnání všech tří návrhů) v `docs/NAVRH_KONZOLE_DOMOVA.md` 0.1.1 (úkol `M-30ffa56a6e15`, Antigravity, Gemini, vysoké úsilí, 2026-12-27); ověřeno nad kopií vlastního záznamu `laborator-agy` proti lokální napodobenině HTTPS serveru, výsledek poslán Domovu i Knihovně.
 - Nezávislý rozbor a návrhy pro konzoli Domova `docs/NAVRH_KONZOLE_DOMOVA.md` (úkol `M-328ab34edad7`, Antigravity, Gemini, vysoké úsilí, 2026-12-27): pohled z kódu Domova (`745276d`) a živé session `laborator-agy` (chyby `inputBox()`/`type_message()` u `agy`, O(N²) v `RemoteHelper._data()`, chybějící `leaveCopyMode()` v `sendText()`, stránkování historie přes `#{history_size}`, read-only náhled bez souboje rozlišení, vyhledávání v historii, telemetrie) + srovnání s `oko/docs/NAVRH_KONZOLE.md`; výsledek poslán zprávou Domovu.
 - L1 CLI validátor a deterministický simulátor `platno/over-graf.mjs` (`npm run over-graf`, Gemini, Antigravity, vysoké úsilí, 2026-12-26) + testy `testy/over_graf.test.mjs`, sdílený validátor pro `platno/server.mjs`.

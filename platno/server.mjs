@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { prevedVztahyNaGraf } from "./adaptery/vztahy_ekosystemu.mjs";
 import { nactiUkazky } from "./ukazky/index.mjs";
 import { vytvorValidatorGrafu } from "./over-graf.mjs";
+import { vytvorBeh, spustBeh, pokracujBeh } from "../engine/bezec.mjs";
+import { vytvorFakePoskytovatele, obalStropem } from "../engine/poskytovatele.mjs";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const VYCHOZI_ROOT = resolve(__dirname, "..");
@@ -47,8 +49,37 @@ function prectiTelo(req, maxBytes = 2 * 1024 * 1024) {
   });
 }
 
+function verejnyBeh(beh) {
+  let totalTokens = 0;
+  for (const u of beh.usage ?? []) {
+    if (typeof u?.total_tokens === "number") totalTokens += u.total_tokens;
+  }
+  return {
+    type: beh.type,
+    schema_version: beh.schema_version,
+    id: beh.id,
+    graph_id: beh.graph_id,
+    graph_title: beh.graph_title,
+    status: beh.status,
+    created_at: beh.created_at,
+    updated_at: beh.updated_at,
+    order: beh.order,
+    nodes: beh.nodes,
+    waiting_nodes: beh.waiting_nodes,
+    decisions: beh.decisions,
+    usage: beh.usage,
+    trace: beh.trace,
+    summary: {
+      total_tokens: totalTokens,
+      calls: (beh.usage ?? []).length,
+    },
+  };
+}
+
 export function vytvorServer({ rootDir = VYCHOZI_ROOT } = {}) {
   const validujGraf = vytvorValidatorGrafu(rootDir);
+  const behy = new Map();
+  const MAX_BEHU = 25;
   const webDir = join(rootDir, "platno/web");
   const staticke = new Map([
     ["/", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
@@ -107,6 +138,82 @@ export function vytvorServer({ rootDir = VYCHOZI_ROOT } = {}) {
         }
         const vysledek = validujGraf(parsed);
         posliJson(res, vysledek.ok ? 200 : 400, vysledek);
+        return;
+      }
+
+      if (req.method === "POST" && cesta === "/api/run") {
+        const raw = await prectiTelo(req);
+        let payload;
+        try {
+          payload = JSON.parse(raw);
+        } catch {
+          posliJson(res, 400, { ok: false, error: "Neplatný JSON." });
+          return;
+        }
+        let graf = payload?.graph ?? (payload?.type === "graph" ? payload : null);
+        if (!graf && typeof payload?.example === "string") {
+          const ukazky = nactiUkazky(rootDir);
+          graf = ukazky.dej(payload.example);
+        }
+        if (!graf) {
+          posliJson(res, 400, { ok: false, error: "Chybí graf (pole graph) nebo známý klíč example." });
+          return;
+        }
+        const kontrola = validujGraf(graf);
+        if (!kontrola.ok) {
+          posliJson(res, 400, { ok: false, errors: kontrola.errors });
+          return;
+        }
+        let beh;
+        try {
+          beh = vytvorBeh(graf, { vstupy: payload?.inputs ?? {} });
+        } catch (err) {
+          posliJson(res, 400, { ok: false, error: err?.message ?? String(err) });
+          return;
+        }
+        const poskytovatel = obalStropem(vytvorFakePoskytovatele(), {
+          maxVolani: 30,
+          maxTokenu: 100_000,
+        });
+        await spustBeh(beh, { poskytovatel });
+        behy.set(beh.id, { beh, poskytovatel });
+        if (behy.size > MAX_BEHU) {
+          const nejstarsi = behy.keys().next().value;
+          behy.delete(nejstarsi);
+        }
+        posliJson(res, 200, { ok: true, run: verejnyBeh(beh) });
+        return;
+      }
+
+      if (req.method === "POST" && cesta === "/api/run/resume") {
+        const raw = await prectiTelo(req);
+        let payload;
+        try {
+          payload = JSON.parse(raw);
+        } catch {
+          posliJson(res, 400, { ok: false, error: "Neplatný JSON." });
+          return;
+        }
+        const zaznam = behy.get(payload?.run_id);
+        if (!zaznam) {
+          posliJson(res, 404, { ok: false, error: `Neznámý běh: ${payload?.run_id ?? ""}` });
+          return;
+        }
+        try {
+          await pokracujBeh(
+            zaznam.beh,
+            {
+              uzelId: payload.node_id,
+              rozhodnuti: payload.decision ?? "approve",
+              poznamka: payload.note ?? null,
+            },
+            { poskytovatel: zaznam.poskytovatel },
+          );
+        } catch (err) {
+          posliJson(res, 400, { ok: false, error: err?.message ?? String(err) });
+          return;
+        }
+        posliJson(res, 200, { ok: true, run: verejnyBeh(zaznam.beh) });
         return;
       }
 

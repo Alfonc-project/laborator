@@ -21,6 +21,8 @@ test("server plátna servíruje web, sdílené jadro.mjs, všechny 3 ukázky i v
       ["/", "edge-max-dist"],
       ["/", "in-search"],
       ["/", "lbl-eko-all"],
+      ["/", "btn-run-start"],
+      ["/", "gate-bar"],
       ["/style.css", "--accent"],
       ["/app.js", "vytvorStav"],
       ["/jadro.mjs", "export function vytvorStav"],
@@ -80,6 +82,97 @@ test("server plátna servíruje web, sdílené jadro.mjs, všechny 3 ukázky i v
     const bad = await rBad.json();
     assert.equal(bad.ok, false);
     assert.ok(bad.errors.length > 0);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("server plátna spouští prompt-graf offline (POST /api/run) a umí schválit i zamítnout human_gate (/api/run/resume)", async () => {
+  const { server, baseUrl } = await spustTestServer();
+  try {
+    const rGraf = await fetch(`${baseUrl}/api/examples/laborator`);
+    assert.equal(rGraf.status, 200);
+    const graf = await rGraf.json();
+
+    // 1. Spuštění se zastaví na lidské bráně zastav-adam
+    const rRun = await fetch(`${baseUrl}/api/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ graph: graf }),
+    });
+    assert.equal(rRun.status, 200);
+    const runData = await rRun.json();
+    assert.equal(runData.ok, true);
+    assert.equal(runData.run.status, "waiting_human");
+    assert.deepEqual(runData.run.waiting_nodes, ["zastav-adam"]);
+    assert.equal(runData.run.usage.length, 2);
+    assert.ok(runData.run.summary.total_tokens > 0);
+    assert.equal(runData.run.nodes["slouceni"].status, "done");
+    assert.equal(runData.run.nodes["nalez"].status, "pending");
+
+    // 2. Schválení dokončí běh a zapíše uzel nalez
+    const rApprove = await fetch(`${baseUrl}/api/run/resume`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        run_id: runData.run.id,
+        node_id: "zastav-adam",
+        decision: "approve",
+        note: "v pořádku",
+      }),
+    });
+    assert.equal(rApprove.status, 200);
+    const approved = await rApprove.json();
+    assert.equal(approved.ok, true);
+    assert.equal(approved.run.status, "done");
+    assert.equal(approved.run.nodes["nalez"].status, "done");
+
+    // 3. Druhý běh a zamítnutí na bráně přeskočí uzel nalez
+    const rRun2 = await fetch(`${baseUrl}/api/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ graph: graf }),
+    });
+    const run2 = (await rRun2.json()).run;
+    const rReject = await fetch(`${baseUrl}/api/run/resume`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        run_id: run2.id,
+        node_id: "zastav-adam",
+        decision: "reject",
+        note: "přepracovat",
+      }),
+    });
+    assert.equal(rReject.status, 200);
+    const rejected = await rReject.json();
+    assert.equal(rejected.ok, true);
+    assert.equal(rejected.run.status, "rejected");
+    assert.equal(rejected.run.nodes["nalez"].status, "skipped");
+
+    // 4. Cyklický graf vrátí 400
+    const rCycle = await fetch(`${baseUrl}/api/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        graph: {
+          type: "graph",
+          schema_version: 1,
+          id: "cyklus",
+          title: "Cyklus",
+          layout: { mode: "pinned" },
+          nodes: [
+            { id: "a", label: "A", kind: "prompt" },
+            { id: "b", label: "B", kind: "prompt" },
+          ],
+          edges: [
+            { id: "e1", from: "a", to: "b", directed: true, kind: "flow" },
+            { id: "e2", from: "b", to: "a", directed: true, kind: "flow" },
+          ],
+        },
+      }),
+    });
+    assert.equal(rCycle.status, 400);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

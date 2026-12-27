@@ -3,7 +3,7 @@ type: document
 schema_version: 1
 kind: pokyny
 project: laborator
-version: 0.2.0
+version: 0.3.0
 updated: 2026-12-27
 status: active
 superseded_by: null
@@ -58,9 +58,11 @@ laborator/
 ├─ CLAUDE.md, CHANGELOG.md
 ├─ README.md        přehled nástrojů a fronta potřeb
 ├─ dekompozice/     SPEC v0.2 + harness (Python, `bash spust.sh` → Dell)
-├─ platno/          plátno grafů: `jadro.mjs`, `adaptery/`, `ukazky/`, `server.mjs`, `web/` (`npm run platno`)
+├─ engine/          offline spouštěč prompt-grafů (`bezec.mjs`, `poskytovatele.mjs` — DAG, human_gate, replay, strop, `llm_usage` v2)
+├─ platno/          plátno grafů: `jadro.mjs`, `over-graf.mjs`, `adaptery/`, `ukazky/`, `server.mjs`, `web/` (`npm run platno`)
+├─ znalosti/        append-only CLI a knihovna nad `znalosti.jsonl` (`znalosti.mjs` — `npm run znalosti`)
 ├─ schema/          lab_finding v1, graph v1;  znalosti.jsonl = nálezy (append-only)
-├─ testy/           `npm test` (schémata, později fyzikální jádro plátna)
+├─ testy/           `npm test` (schémata, fyzikální jádro, ukázky, server plátna, engine, znalosti)
 ├─ docs/            povinné minimum + LABORATOR_NAVRH, KONTEXT_NAVRH, PLATNO_GRAFU_NAVRH
 │  └─ ekosystem/    vývěska Knihovny (stažená, needitovat)
 └─ .claude/         hooky: strážce záloh, zprávy
@@ -75,13 +77,20 @@ laborator/
 - [x] **Krok A2:** čisté deterministické fyzikální jádro `platno/jadro.mjs` (zamknuté, rovnovážné síly, volný let, náhodné) + testy.
 - [x] **Krok A3:** adaptér `vztahy.json` → `graph` v1 + ukázkové grafy Laboratoře a `adel-4x` + testy.
 - [x] **Krok A4:** tenké lokální webové plátno (`platno/server.mjs` + `platno/web/`) s živým laděním sil a import/export JSON.
-- **Stav L1:** Kroky A1–A4 jsou hotové (2026-12-26); čeká se na vyzkoušení Adamem a případné oznámení `adel-4x` a `domov` (krok A5 / další fáze).
+- **Stav L1:** Kroky A1–A4 jsou hotové (2026-12-26–27), včetně mobilní ergonomie, opravy dotykového výběru a Android Canvas překreslování, zvýraznění sousedů, vyhledávání, CLI kotvy `over-graf.mjs` a ověřené shody `graph` v1 s Domovem i `adel-4x`.
+
+**Fáze L2 — Offline spouštěč prompt-grafu + znalosti (0 Kč, bez placených API, Adam schválil 2026-12-27):**
+- [x] **Krok B1:** offline DAG spouštěč `engine/bezec.mjs` (paralelní větve, `deterministic`, `join`, obnovitelná brána `human_gate`, `output`, trajektorie) + testy.
+- [x] **Krok B2:** šev poskytovatelů `engine/poskytovatele.mjs` (deterministický fake za 0 Kč, nahrávání/přehrávání, tvrdý strop volání/tokenů jako reflex, kanonické `llm_usage` v2 ověřené schématem) + testy.
+- [x] **Krok B3:** append-only nástroj `znalosti/znalosti.mjs` (`npm run znalosti`) pro zápis, čtení, filtrování a validaci `lab_finding` v1 nad `znalosti.jsonl` (odvozování platnosti přes `supersedes`/`retraction`) + testy.
+- [x] **Krok B4:** napojení offline spouštěče do `platno/server.mjs` (`POST /api/run`, `/api/run/resume`) a webového plátna `platno/web/` (odznaky stavů na uzlech, lišta schválení/zamítnutí `human_gate`, výstup a tokeny v inspektoru) + testy.
+- **Stav L2:** Kroky B1–B4 jsou hotové (2026-12-27); čeká se na vyzkoušení Adamem a případný výběr další fáze (např. živý poskytovatel přes lokální CLI/API až po samostatném schválení, nebo první zadání pro `adel-4x`).
 
 **Mimo aktuální fázi nic nestav.** Nápady do `docs/POZNAMKY_A_PRO_CLAUDE_CODE.md` nebo návrhu projektu.
 
 ## 6. Specifika práce v projektu
 
-- Testy: `npm test` (schémata `lab_finding` v1 a `graph` v1, fyzikální jádro, ukázky a server plátna; po prvním `npm install`). Plátno: `npm run platno` (lokálně na `http://127.0.0.1:4310`, z mobilu v síti `HOST=0.0.0.0 npm run platno`). Harness: `python3 dekompozice/laborator_dekompozice.py` (z minipc `bash spust.sh` na Dell).
+- Testy: `npm test` (schémata `lab_finding` v1 a `graph` v1, fyzikální jádro, ukázky, server plátna, offline spouštěč prompt-grafů i nástroj znalostí; po prvním `npm install`). Plátno: `npm run platno` (lokálně na `http://127.0.0.1:4310`, z mobilu v síti `HOST=0.0.0.0 npm run platno`). Znalosti: `npm run znalosti -- over | seznam | zapis`. Harness: `python3 dekompozice/laborator_dekompozice.py` (z minipc `bash spust.sh` na Dell).
 - Zastav a hlas navíc k základu: cokoli, co utrácí peníze (API), co pouští agenta ven z izolace, nebo co posílá data třetí straně.
 
 ## 7. Výjimky ze základu

@@ -54,6 +54,7 @@
         </div>
 
         <div class="btn-group">
+          <button id="btn-run-top" title="Spustit aktuální graf v offline spouštěči (0 Kč)">⚡ Spustit graf</button>
           <button id="btn-import">Import JSON</button>
           <button id="btn-export">Export JSON</button>
           <button id="btn-reset" title="Obnovit původní ukázku (zahodí místní úpravy)">↺ Obnovit</button>
@@ -82,6 +83,18 @@
           </div>
         </div>
 
+        <div class="gate-bar" id="gate-bar" hidden>
+          <div class="gate-bar-info">
+            <strong>⏸ Čeká na schválení:</strong>
+            <span id="gate-bar-label"></span>
+          </div>
+          <div class="gate-bar-actions">
+            <input type="text" id="gate-bar-note" placeholder="Poznámka (volitelně)…" aria-label="Poznámka ke schválení" />
+            <button id="gate-approve" class="success">✓ Schválit</button>
+            <button id="gate-reject" class="danger">✕ Zamítnout</button>
+          </div>
+        </div>
+
         <div class="hud-bottom">
           <span id="hud-title">Načítám…</span>
           <span id="hud-stats"></span>
@@ -97,6 +110,26 @@
           <strong>Fyzika a detail</strong>
           <button id="btn-panel-close" class="primary" title="Minimalizovat panel zpět na graf">✕ Zavřít</button>
         </div>
+
+        <section class="card" id="card-run">
+          <div class="card-head">
+            <h2>Spouštění grafu (offline)</h2>
+            <span class="tag">0 Kč</span>
+          </div>
+          <p class="muted" id="run-summary">Spustí směrované uzly v pořadí DAG přes offline fake poskytovatele (bez API) a zastaví se na lidské bráně.</p>
+          <div class="btn-row">
+            <button id="btn-run-start" class="primary">⚡ Spustit offline</button>
+            <button id="btn-run-clear" hidden>✕ Vymazat stav</button>
+          </div>
+          <div id="run-metrics" class="run-metrics" hidden></div>
+          <div id="run-gate-box" class="subbox" hidden>
+            <p class="muted" id="run-gate-text"></p>
+            <div class="btn-row">
+              <button id="btn-panel-approve" class="success">✓ Schválit</button>
+              <button id="btn-panel-reject" class="danger">✕ Zamítnout</button>
+            </div>
+          </div>
+        </section>
 
         <section class="card">
           <h2>Fyzika a plocha</h2>

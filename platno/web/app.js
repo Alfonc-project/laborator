@@ -20,6 +20,7 @@ let bezi = true;
 let vybranyUzelId = null;
 let vybranaHranaId = null;
 let hledanyText = "";
+let aktivniBeh = null;
 
 function normalizuj(s) {
   return String(s ?? "")
@@ -400,6 +401,35 @@ function vykresli() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
+
+    // Odznak stavu offline běhu (L2)
+    const behUzlu = aktivniBeh?.nodes?.[n.id];
+    if (behUzlu) {
+      const paleta = {
+        done: { bg: "#16a34a", fg: "#ffffff", znak: "✓" },
+        waiting_human: { bg: "#f59e0b", fg: "#0b1120", znak: "⏸" },
+        rejected: { bg: "#ef4444", fg: "#ffffff", znak: "✕" },
+        error: { bg: "#dc2626", fg: "#ffffff", znak: "!" },
+        skipped: { bg: "#475569", fg: "#e2e8f0", znak: "–" },
+        pending: { bg: "#334155", fg: "#94a3b8", znak: "…" },
+        running: { bg: "#0284c7", fg: "#ffffff", znak: "▶" },
+      };
+      const styl = paleta[behUzlu.status] ?? paleta.pending;
+      const bx = n.x - n.radius * 0.92;
+      const by = n.y - n.radius * 0.78;
+      ctx.beginPath();
+      ctx.arc(bx, by, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = styl.bg;
+      ctx.fill();
+      ctx.strokeStyle = "#0b1120";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.font = "700 10px system-ui, sans-serif";
+      ctx.fillStyle = styl.fg;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(styl.znak, bx, by + 0.5);
+    }
     ctx.restore();
   }
 
@@ -532,6 +562,14 @@ function obnovInspektor() {
     const info = {};
     if (uzel.ref) info.ref = uzel.ref;
     if (uzel.data) info.data = uzel.data;
+    const behUzlu = aktivniBeh?.nodes?.[uzel.id];
+    if (behUzlu) {
+      info.beh = {
+        status: behUzlu.status,
+        ...(behUzlu.output !== null ? { output: behUzlu.output } : {}),
+        ...(behUzlu.error ? { error: behUzlu.error } : {}),
+      };
+    }
     $("node-data").textContent = Object.keys(info).length ? JSON.stringify(info, null, 2) : "(bez dat)";
   }
 
@@ -574,17 +612,123 @@ function obnovSelectyProNovouHranu() {
   }
 }
 
+function obnovPanelBehu() {
+  const clearBtn = $("btn-run-clear");
+  const metrics = $("run-metrics");
+  const gateBox = $("run-gate-box");
+  const gateBar = $("gate-bar");
+
+  if (!aktivniBeh) {
+    clearBtn.hidden = true;
+    metrics.hidden = true;
+    gateBox.hidden = true;
+    gateBar.hidden = true;
+    $("run-summary").textContent =
+      "Spustí směrované uzly v pořadí DAG přes offline fake poskytovatele (bez API) a zastaví se na lidské bráně.";
+    return;
+  }
+
+  clearBtn.hidden = false;
+  const stavyPopisky = {
+    done: "Hotovo ✓",
+    waiting_human: "Čeká na schválení ⏸",
+    rejected: "Zamítnuto ✕",
+    error: "Chyba !",
+    running: "Běží…",
+  };
+  const popis = stavyPopisky[aktivniBeh.status] ?? aktivniBeh.status;
+  const celkemTokenu = aktivniBeh.summary?.total_tokens ?? 0;
+  const volani = aktivniBeh.usage?.length ?? 0;
+  const hotovych = Object.values(aktivniBeh.nodes ?? {}).filter((n) => n.status === "done").length;
+  const celkemUzlu = Object.keys(aktivniBeh.nodes ?? {}).length;
+
+  $("run-summary").textContent = `Stav běhu: ${popis}`;
+  metrics.hidden = false;
+  metrics.textContent =
+    `Uzly: ${hotovych}/${celkemUzlu} hotovo · Volání LLM (offline): ${volani} · Tokeny (llm_usage v2): ${celkemTokenu} · Cena: 0 Kč`;
+
+  const cekajiciId = aktivniBeh.waiting_nodes?.[0] ?? null;
+  if (aktivniBeh.status === "waiting_human" && cekajiciId) {
+    const cekajici = aktivniBeh.nodes[cekajiciId];
+    const nazev = `${cekajici?.label ?? cekajiciId} (${cekajiciId})`;
+    gateBox.hidden = false;
+    $("run-gate-text").textContent = `Brána čeká na rozhodnutí: ${nazev}`;
+    gateBar.hidden = false;
+    $("gate-bar-label").textContent = nazev;
+  } else {
+    gateBox.hidden = true;
+    gateBar.hidden = true;
+  }
+}
+
+async function spustOfflineBeh() {
+  if (!stav) return;
+  const graf = exportujGraf(stav, aktualniGraf ?? {});
+  const resp = await fetch("/api/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ graph: graf }),
+  });
+  const data = await resp.json();
+  if (!resp.ok || !data.ok) {
+    ukazZpravu(`Spuštění selhalo: ${data.error ?? (data.errors ?? []).join("; ")}`, true);
+    return;
+  }
+  aktivniBeh = data.run;
+  obnovPanelBehu();
+  obnovInspektor();
+  vykresli();
+  if (aktivniBeh.status === "waiting_human") {
+    ukazZpravu("Běh dorazil k lidské bráně — schval nebo zamítni pokračování.");
+  } else {
+    ukazZpravu(`Offline běh skončil se stavem: ${aktivniBeh.status} (0 Kč).`);
+  }
+}
+
+async function rozhodniBranu(decision) {
+  const cekajiciId = aktivniBeh?.waiting_nodes?.[0];
+  if (!aktivniBeh || !cekajiciId) return;
+  const note = $("gate-bar-note").value.trim() || null;
+  const resp = await fetch("/api/run/resume", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      run_id: aktivniBeh.id,
+      node_id: cekajiciId,
+      decision,
+      note,
+    }),
+  });
+  const data = await resp.json();
+  if (!resp.ok || !data.ok) {
+    ukazZpravu(`Pokračování selhalo: ${data.error ?? "neznámá chyba"}`, true);
+    return;
+  }
+  $("gate-bar-note").value = "";
+  aktivniBeh = data.run;
+  obnovPanelBehu();
+  obnovInspektor();
+  vykresli();
+  ukazZpravu(
+    decision === "approve"
+      ? `Schváleno — běh dokončen (${aktivniBeh.status}).`
+      : "Brána zamítnuta — navazující uzly byly přeskočeny.",
+  );
+}
+
 function nactiGraf(graf, { vycentrovat = true } = {}) {
   aktualniGraf = graf;
   stav = vytvorStav(graf);
   vybranyUzelId = null;
   vybranaHranaId = null;
+  aktivniBeh = null;
   const celkemVazeb = graf.meta?.total_source_relations;
   if (typeof celkemVazeb === "number") {
     $("lbl-eko-all").textContent = `Všech ${celkemVazeb} vazeb`;
   }
   obnovPredvolby();
   obnovOvladaceFyziky();
+  obnovPanelBehu();
   obnovInspektor();
   upravVelikostCanvasu();
   if (vycentrovat) vycentrujPohled();
@@ -932,6 +1076,19 @@ $("btn-reset").addEventListener("click", () => {
 $("btn-topbar-toggle").addEventListener("click", () => {
   nastavHorniListu($("topbar-extra").classList.contains("collapsed"));
 });
+
+$("btn-run-start").addEventListener("click", spustOfflineBeh);
+$("btn-run-top").addEventListener("click", spustOfflineBeh);
+$("btn-run-clear").addEventListener("click", () => {
+  aktivniBeh = null;
+  obnovPanelBehu();
+  obnovInspektor();
+  vykresli();
+});
+$("gate-approve").addEventListener("click", () => rozhodniBranu("approve"));
+$("gate-reject").addEventListener("click", () => rozhodniBranu("reject"));
+$("btn-panel-approve").addEventListener("click", () => rozhodniBranu("approve"));
+$("btn-panel-reject").addEventListener("click", () => rozhodniBranu("reject"));
 
 // Živé posuvníky fyziky
 function aktualizujFyzikuZPanelu() {
