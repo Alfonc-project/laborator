@@ -17,6 +17,22 @@ ustava: 0.8.0
 
 ---
 
+## 2026-12-27 — Zkušební nasazení chatu v Domov Admin pro Antigravity (`M-936890b39cc4`) a uložení session
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Na pokyn Knihovny `M-936890b39cc4` (Adam schválil nasazení přímo v rozhovoru) stažena vývěska Knihovny `3e780e5` (100 souborů ověřeno proti `MANIFEST.json`, commit `e55a3c9`).
+- Spuštěn `node docs/ekosystem/nastroje/nainstaluj-chat.mjs --agent agy`, vytvořeno a commitnuto `.agents/hooks.json` (`PreInvocation`, `Stop`, `PreToolUse`, commit `17aa973`); potvrzeno, že připojení stroje k Domovu (`~/.config/domov/`) je nastavené.
+- Čistě ukončen zkušební lokální server plátna na portu `4310` před restartem session; ověřeno `npm test` 27/27.
+**Rozhodnuto:** Adam schválil zkušební nasazení chatu a restart session pro ověření 7 bodů.
+**Rozdělané:**
+- Zpráva `M-936890b39cc4` (označena jako přečtená, záměrně nevyřízená): čeká na restart session `laborator-agy` ze spouštěče v Domov Admin a projití 7 testovacích bodů z `docs/ekosystem/CHAT_V_PROJEKTU.md`; po testu poslat výsledek Domovu i Knihovně a zprávu vyřídit.
+- V repozitáři není žádná nedokončená změna ani rozpracovaný soubor.
+**Další krok:** po restartu session projít s Adamem 7 bodů zkoušky chatu, poslat výsledek Domovu i Knihovně (`M-936890b39cc4`) a pak se vrátit k plátnu a L2 (`HOST=0.0.0.0 npm run platno`).
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-27 — Vyhlášky V0023–V0024, návrh chatu/konzole Domova, mobilní opravy L1 a celá fáze L2 (B1–B4)
 
 **Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
