@@ -108,6 +108,10 @@ const tah = {
   typ: null, // "node" | "pan"
   uzel: null,
   puvodnePinned: false,
+  uzelZamknutTahem: false,
+  kandidatUzel: null,
+  kandidatHrana: null,
+  bylPinch: false,
   startX: 0,
   startY: 0,
   kamStartX: 0,
@@ -601,11 +605,12 @@ async function nactiUkazkuPodleKlice(klic, { ignorujKoncept = false } = {}) {
 // --- Události myši a dotyku (včetně pinch-to-zoom) ---
 
 function zrusTahUzlu() {
-  if (tah.aktivni && tah.typ === "node" && tah.uzel) {
+  if (tah.uzelZamknutTahem && tah.uzel) {
     tah.uzel.pinned = tah.puvodnePinned;
   }
   tah.aktivni = false;
   tah.uzel = null;
+  tah.uzelZamknutTahem = false;
   canvas.classList.remove("dragging");
 }
 
@@ -622,8 +627,11 @@ canvas.addEventListener("pointerdown", (ev) => {
     nastavPanel(false);
   }
 
-  // Dva prsty = pinch-to-zoom
+  // Dva prsty = pinch-to-zoom (nikdy nemění výběr ani neposouvá uzel)
   if (aktivniPrsty.size === 2) {
+    tah.bylPinch = true;
+    tah.kandidatUzel = null;
+    tah.kandidatHrana = null;
     zrusTahUzlu();
     const [p1, p2] = [...aktivniPrsty.values()];
     pinch = {
@@ -642,31 +650,21 @@ canvas.addEventListener("pointerdown", (ev) => {
   tah.startX = sx;
   tah.startY = sy;
   tah.pohnulSe = false;
+  tah.bylPinch = false;
+  tah.uzelZamknutTahem = false;
+  tah.kandidatUzel = uzel;
+  tah.kandidatHrana = uzel ? null : najdiHranu(wx, wy);
   canvas.classList.add("dragging");
 
   if (uzel) {
     tah.typ = "node";
     tah.uzel = uzel;
     tah.puvodnePinned = uzel.pinned;
-    uzel.pinned = true;
-    vybranyUzelId = uzel.id;
-    vybranaHranaId = null;
-    obnovInspektor();
   } else {
     tah.typ = "pan";
     tah.kamStartX = kamera.x;
     tah.kamStartY = kamera.y;
-    const hrana = najdiHranu(wx, wy);
-    if (hrana) {
-      vybranaHranaId = hrana.id;
-      vybranyUzelId = null;
-    } else {
-      vybranyUzelId = null;
-      vybranaHranaId = null;
-    }
-    obnovInspektor();
   }
-  vykresli();
 });
 
 canvas.addEventListener("pointermove", (ev) => {
@@ -689,9 +687,15 @@ canvas.addEventListener("pointermove", (ev) => {
   }
 
   if (!tah.aktivni) return;
-  if (Math.hypot(sx - tah.startX, sy - tah.startY) > 3) tah.pohnulSe = true;
+  const prahPohybu = ev.pointerType === "touch" ? 8 : 4;
+  if (!tah.pohnulSe && Math.hypot(sx - tah.startX, sy - tah.startY) <= prahPohybu) return;
+  tah.pohnulSe = true;
 
   if (tah.typ === "node" && tah.uzel) {
+    if (!tah.uzelZamknutTahem) {
+      tah.uzel.pinned = true;
+      tah.uzelZamknutTahem = true;
+    }
     const { x: wx, y: wy } = obrazovkaNaSvet(sx, sy);
     tah.uzel.x = wx;
     tah.uzel.y = wy;
@@ -707,11 +711,33 @@ canvas.addEventListener("pointermove", (ev) => {
 
 function ukonciUkazatel(ev) {
   const bylTahUzlu = tah.aktivni && tah.typ === "node" && tah.pohnulSe;
+  const cisteKlep = ev.type === "pointerup" && tah.aktivni && !tah.bylPinch && !tah.pohnulSe;
+  const kandUzel = tah.kandidatUzel;
+  const kandHrana = tah.kandidatHrana;
+
   aktivniPrsty.delete(ev.pointerId);
   if (aktivniPrsty.size < 2) pinch = null;
   if (aktivniPrsty.size === 0) {
     zrusTahUzlu();
-    if (bylTahUzlu) ulozKoncept();
+    tah.kandidatUzel = null;
+    tah.kandidatHrana = null;
+    tah.bylPinch = false;
+    if (cisteKlep) {
+      if (kandUzel) {
+        vybranyUzelId = kandUzel.id;
+        vybranaHranaId = null;
+      } else if (kandHrana) {
+        vybranaHranaId = kandHrana.id;
+        vybranyUzelId = null;
+      } else {
+        vybranyUzelId = null;
+        vybranaHranaId = null;
+      }
+      obnovInspektor();
+      vykresli();
+    } else if (bylTahUzlu) {
+      ulozKoncept();
+    }
   }
   try { canvas.releasePointerCapture(ev.pointerId); } catch {}
 }
