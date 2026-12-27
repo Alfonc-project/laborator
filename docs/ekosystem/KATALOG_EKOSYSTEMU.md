@@ -110,6 +110,7 @@ v profilu a Knihovna posune zralost.
 | Kartotéka: rejstřík, hledání, přehled naživo | nástroj | 1 projekt | Knihovna | ADR 0004, K26 |
 | Nástěnka práce (kdo z sessions co dělá) | nástroj | 1 projekt, ve vývěsce pro všechny | Knihovna | K27, V0013 |
 | Zprávy mezi projekty a sessions (`message` v1, hooky na startu i za běhu, pojistky proti zacyklení, skill) | nástroj + tvar | standard (Ústava v0.8 §4.9) | Knihovna | K35, V0014, V0016, V0024 |
+| Chat se session v Domov Admin (hook pro Claude Code, Codex a Antigravity, instalace jedním příkazem) | nástroj + tvar | 1 projekt (Domov), zkouška v adel-4x a Laboratoři | Domov `scripts/domov-chat.mjs`, kopie ve vývěsce `nastroje/` | `CHAT_V_PROJEKTU.md`, `agent_message` a `agent_request` v1 |
 | Strážce záloh (hook, pravidla jako data) + ochrana záloh ve třech vrstvách | nástroj + postup | 1 projekt, ve vývěsce pro všechny | Knihovna | V0015 |
 | `AGENTS.md` — pokyny pro agenty mimo Claude Code (Codex, Gemini): čti základ, ruční strážce, nástěnka a zprávy s vlastním `--id` | postup | návrh → 1 projekt (oko, laborator, 2026-12-19) | Knihovna | `oko/AGENTS.md`; do vývěsky, až se osvědčí |
 | Ověřování záloh (`backup_audit` v1; týdně noční snímek; `backup.verified` / `backup.verify_failed`, `verify` v profilu, `alert_policy` `backup_verify`) — Pi ověřuje i zálohy ostatních projektů | postup + tvar | 1 projekt (Domov, na Pi běží od 2026-12-01: 14 cílů v `config/backup_audit.json`, první běh vše v pořádku; nový cíl = řádek Domovu) | Domov | kandidát `backup_audit` v1 Domova, úkol `M-54d838e18760` |

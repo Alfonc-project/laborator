@@ -8,7 +8,7 @@
    "type": "ecosystem_status",
    "schema_version": 1,
    "items": 7,
-   "sha256": "fd0ec8ef6ffe93c395a427a521b7feea0b448f5bcb0aab043956cf5ccea7a47b"
+   "sha256": "6a355aa3e59b68c28af7cf2f85d20d0da6be3d0a04d5bebdf5b430db2539f909"
   },
   {
    "path": "vyhlasky.json",
@@ -21,8 +21,8 @@
    "path": "katalog.json",
    "type": "catalog",
    "schema_version": 1,
-   "items": 56,
-   "sha256": "4c9f124d2bccfa7ac8b32a72efa5b64f0ac9679c75d4b2ce82057e361d3e12e3"
+   "items": 57,
+   "sha256": "642800da339db5cf3edabc37721c58a65e1355b19fe2fd3c69edc2479c79a86a"
   },
   {
    "path": "kandidati.json",
@@ -35,15 +35,15 @@
    "path": "vztahy.json",
    "type": "relations",
    "schema_version": 1,
-   "items": 64,
-   "sha256": "30d78cc4fee57cd8f08d746b277cac0d7dca512c9d7539928b42f24d05abc57e"
+   "items": 65,
+   "sha256": "71ebed95cf86cca4d69a7f7fa9461654eb614bee5364dec45a2d86fcc748a68a"
   },
   {
    "path": "kartoteka.json",
    "type": "kartoteka",
    "schema_version": 2,
-   "items": 581,
-   "sha256": "81c91f57e8d4b6e7c66038b70f685f91857e1fb443ed48d71e0a2107e01c45ba"
+   "items": 584,
+   "sha256": "9d10b8bf9e5aae093e8df6222e0f61ba821a4f9a046b3ce1a2c95e2900a6de9b"
   },
   {
    "path": "projekty.json",
@@ -57,7 +57,7 @@
    "type": "project_documents",
    "schema_version": 1,
    "items": 8,
-   "sha256": "3adc363d1a5d8fbca56680cdc388e61b90ab798cfe12d0e2358ae377c6416c98"
+   "sha256": "37cc9e462b0512c1648f5738bdbf91cb6daea1be06053d6df0fd4f19c828a467"
   }
  ]
 }

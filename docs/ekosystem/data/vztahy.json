@@ -613,7 +613,7 @@
    "to": "domov",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "43 odkazů živých dokumentů",
+   "what": "47 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "knihovna:CLAUDE.md",
@@ -630,7 +630,7 @@
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "41 odkazů živých dokumentů",
+   "what": "46 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "domov:AGENTS.md",
@@ -642,17 +642,17 @@
    "generated": true
   },
   {
-   "id": "G-laborator-knihovna",
-   "from": "laborator",
+   "id": "G-forum-knihovna",
+   "from": "forum",
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "35 odkazů živých dokumentů",
+   "what": "41 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
-    "laborator:CLAUDE.md",
-    "laborator:docs/ekosystem/CLAUDE_ZAKLAD.md",
-    "laborator:docs/ekosystem/data/README.md"
+    "forum:diskuze/2026-12-27-chat-a-konzole/00-otazka.md",
+    "forum:diskuze/2026-12-27-tvar-planu/00-otazka.md",
+    "forum:diskuze/2026-12-27-tvar-planu/1-claude.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -664,7 +664,7 @@
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "34 odkazů živých dokumentů",
+   "what": "40 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "oko:CLAUDE.md",
@@ -676,17 +676,17 @@
    "generated": true
   },
   {
-   "id": "G-forum-knihovna",
-   "from": "forum",
+   "id": "G-laborator-knihovna",
+   "from": "laborator",
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "29 odkazů živých dokumentů",
+   "what": "36 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
-    "forum:diskuze/2026-12-27-tvar-planu/00-otazka.md",
-    "forum:diskuze/2026-12-27-tvar-planu/1-claude.md",
-    "forum:diskuze/2026-12-27-tvar-planu/1-codex.md"
+    "laborator:CLAUDE.md",
+    "laborator:docs/ekosystem/CLAUDE_ZAKLAD.md",
+    "laborator:docs/ekosystem/data/README.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -715,7 +715,7 @@
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "18 odkazů živých dokumentů",
+   "what": "19 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
@@ -749,46 +749,12 @@
    "to": "domov",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "11 odkazů živých dokumentů",
+   "what": "8 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "oko:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "oko:docs/ekosystem/README.md",
-    "oko:docs/NAVRH_OKO.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
-   "id": "G-laborator-domov",
-   "from": "laborator",
-   "to": "domov",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "8 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "laborator:docs/ekosystem/README.md",
-    "laborator:docs/LABORATOR_NAVRH.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
-   "id": "G-thinkcentre-domov",
-   "from": "thinkcentre",
-   "to": "domov",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "8 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "thinkcentre:CLAUDE.md",
-    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "thinkcentre:docs/ekosystem/README.md"
+    "oko:docs/NAVRH_OKO.md",
+    "oko:docs/PLAN_HLIDAC.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -812,6 +778,55 @@
    "generated": true
   },
   {
+   "id": "G-thinkcentre-oko",
+   "from": "thinkcentre",
+   "to": "oko",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "6 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "thinkcentre:docs/ekosystem/README.md",
+    "thinkcentre:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-laborator-domov",
+   "from": "laborator",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "5 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "laborator:docs/LABORATOR_NAVRH.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-thinkcentre-domov",
+   "from": "thinkcentre",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "5 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:CLAUDE.md",
+    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
    "id": "G-forum-domov",
    "from": "forum",
    "to": "domov",
@@ -829,17 +844,16 @@
    "generated": true
   },
   {
-   "id": "G-thinkcentre-oko",
-   "from": "thinkcentre",
+   "id": "G-laborator-oko",
+   "from": "laborator",
    "to": "oko",
    "level": "dokumentace",
    "direction": "pouziva",
    "what": "3 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
-    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "thinkcentre:docs/ekosystem/README.md",
-    "thinkcentre:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md"
+    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "laborator:docs/ekosystem/README.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",

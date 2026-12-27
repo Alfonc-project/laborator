@@ -381,6 +381,14 @@
   },
   {
    "group": "Nástroje a postupy",
+   "name": "Chat se session v Domov Admin (hook pro Claude Code, Codex a Antigravity, instalace jedním příkazem)",
+   "kind": "nástroj + tvar",
+   "maturity": "1 projekt (Domov), zkouška v adel-4x a Laboratoři",
+   "where": "Domov scripts/domov-chat.mjs, kopie ve vývěsce nastroje/",
+   "links": "CHAT_V_PROJEKTU.md, agent_message a agent_request v1"
+  },
+  {
+   "group": "Nástroje a postupy",
    "name": "Strážce záloh (hook, pravidla jako data) + ochrana záloh ve třech vrstvách",
    "kind": "nástroj + postup",
    "maturity": "1 projekt, ve vývěsce pro všechny",

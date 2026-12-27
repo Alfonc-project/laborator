@@ -1164,7 +1164,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-25T18:22:03Z"
+     "modified": "2026-12-27T13:34:11Z"
     },
     {
      "card": "L-00607",
@@ -1184,7 +1184,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T12:30:26Z"
+     "modified": "2026-12-27T14:31:08Z"
     },
     {
      "card": "L-00064",
@@ -1394,7 +1394,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-24T22:43:25Z"
+     "modified": "2026-12-27T13:37:13Z"
     },
     {
      "card": "L-00453",
@@ -1654,7 +1654,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T10:00:33Z"
+     "modified": "2026-12-27T14:31:08Z"
     },
     {
      "card": "L-00547",
@@ -1774,7 +1774,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T12:10:46Z"
+     "modified": "2026-12-27T14:31:08Z"
     },
     {
      "card": "L-00073",
@@ -1814,7 +1814,7 @@
      "category": "architektura",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:08:21Z"
+     "modified": "2026-12-27T14:38:09Z"
     },
     {
      "card": "L-00076",
@@ -1824,7 +1824,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T12:30:26Z"
+     "modified": "2026-12-27T14:38:09Z"
     },
     {
      "card": "L-00078",
@@ -1834,7 +1834,7 @@
      "category": "navrhy",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T12:10:46Z"
+     "modified": "2026-12-27T14:38:09Z"
     },
     {
      "card": "L-00593",
@@ -1854,7 +1854,7 @@
      "category": "ostatni",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:08:21Z"
+     "modified": "2026-12-27T14:38:09Z"
     },
     {
      "card": "L-00079",
@@ -2067,6 +2067,26 @@
      "modified": "2026-12-24T16:59:55Z"
     },
     {
+     "card": "L-00643",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-27T13:20:31Z"
+    },
+    {
+     "card": "L-00647",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-27T14:31:08Z"
+    },
+    {
      "card": "L-00086",
      "role": "own",
      "why": null,
@@ -2094,7 +2114,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T11:06:44Z"
+     "modified": "2026-12-27T13:37:13Z"
     },
     {
      "card": "L-00089",
@@ -2474,7 +2494,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T12:30:26Z"
+     "modified": "2026-12-27T14:38:09Z"
     },
     {
      "card": "L-00107",
@@ -2494,7 +2514,7 @@
      "category": "poznamky",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:06:31Z"
+     "modified": "2026-12-27T14:31:08Z"
     },
     {
      "card": "L-00110",
@@ -2524,7 +2544,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:08:21Z"
+     "modified": "2026-12-27T14:31:08Z"
     },
     {
      "card": "L-00112",
@@ -2634,7 +2654,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-10-24T12:03:08Z"
+     "modified": "2026-12-27T13:37:13Z"
     },
     {
      "card": "L-00251",
@@ -2797,6 +2817,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "ecosystem",
      "why": null,
@@ -2804,7 +2834,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -2844,7 +2874,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -2854,7 +2884,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -3169,7 +3199,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:12:59Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00609",
@@ -3179,7 +3209,7 @@
      "category": "ostatni",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:59Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00003",
@@ -3279,7 +3309,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:12:59Z"
+     "modified": "2026-12-27T13:54:16Z"
     },
     {
      "card": "L-00014",
@@ -3352,6 +3382,16 @@
      "modified": "2026-11-07T23:00:25Z"
     },
     {
+     "card": "L-00644",
+     "role": "own",
+     "why": null,
+     "kind": "navrh",
+     "category": "navrhy",
+     "work": "pracovni",
+     "status": "active",
+     "modified": "2026-12-27T14:09:20Z"
+    },
+    {
      "card": "L-00635",
      "role": "own",
      "why": null,
@@ -3419,7 +3459,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:14:11Z"
+     "modified": "2026-12-27T14:54:46Z"
     },
     {
      "card": "L-00019",
@@ -3579,7 +3619,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T12:24:03Z"
+     "modified": "2026-12-27T14:05:27Z"
     },
     {
      "card": "L-00435",
@@ -3619,7 +3659,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:12:59Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00029",
@@ -3682,6 +3722,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "own",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "own",
      "why": null,
@@ -3689,7 +3739,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -3729,7 +3779,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -3739,7 +3789,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -4657,6 +4707,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "ecosystem",
      "why": null,
@@ -4664,7 +4724,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -4704,7 +4764,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -4714,7 +4774,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -5152,6 +5212,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "ecosystem",
      "why": null,
@@ -5159,7 +5229,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -5199,7 +5269,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -5209,7 +5279,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -5340,6 +5410,16 @@
      "work": "reference",
      "status": "active",
      "modified": "2026-12-27T13:12:32Z"
+    },
+    {
+     "card": "L-00609",
+     "role": "assigned",
+     "why": "štítek laborator",
+     "kind": "jiny",
+     "category": "ostatni",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00016",
@@ -5727,6 +5807,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "ecosystem",
      "why": null,
@@ -5734,7 +5824,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -5774,7 +5864,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -5784,7 +5874,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -6662,6 +6752,16 @@
      "modified": "2026-10-23T17:17:01Z"
     },
     {
+     "card": "L-00646",
+     "role": "ecosystem",
+     "why": null,
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "draft",
+     "modified": "2026-12-27T14:54:05Z"
+    },
+    {
      "card": "L-00036",
      "role": "ecosystem",
      "why": null,
@@ -6669,7 +6769,7 @@
      "category": "registry",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:32Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00427",
@@ -6709,7 +6809,7 @@
      "category": "pokyny",
      "work": "reference",
      "status": "active",
-     "modified": "2026-12-27T13:12:10Z"
+     "modified": "2026-12-27T14:54:32Z"
     },
     {
      "card": "L-00048",
@@ -6719,7 +6819,7 @@
      "category": "stav",
      "work": "pracovni",
      "status": "active",
-     "modified": "2026-12-27T13:14:10Z"
+     "modified": "2026-12-27T14:54:45Z"
     },
     {
      "card": "L-00049",
@@ -6882,6 +6982,16 @@
      "modified": "2026-12-24T16:59:55Z"
     },
     {
+     "card": "L-00643",
+     "role": "assigned",
+     "why": "štítek thinkcentre",
+     "kind": "postup",
+     "category": "pokyny",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-27T13:20:31Z"
+    },
+    {
      "card": "L-00501",
      "role": "assigned",
      "why": "štítek thinkcentre",
@@ -6926,6 +7036,16 @@
   {
    "project": "forum",
    "documents": [
+    {
+     "card": "L-00645",
+     "role": "own",
+     "why": null,
+     "kind": "jiny",
+     "category": "ostatni",
+     "work": "reference",
+     "status": "active",
+     "modified": "2026-12-27T14:04:34Z"
+    },
     {
      "card": "L-00612",
      "role": "own",
