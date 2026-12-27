@@ -17,6 +17,8 @@ test("server plátna servíruje web, sdílené jadro.mjs, všechny 3 ukázky i v
     // 1. Statické soubory včetně sdíleného jádra
     for (const [cesta, cekane] of [
       ["/", "graph-canvas"],
+      ["/", "edge-min-dist"],
+      ["/", "edge-max-dist"],
       ["/style.css", "--accent"],
       ["/app.js", "vytvorStav"],
       ["/jadro.mjs", "export function vytvorStav"],
@@ -25,6 +27,12 @@ test("server plátna servíruje web, sdílené jadro.mjs, všechny 3 ukázky i v
       assert.equal(r.status, 200, `GET ${cesta} musí vrátit 200`);
       const text = await r.text();
       assert.ok(text.includes(cekane), `${cesta} má obsahovat ${cekane}`);
+      if (cesta === "/" && cekane === "graph-canvas") {
+        assert.ok(
+          text.indexOf('id="status-banner"') < text.indexOf("<aside"),
+          "status-banner má být mimo sbalitelný sidebar (viditelný na mobilu)",
+        );
+      }
     }
 
     // 2. Katalog a jednotlivé ukázky

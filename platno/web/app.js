@@ -472,6 +472,8 @@ function obnovInspektor() {
     $("val-e-repel").textContent = Number(f.repel ?? 0).toFixed(2);
     $("edge-ideal").value = f.ideal_distance ?? "";
     $("edge-stiff").value = f.stiffness ?? 0;
+    $("edge-min-dist").value = f.min_distance ?? "";
+    $("edge-max-dist").value = f.max_distance ?? "";
     $("edge-asym").checked = Boolean(f.asymmetric);
     $("edge-data").textContent = hrana.data ? JSON.stringify(hrana.data, null, 2) : "(bez dat)";
   }
@@ -495,7 +497,7 @@ function obnovSelectyProNovouHranu() {
   }
 }
 
-function nactiGraf(graf) {
+function nactiGraf(graf, { vycentrovat = true } = {}) {
   aktualniGraf = graf;
   stav = vytvorStav(graf);
   vybranyUzelId = null;
@@ -504,7 +506,7 @@ function nactiGraf(graf) {
   obnovOvladaceFyziky();
   obnovInspektor();
   upravVelikostCanvasu();
-  vycentrujPohled();
+  if (vycentrovat) vycentrujPohled();
   vykresli();
 }
 
@@ -694,19 +696,32 @@ $("select-preset").addEventListener("change", (e) => {
   if (!stav || !e.target.value) return;
   aplikujPredvolbu(stav, e.target.value);
   obnovOvladaceFyziky();
+  ulozKoncept();
   vykresli();
 });
 
 $("select-mode").addEventListener("change", (e) => {
   if (!stav) return;
+  const cilovyRezim = e.target.value;
+  const predchoziRezim = stav.layout.mode;
+  const novaFyzika = { ...stav.physics };
+  // Při přepnutí mezi silovým a volným režimem necháme jádro dosadit výchozí gravitaci a tlumení pro daný režim
+  if (
+    (cilovyRezim === "free" && predchoziRezim !== "free") ||
+    (cilovyRezim === "force" && predchoziRezim === "free")
+  ) {
+    delete novaFyzika.gravity;
+    delete novaFyzika.damping;
+  }
   zmenRozlozeni(stav, {
     ...stav.layout,
-    mode: e.target.value,
+    mode: cilovyRezim,
     bounds: { ...stav.bounds },
-    physics: { ...stav.physics },
+    physics: novaFyzika,
   });
   $("select-preset").value = "";
   obnovOvladaceFyziky();
+  ulozKoncept();
   vykresli();
 });
 
@@ -732,6 +747,7 @@ $("btn-step").addEventListener("click", () => {
 $("btn-settle").addEventListener("click", () => {
   if (!stav) return;
   const res = usad(stav, { maxSteps: 600 });
+  ulozKoncept();
   vykresli();
   ukazZpravu(res.settled ? `Usazeno v rovnováze za ${res.steps} kroků.` : `Po ${res.steps} krocích stále v pohybu (energie ${res.energy.toFixed(3)}).`);
 });
@@ -741,6 +757,7 @@ $("btn-shuffle").addEventListener("click", () => {
   const novySeed = (stav.physics.seed || 1) + 1;
   rozptylNahodne(stav, novySeed);
   $("in-seed").value = novySeed;
+  ulozKoncept();
   vykresli();
 });
 
@@ -841,7 +858,8 @@ $("btn-del-node").addEventListener("click", () => {
   const g = exportujGraf(stav, aktualniGraf ?? {});
   g.nodes = g.nodes.filter((n) => n.id !== vybranyUzelId);
   g.edges = g.edges.filter((e) => e.from !== vybranyUzelId && e.to !== vybranyUzelId);
-  nactiGraf(g);
+  nactiGraf(g, { vycentrovat: false });
+  ulozKoncept();
 });
 
 // Editor hrany
@@ -857,9 +875,21 @@ function aktualizujVybranouHranu() {
   const idealRaw = $("edge-ideal").value;
   const ideal = idealRaw !== "" && Number(idealRaw) > 0 ? Number(idealRaw) : null;
   const stiffness = Number($("edge-stiff").value) || 0;
+  const minRaw = $("edge-min-dist").value;
+  const minDistance = minRaw !== "" && Number(minRaw) >= 0 ? Number(minRaw) : null;
+  const maxRaw = $("edge-max-dist").value;
+  const maxDistance = maxRaw !== "" && Number(maxRaw) > 0 ? Number(maxRaw) : null;
   const asymmetric = $("edge-asym").checked;
   e.hasCustomForces = true;
-  e.forces = { attract, repel, ideal_distance: ideal, stiffness, asymmetric };
+  e.forces = {
+    attract,
+    repel,
+    ideal_distance: ideal,
+    stiffness,
+    min_distance: minDistance,
+    max_distance: maxDistance,
+    asymmetric,
+  };
   $("val-e-attract").textContent = attract.toFixed(2);
   $("val-e-repel").textContent = repel.toFixed(2);
   stav.settled = false;
@@ -867,7 +897,7 @@ function aktualizujVybranouHranu() {
   vykresli();
 }
 
-for (const id of ["edge-label", "edge-kind", "edge-line", "edge-color", "edge-directed", "edge-attract", "edge-repel", "edge-ideal", "edge-stiff", "edge-asym"]) {
+for (const id of ["edge-label", "edge-kind", "edge-line", "edge-color", "edge-directed", "edge-attract", "edge-repel", "edge-ideal", "edge-stiff", "edge-min-dist", "edge-max-dist", "edge-asym"]) {
   $(id).addEventListener("input", aktualizujVybranouHranu);
   $(id).addEventListener("change", aktualizujVybranouHranu);
 }
@@ -876,7 +906,8 @@ $("btn-del-edge").addEventListener("click", () => {
   if (!stav || !vybranaHranaId) return;
   const g = exportujGraf(stav, aktualniGraf ?? {});
   g.edges = g.edges.filter((e) => e.id !== vybranaHranaId);
-  nactiGraf(g);
+  nactiGraf(g, { vycentrovat: false });
+  ulozKoncept();
 });
 
 // Přidávání uzlů a vztahů
@@ -898,7 +929,7 @@ $("btn-add-node").addEventListener("click", () => {
     charge: 1,
     style: { color: "#38bdf8", shape: "pill" },
   });
-  nactiGraf(g);
+  nactiGraf(g, { vycentrovat: false });
   vybranyUzelId = id;
   obnovInspektor();
   ulozKoncept();
@@ -949,7 +980,7 @@ $("btn-create-edge").addEventListener("click", () => {
   });
   $("add-edge-box").hidden = true;
   $("new-edge-label").value = "";
-  nactiGraf(g);
+  nactiGraf(g, { vycentrovat: false });
   vybranaHranaId = id;
   obnovInspektor();
   ulozKoncept();
@@ -995,6 +1026,7 @@ $("file-import").addEventListener("change", async (ev) => {
     return;
   }
   nactiGraf(JSON.parse(text));
+  ulozKoncept();
   ukazZpravu(`Načten ověřený graf z ${soubor.name}.`);
 });
 

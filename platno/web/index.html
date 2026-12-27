@@ -87,6 +87,7 @@
         <div class="hud-hint">
           Táhni uzel · dvojklik = zamknout/odemknout · táhni pozadí = posun · kolečko / dva prsty = zoom
         </div>
+        <div id="status-banner" class="status-banner" hidden></div>
       </section>
 
       <aside class="sidebar" id="sidebar">
@@ -244,14 +245,16 @@
             <label><span>Ideální vzdálenost</span><input type="number" id="edge-ideal" min="0" step="10" placeholder="vypnuto" /></label>
             <label><span>Tuhost pružiny</span><input type="number" id="edge-stiff" min="0" max="2" step="0.05" /></label>
           </div>
+          <div class="grid-2">
+            <label><span>Min. dosah</span><input type="number" id="edge-min-dist" min="0" step="10" placeholder="bez meze" /></label>
+            <label><span>Max. dosah</span><input type="number" id="edge-max-dist" min="1" step="10" placeholder="bez meze" /></label>
+          </div>
           <label class="checkbox-box">
             <input type="checkbox" id="edge-asym" />
             <span>Asymetrická (působí jen na zdrojový uzel)</span>
           </label>
           <pre id="edge-data" class="json-view"></pre>
         </section>
-
-        <div id="status-banner" class="status-banner" hidden></div>
       </aside>
     </main>
 

@@ -401,11 +401,20 @@ button.danger {
 }
 
 .status-banner {
-  padding: 8px 10px;
-  border-radius: 6px;
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92%, 440px);
+  padding: 7px 12px;
+  border-radius: 8px;
   font-size: 12px;
-  background: #1e293b;
+  background: rgba(17, 24, 39, 0.94);
   border: 1px solid var(--accent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 25;
+  pointer-events: none;
+  text-align: center;
 }
 
 .status-banner.error {
@@ -416,6 +425,10 @@ button.danger {
 @media (max-width: 820px) {
   .tag, .hud-hint, #hud-title {
     display: none;
+  }
+
+  .status-banner {
+    top: 12px;
   }
 
   .sidebar {

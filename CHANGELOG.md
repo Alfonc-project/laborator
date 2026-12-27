@@ -4,7 +4,7 @@ schema_version: 1
 kind: changelog
 project: laborator
 version: null
-updated: 2026-12-26
+updated: 2026-12-27
 status: active
 superseded_by: null
 ustava: 0.7.0
@@ -25,6 +25,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 - L1 Krok A1 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát Ústavy `graph` v1 pro sdílené plátno volných a silových grafů — Laboratoř, `adel-4x`, Domov Admin) a testy `testy/graph.test.mjs`.
 
 ### Změněno
+- Webové plátno `platno/web/` (Antigravity, Gemini, vysoké úsilí, 2026-12-27): stavový banner přesunut jako plovoucí nad plátno (viditelný i při sbaleném panelu na mobilu), editor vztahů zachovává a zpřístupňuje `min_distance`/`max_distance`, ukládání konceptu do `localStorage` při všech úpravách, přidání/smazání uzlu či vztahu neresetuje kameru, přepnutí mezi režimy `force`/`free` dosazuje odpovídající výchozí gravitaci a tlumení.
 - Webové plátno `platno/web/` a ukázka `adel_vztahy.json` (Gemini, Antigravity, vysoké úsilí, 2026-12-26): doplněna směrovaná dodávka `flow/capacity` na dotaz `adel-4x` (`M-5cadeec6b9a4`), rychlá lišta vybraného prvku na mobilu (`📌 Zamknout`, `✎ Upravit`), `localStorage` auto-save s tlačítkem `↺ Obnovit`; srovnány `README.md` a `docs/LABORATOR_NAVRH.md` §5.
 - Mobilní zobrazení plátna `platno/web/` (Gemini, Antigravity, vysoké úsilí, 2026-12-26): na úzkém displeji začínají panel i rozbalovací lišta sbalené, přidáno `✕ Zavřít`, plovoucí tlačítka (`▶/⏸`, `+`, `−`, `◎`), dvouprstý pinch-to-zoom a oprava CSS `[hidden]` a přetékání polí.
 - `CLAUDE.md` 0.2.0 a `docs/PROFIL.md` (Gemini, Antigravity, vysoké úsilí, 2026-12-26): přechod z L0 do L1, doplněna role aktivní pomoci projektům a aktuální stav ThinkCentra.
