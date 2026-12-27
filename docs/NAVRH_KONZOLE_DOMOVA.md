@@ -3,11 +3,11 @@ type: document
 schema_version: 1
 kind: navrh
 project: laborator
-version: 0.1.0
+version: 0.1.1
 updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 tags: [konzole, domov, tmux, ssh, agenti, laborator]
 ---
 
@@ -105,4 +105,30 @@ tags: [konzole, domov, tmux, ssh, agenti, laborator]
 ## 5. Co bylo a nebylo ověřeno
 
 - **Ověřeno:** čtení aktuálního kódu Domova (`745276d`), živé chování `agy` v `tmux` (`=laborator-agy:`, zachycení třetí vodorovné čáry s daemonem a promptu `>`), lokální časy a velikosti `display-message` a `capture-pane` na `laborator-agy`.
-- **Neověřeno:** měření na telefonu s Androidem (výkon `RemoteHelper` / `NativeText` v ostré appce), chování `psmux` na Windows a chování na Dellu (Dell jsme podle pokynu nezatěžovali).
+- **Neověřeno:** měření přímo na Android telefonu, chování `psmux` na Windows a chování na Dellu (Dell jsme podle pokynu nezatěžovali).
+
+---
+
+## 6. Výběr (tři změny, které má Domov udělat první)
+
+*Doplněno k zadání `M-30ffa56a6e15` po přečtení `oko/docs/NAVRH_KONZOLE.md` (0.1.1) a `adel-4x/docs/NAVRH_KONZOLE.md` (0.1.1); kontrola Domova na NAS `66f5b226` (oprava odesílání do správné záložky `9338e279` už je hotová, znovu ji nenavrhujeme).*
+
+1. **Jednotné rozpoznání vstupního pole pro všechny tři agenty (`claude`, `codex`, `agy`) v `inputBox()` i `tmux.py` (`type_message`)**
+   - **Proč první:** Dnes je nehybný spodek u `agy` rozbitý třetí čárou běžícího daemona, `type_message()` kvůli `❯` úplně odmítá `agy` i `codex`, a jak ukázal Codex, samotný znak `›` u něj svítí i při práci. Bez této opravy nefunguje spolehlivě ani konzole, ani chat pro dva ze tří agentů.
+   - **Jak poznat, že pomohla:** Unit testy `inputBox`/`cutAtInputBox` projdou na reálných snímcích všech tří agentů (včetně třetí čáry daemona u `agy`) a testy `type_message()` projdou do volného pole každého agenta, zatímco vždy odmítnou běžící shell, pracující session i otevřený dialog.
+
+2. **Při obnově a odesílání hlídat totožnost relace i panelu (`pane_id`) + zrušit `copyMode` i v `sendText()`**
+   - **Proč druhá:** Jde o bezpečnost vstupu. Codex v izolovaném tmuxu 3.4 odhalil, že i uvnitř stejné relace `$0` se cíl `=session:` po otevření dalšího okna přesměruje z `%0` na `%1`, a po pádu spojení mezi vložením a Enterem (150 ms) hrozí zápis do cizího kanálu. Současně tlačítka `ControlSets` (`sendText`) dnes neruší `copyMode`.
+   - **Jak poznat, že pomohla:** Test výměny kanálu v okně 150 ms (0 bajtů do nového kanálu, zachovaný koncept), test přepnutí tmux okna (zápis cílí na konkrétní `pane_id`, nikam jinam nedojde) a test `sendText()` při aktivním `copyMode`.
+
+3. **Opravit O(N²) kopírování v `RemoteHelper._data()` (`console_ssh.dart`) a přidat lehkou telemetrii do konzole**
+   - **Proč třetí:** Malý zásah v jedné metodě odstraní desítky MB zbytečných alokací na UI vláknu při stahování 6 000 řádků historie, a jednoduché měření v appce (šifra, RTT pingu, čas a bajty stažení historie) dodá tvrdou kotvu na reálném telefonu před dalšími úpravami historie.
+   - **Jak poznat, že pomohla:** Unit test `RemoteHelper` včetně rozdělení značky `\x1e<id>\x1e` přes dva pakety projde shodným výstupem, a měření na telefonu ukáže nižší čas i alokace pro 6 000 řádků.
+
+**S čím v cizích návrzích nesouhlasím / výhrady:**
+- **OKO:** Z měření na ThinkCentru nejde uzavřít, že „psaní na telefonu už nejde zrychlit“ — OKO měřilo jen síť/SSH, nikoli cestu od dotyku v UI a vykreslení na slabším telefonu (shoda s Codexem).
+- **Codex:** Náhodný identifikátor v názvu tmux session bych nepřidávala (rozbil by přehlednost i mapování `<projekt>-<agent>`); pro rozlišení nové relace a panelu stačí `#{session_id}` + `#{pane_id}` + `#{pane_pid}` (příp. tmux volba `@domov_id`). Naopak přijímám Codexovu výhradu k mému dřívějšímu nápadu stránkovat historii podle `#{history_size}` — při souběžném výpisu se indexy posouvají, takže nejdřív opravit `RemoteHelper._data()` a ověřit kotvení řádků.
+
+**Co všem třem uniklo (krátký doplněk):**
+- Souběžný pohled na tutéž tmux session ze dvou zařízení najednou (mobil + PC/tablet) bez `window-size latest` nebo read-only náhledu způsobuje přeměřování PTY na užší šířku a zdvojování řádků v historii.
+
