@@ -19,6 +19,54 @@ let stav = null;
 let bezi = true;
 let vybranyUzelId = null;
 let vybranaHranaId = null;
+let hledanyText = "";
+
+function normalizuj(s) {
+  return String(s ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "");
+}
+
+function spocitejZvyrazneni() {
+  const dotaz = normalizuj(hledanyText.trim());
+  if (dotaz) {
+    const uzly = new Set();
+    const hrany = new Set();
+    for (const n of stav.nodes) {
+      const hay = normalizuj(`${n.label} ${n.id} ${n.kind} ${n.group ?? ""}`);
+      if (hay.includes(dotaz)) uzly.add(n.id);
+    }
+    for (const e of stav.edges) {
+      const hay = normalizuj(`${e.label ?? ""} ${e.kind} ${e.id}`);
+      if (hay.includes(dotaz) || (uzly.has(e.from) && uzly.has(e.to))) {
+        hrany.add(e.id);
+        uzly.add(e.from);
+        uzly.add(e.to);
+      }
+    }
+    return { aktivni: true, rezim: "hledani", uzly, hrany };
+  }
+  if (vybranyUzelId) {
+    const uzly = new Set([vybranyUzelId]);
+    const hrany = new Set();
+    for (const e of stav.edges) {
+      if (e.from === vybranyUzelId || e.to === vybranyUzelId) {
+        hrany.add(e.id);
+        uzly.add(e.from);
+        uzly.add(e.to);
+      }
+    }
+    return { aktivni: true, rezim: "uzel", uzly, hrany };
+  }
+  if (vybranaHranaId) {
+    const e = stav.edges.find((x) => x.id === vybranaHranaId);
+    if (e) {
+      return { aktivni: true, rezim: "hrana", uzly: new Set([e.from, e.to]), hrany: new Set([e.id]) };
+    }
+  }
+  return { aktivni: false, rezim: null, uzly: null, hrany: null };
+}
 
 function klicUlozeni() {
   return aktualniKlic ? `laborator:platno:draft:${aktualniKlic}` : null;
@@ -233,6 +281,9 @@ function vykresli() {
     ctx.restore();
   }
 
+  // Zvýraznění sousedů vybraného prvku nebo výsledků hledání (vzor Domov GraphView)
+  const fokus = spocitejZvyrazneni();
+
   // Hrany
   const krivosti = spocitejKrivostiHran(stav.edges);
   for (const e of stav.edges) {
@@ -241,12 +292,14 @@ function vykresli() {
     if (!a || !b) continue;
 
     const jeVybrana = e.id === vybranaHranaId;
+    const jeAktivni = !fokus.aktivni || fokus.hrany.has(e.id);
     const krivost = krivosti.get(e.id) ?? 0;
     const { cx, cy } = bodyKrivkyHrany(a, b, krivost);
     const barva = e.style?.color ?? "#64748b";
-    const sirka = (e.style?.width ?? 1.8) + (jeVybrana ? 1.8 : 0);
+    const sirka = (e.style?.width ?? 1.8) + (jeVybrana ? 1.8 : fokus.aktivni && jeAktivni ? 0.6 : 0);
 
     ctx.save();
+    if (!jeAktivni) ctx.globalAlpha = 0.14;
     ctx.strokeStyle = jeVybrana ? "#38bdf8" : barva;
     ctx.lineWidth = sirka;
     if (e.style?.line === "dashed") ctx.setLineDash([7, 5]);
@@ -275,8 +328,8 @@ function vykresli() {
       ctx.fill();
     }
 
-    // Popisek hrany ve středu křivky
-    if (e.label) {
+    // Popisek hrany ve středu křivky (při fokusu skryjeme neaktivní popisky, ať nezaclánějí)
+    if (e.label && jeAktivni) {
       const lx = 0.25 * a.x + 0.5 * cx + 0.25 * b.x;
       const ly = 0.25 * a.y + 0.5 * cy + 0.25 * b.y;
       ctx.setLineDash([]);
@@ -295,8 +348,11 @@ function vykresli() {
   // Uzly
   for (const n of stav.nodes) {
     const jeVybrany = n.id === vybranyUzelId;
+    const jeAktivni = !fokus.aktivni || fokus.uzly.has(n.id);
     const barva = n.style?.color ?? "#3b82f6";
     ctx.save();
+    const zakladAlpha = jeAktivni ? 1 : 0.22;
+    ctx.globalAlpha = zakladAlpha;
     nakresliTvarUzlu(n);
     ctx.fillStyle = "#111827";
     ctx.fill();
@@ -304,10 +360,10 @@ function vykresli() {
     ctx.strokeStyle = jeVybrany ? "#f8fafc" : barva;
     ctx.stroke();
 
-    ctx.globalAlpha = 0.22;
+    ctx.globalAlpha = zakladAlpha * 0.22;
     ctx.fillStyle = barva;
     ctx.fill();
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = zakladAlpha;
 
     ctx.font = "600 12px system-ui, sans-serif";
     ctx.fillStyle = "#f1f5f9";
@@ -341,8 +397,10 @@ function vykresli() {
           : bezi
             ? "běží"
             : "pauza";
+  const hledaniInfo =
+    fokus.rezim === "hledani" ? ` · nalezeno ${fokus.uzly.size} uzlů` : "";
   $("hud-stats").textContent =
-    `${stav.nodes.length} uzlů · ${stav.edges.length} vztahů · krok ${stav.stepCount} · ${stavText}`;
+    `${stav.nodes.length} uzlů · ${stav.edges.length} vztahů · krok ${stav.stepCount} · ${stavText}${hledaniInfo}`;
 }
 
 function najdiUzel(wx, wy) {
@@ -502,6 +560,10 @@ function nactiGraf(graf, { vycentrovat = true } = {}) {
   stav = vytvorStav(graf);
   vybranyUzelId = null;
   vybranaHranaId = null;
+  const celkemVazeb = graf.meta?.total_source_relations;
+  if (typeof celkemVazeb === "number") {
+    $("lbl-eko-all").textContent = `Všech ${celkemVazeb} vazeb`;
+  }
   obnovPredvolby();
   obnovOvladaceFyziky();
   obnovInspektor();
@@ -691,6 +753,29 @@ canvas.addEventListener("wheel", (ev) => {
 
 $("select-example").addEventListener("change", (e) => nactiUkazkuPodleKlice(e.target.value));
 $("chk-eko-all").addEventListener("change", () => nactiUkazkuPodleKlice($("select-example").value));
+
+$("in-search").addEventListener("input", (e) => {
+  hledanyText = e.target.value;
+  vykresli();
+});
+
+$("in-search").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || !stav) return;
+  const fokus = spocitejZvyrazneni();
+  if (!fokus.aktivni || !fokus.uzly?.size) return;
+  const prvniId = [...fokus.uzly][0];
+  const uzel = stav.nodes.find((n) => n.id === prvniId);
+  if (!uzel) return;
+  const rect = canvas.getBoundingClientRect();
+  kamera.x = rect.width / 2 - uzel.x * kamera.zoom;
+  kamera.y = rect.height / 2 - uzel.y * kamera.zoom;
+  if (fokus.uzly.size === 1) {
+    vybranyUzelId = uzel.id;
+    vybranaHranaId = null;
+    obnovInspektor();
+  }
+  vykresli();
+});
 
 $("select-preset").addEventListener("change", (e) => {
   if (!stav || !e.target.value) return;

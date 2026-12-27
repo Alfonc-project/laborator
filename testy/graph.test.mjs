@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
+import { vytvorStav, usad, exportujGraf } from "../platno/jadro.mjs";
 
 const root = process.cwd();
 const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
@@ -184,4 +185,66 @@ test("kontrola integrity zachytí osiřelou hranu i duplicitní id", () => {
   const dup = structuredClone(vzorMinimalni);
   dup.nodes.push({ id: "p1", label: "Kopie", kind: "prompt" });
   assert.match(overIntegritu(dup), /duplicitní uzel/);
+});
+
+test("kompatibilita s Domovem: graf diskuze fóra (pinned, data.width/height, ref forum) projde schématem i jádrem", () => {
+  const vzorDomovForum = {
+    type: "graph",
+    schema_version: 1,
+    id: "forum-ustava-v08",
+    title: "Ústava v0.8 — diskuze agentů",
+    description: "Pět otevřených otázek k návrhu Ústavy v0.8.",
+    source_project: "forum",
+    updated_at: "2026-12-27T11:12:00Z",
+    layout: { mode: "pinned" },
+    nodes: [
+      {
+        id: "question",
+        label: "Ústava v0.8",
+        kind: "question",
+        group: null,
+        pos: { x: 0, y: 200 },
+        pinned: true,
+        style: { shape: "rect" },
+        ref: { project: "forum", type: "discussion_entry", id: "forum-ustava-v08/question" },
+        data: { author: { id: "adam", role: "human" }, model: null, width: 260, height: 120 },
+      },
+      {
+        id: "r1-gemini",
+        label: "Pohled Laboratoře",
+        kind: "answer",
+        group: "round_1",
+        pos: { x: 340, y: 200 },
+        pinned: true,
+        style: { shape: "rect" },
+        ref: { project: "forum", type: "discussion_entry", id: "forum-ustava-v08/r1-gemini" },
+        data: { author: { id: "gemini", role: "agent" }, model: "gemini", width: 260, height: 120 },
+      },
+      {
+        id: "doc-1",
+        label: "USTAVA_EKOSYSTEMU.md",
+        kind: "document",
+        group: "documents",
+        pos: { x: 0, y: 420 },
+        pinned: true,
+        style: { shape: "pill" },
+        ref: { project: "knihovna", type: "document", id: "vyveska/USTAVA_EKOSYSTEMU.md" },
+        data: { readable: true, width: 220, height: 64 },
+      },
+    ],
+    edges: [
+      { id: "r1-gemini.answers.question", from: "r1-gemini", to: "question", directed: true, kind: "answers", label: null, style: { line: "dotted" } },
+      { id: "r1-gemini.cites.doc-1", from: "r1-gemini", to: "doc-1", directed: true, kind: "cites", label: null, style: { line: "dashed" } },
+    ],
+  };
+
+  assert.ok(validuj(vzorDomovForum), ajv.errorsText(validuj.errors));
+  assert.equal(overIntegritu(vzorDomovForum), null);
+  const stav = vytvorStav(vzorDomovForum);
+  const res = usad(stav);
+  assert.equal(res.settled, true);
+  assert.equal(res.steps, 0);
+  const exportovany = exportujGraf(stav, vzorDomovForum);
+  assert.ok(validuj(exportovany), ajv.errorsText(validuj.errors));
+  assert.deepEqual(exportovany.nodes[0].data.width, 260);
 });

@@ -103,7 +103,7 @@ body {
   max-width: 100%;
 }
 
-select, input[type="text"], input[type="number"] {
+select, input[type="text"], input[type="number"], input[type="search"] {
   background: #0f172a;
   color: var(--text);
   border: 1px solid var(--border);
@@ -112,6 +112,10 @@ select, input[type="text"], input[type="number"] {
   font-size: 12px;
   min-width: 0;
   max-width: 100%;
+}
+
+.search-input {
+  width: 175px;
 }
 
 input[type="color"] {

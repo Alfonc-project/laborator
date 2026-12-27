@@ -19,6 +19,8 @@ test("server plátna servíruje web, sdílené jadro.mjs, všechny 3 ukázky i v
       ["/", "graph-canvas"],
       ["/", "edge-min-dist"],
       ["/", "edge-max-dist"],
+      ["/", "in-search"],
+      ["/", "lbl-eko-all"],
       ["/style.css", "--accent"],
       ["/app.js", "vytvorStav"],
       ["/jadro.mjs", "export function vytvorStav"],
