@@ -18,6 +18,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- Zkušební nasazení chatu v Domov Admin pro Antigravity (`M-936890b39cc4`, schválil Adam, Antigravity, Gemini, vysoké úsilí, 2026-12-27): stažena vývěska Knihovny `3e780e5` (100 souborů ověřeno proti `MANIFEST.json`), spuštěn `nainstaluj-chat.mjs --agent agy` a přidán `.agents/hooks.json` (připraveno na restart session a zkoušku 7 bodů z `docs/ekosystem/CHAT_V_PROJEKTU.md`).
 - L2 Kroky B1–B4 — Offline spouštěč prompt-grafu + znalosti za 0 Kč (Antigravity, Gemini, vysoké úsilí, 2026-12-27):
   - `engine/bezec.mjs` + `testy/bezec.test.mjs`: offline DAG spouštěč nad `graph` v1 (paralelní `prompt` větve, `deterministic`, `join`, obnovitelná lidská brána `human_gate`, `output`, trajektorie).
   - `engine/poskytovatele.mjs` + `testy/poskytovatele.test.mjs`: šev poskytovatelů s deterministickým offline fake poskytovatelem, nahráváním/přehráváním, tvrdým stropem volání/tokenů (`obalStropem`) a kanonickými záznamy `llm_usage` v2 ověřenými proti schématu ekosystému.

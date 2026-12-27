@@ -1,0 +1,30 @@
+{
+  "domov-chat": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ../docs/ekosystem/nastroje/domov-chat.mjs hook --agent agy",
+        "timeout": 15
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../docs/ekosystem/nastroje/domov-chat.mjs hook --agent agy",
+        "timeout": 15
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../docs/ekosystem/nastroje/domov-chat.mjs hook --agent agy",
+            "timeout": 75
+          }
+        ]
+      }
+    ]
+  }
+}

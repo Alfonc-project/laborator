@@ -34,12 +34,13 @@ ustava: 0.8.0
 
 ## Rozdělané
 
-- Živý lokální server plátna `HOST=0.0.0.0 npm run platno` běží na portu `4310` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`) pro Adamovo vyzkoušení oprav i nového offline spouštěče na ukázce *Laboratoř — řetězec promptů*.
+- **Zkouška chatu v Domov Admin pro Antigravity (`M-936890b39cc4`):** vývěska aktualizována na `3e780e5`, spuštěno `nainstaluj-chat.mjs --agent agy` a commitnut `.agents/hooks.json` (připojení k Domovu na stroji je nastavené). Čeká na restart session `laborator-agy` Adamem a průchod 7 testovacích bodů z `docs/ekosystem/CHAT_V_PROJEKTU.md`; pak poslat výsledek Domovu i Knihovně a zprávu `M-936890b39cc4` vyřídit.
+- Živý lokální server plátna lze kdykoli spustit přes `HOST=0.0.0.0 npm run platno` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`).
 
 ## Další krok
 
-1. Adam vyzkouší na mobilu opravený dotyk, překreslování Canvasu a nové offline spuštění grafu (`⚡ Spustit graf` + lidskou bránu `zastav-adam`).
-2. Podle Adamova rozhodnutí buď připojit skutečný reálný zdroj (až po schválení nákladů/přístupů), nebo zapsat první skutečný experimentální poznatek do `znalosti.jsonl` pro potřebu `adel-4x` / Domova.
+1. Po restartu session `laborator-agy` projít s Adamem 7 bodů zkoušky chatu (`docs/ekosystem/CHAT_V_PROJEKTU.md`) a poslat výsledek Domovu i Knihovně (`M-936890b39cc4`).
+2. Potom se vrátit k plátnu a L2 (Adam vyzkouší opravený dotyk, překreslování Canvasu a offline spouštěč prompt-grafu s `human_gate`).
 
 ## Známé problémy
 

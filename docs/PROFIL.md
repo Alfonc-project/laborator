@@ -44,7 +44,7 @@ Platí v0.8 (hranice pro agenty §6.2; projekt bez služby nepotřebuje deskript
 
 - **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json` — už převzatý i Domovem pro diskuze fóra, připravený k posouzení do Ústavy dle §11), čisté deterministické fyzikální jádro `platno/jadro.mjs`, lokální webové plátno `npm run platno` (pro Laboratoř, `adel-4x` i Domov Admin; návrh `docs/PLATNO_GRAFU_NAVRH.md`), offline spouštěč prompt-grafů `engine/` (DAG, `human_gate`, replay, strop, kanonické `llm_usage` v2) a append-only nástroj `znalosti/znalosti.mjs` (`lab_finding` v1).
 - **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
-- **Převzal:** šablony (`AGENTS.md`), vývěsku (`43d2ae1`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-27); vzor ztlumení nesousedících uzlů a hran při výběru převzat z Domov `GraphView` (`app/packages/vzhled/lib/src/graph_view.dart`, 2026-12-27).
+- **Převzal:** šablony (`AGENTS.md`), vývěsku (`3e780e5`), strážce záloh, zprávy, čerstvost kopie, chat pro `agy` (`.agents/hooks.json`, zkouška) a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-27); vzor ztlumení nesousedících uzlů a hran při výběru převzat z Domov `GraphView` (`app/packages/vzhled/lib/src/graph_view.dart`, 2026-12-27).
 
 ## Pro Knihovnu
 
