@@ -14,6 +14,10 @@ const skript = relative(koren, join(tady, "zpravy.mjs")).replaceAll("\\", "/");
 if (skript.startsWith("..")) { console.error("Spusť z kořene repa projektu."); process.exit(1); }
 // Od kořene projektu: session může být zrovna v podsložce a relativní cesta by skript nenašla (V0022).
 const odKorene = (cesta, arg) => `node "\${CLAUDE_PROJECT_DIR}/${cesta}" ${arg}`;
+// Agent mimo Claude Code předá své --id, aby se kontrola na konci nehlásila jako session Claude Code.
+const kdeId = process.argv.indexOf("--id");
+const idAgenta = kdeId > 0 && process.argv[kdeId + 1] ? ["--id", process.argv[kdeId + 1]] : [];
+
 const prikaz = odKorene(skript, "start");
 let opraveno = 0;
 // Najde hook skriptu (i ve starém tvaru s relativní cestou) a srovná mu příkaz. Vrátí, jestli už byl.
@@ -53,7 +57,7 @@ mkdirSync(dirname(skill), { recursive: true });
 writeFileSync(skill, readFileSync(join(tady, "zpravy-skill.md"), "utf8").replaceAll("{{ZPRAVY}}", skript));
 
 // 3) Ověření: hook jde spustit a skript odpoví; hook za běhu přijme vstup a doběhne bez chyby.
-const vystup = execFileSync("node", [skript, "start", "--nech"], { cwd: koren, encoding: "utf8" }).split("\n")[0];
+const vystup = execFileSync("node", [skript, "start", "--nech", ...idAgenta], { cwd: koren, encoding: "utf8" }).split("\n")[0];
 execFileSync("node", [skript, "hook"], { cwd: koren, input: JSON.stringify({ hook_event_name: "PreToolUse" }), encoding: "utf8" });
 const kopie = execFileSync("node", [join(tady, "cerstvost.mjs"), "--jen"], { cwd: koren, encoding: "utf8" }).trim();
 console.log(`Hook SessionStart ${uz ? "už byl" : "přidán"}: ${prikaz}\n`

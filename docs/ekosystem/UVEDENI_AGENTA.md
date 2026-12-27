@@ -3,7 +3,7 @@ type: document
 schema_version: 1
 kind: postup
 project: knihovna
-version: 0.1.0
+version: 0.1.1
 updated: 2026-12-26
 status: active
 superseded_by: null
@@ -22,6 +22,10 @@ ve které běžíš. Rozhoduje Adam, mluví česky. Udělej kroky popořadě a n
 1. `git status -sb` a `git fetch --all`. Rozdělané cizí soubory nebo rozejitá větev: zastav se a řekni to Adamovi.
 2. Stáhni vývěsku. `<repo>` je v Linuxu na ThinkCentru `/mnt/nas/zalohy/git/knihovna.git`, na minipc `X:/zalohy/git/knihovna.git`:
    `bash docs/ekosystem/nastroje/stahni-vyvesku.sh <repo> docs/ekosystem`
+   Když skončí na „dubious ownership“ nebo „unadvertised object“, má projekt starší skript: spusť novější z kopie Knihovny vedle projektu
+   (`../knihovna/vyveska/nastroje/stahni-vyvesku.sh`, stejné parametry). Nastavení gitu kvůli tomu neměň.
+3. Od téhle chvíle platí strážce: před každým příkazem, který není jen čtení, `node docs/ekosystem/nastroje/strazce-zaloh.mjs over "<příkaz>"`.
+   Codex v sandboxu bude na síť (fetch, NAS, zprávy, nástěnka) potřebovat Adamovo povolení, řekni si o něj rovnou.
 
 ## 2. Přečti celé, ne jen nadpisy
 
@@ -36,7 +40,7 @@ Id: `<projekt>-<agent>-<stroj>`, např. `adel-4x-codex-thinkcentre`. Potom podle
 
 - `AGENTS.md` podle šablony; vlastní věci starého souboru patří do §5. Gemini navíc `GEMINI.md` s jednou větou „Pokyny jsou v `AGENTS.md`, přečti ho celý
   a řiď se jím.“
-- Vyhlášky: udělej, co projektu ukládají, a potvrď je v hlavičce `docs/PROFIL.md`. Co udělat nejde, nech nepotvrzené a řekni proč.
+- Vyhlášky: udělej, co projektu ukládají (`nainstaluj-zpravy.mjs` spouštěj se svým `--id`), a potvrď je v hlavičce `docs/PROFIL.md`. Co udělat nejde, nech nepotvrzené a řekni proč.
 - Deník, stav, changelog (kdo práci dělal: agent, model, úsilí). Commit a push na všechny remoty, které existují.
 
 ## 5. Řekni Adamovi, nejvýš na jednu obrazovku
@@ -54,6 +58,9 @@ Id: `<projekt>-<agent>-<stroj>`, např. `adel-4x-codex-thinkcentre`. Potom podle
 ptát. Krátce a konkrétně, podle toho se pravidla upraví.
 
 ## Changelog
+
+### 0.1.1 — 2026-12-26
+- Podle prvních dvou uvedení: starší stahovací skript, strážce hned po stažení, povolení sítě pro Codex, `--id` při instalaci zpráv.
 
 ### 0.1.0 — 2026-12-26
 - První verze, pro Codex v adel-4x a Gemini v Laboratoři.

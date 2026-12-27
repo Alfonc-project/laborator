@@ -4,7 +4,7 @@ schema_version: 1
 kind: profil
 project: laborator
 version: null
-updated: 2026-12-26
+updated: 2026-12-27
 status: active
 superseded_by: null
 ustava: 0.7.0
@@ -44,7 +44,7 @@ Zatím nic (není kód). Platí v0.7; vyhlášky V0010 a V0011 (deskriptor v3, `
 
 - **Nabízí:** kandidátský tvar `graph` v1 (`schema/graph.v1.schema.json`), čisté deterministické fyzikální jádro `platno/jadro.mjs` a lokální webové plátno `npm run platno` (pro Laboratoř, `adel-4x` i Domov Admin; návrh `docs/PLATNO_GRAFU_NAVRH.md`).
 - **Potřebuje:** stroj na hřiště (mini PC, Adam), předplatná agentů a kredit API (plán rozjezdu §5a); zadání od adel-4x.
-- **Převzal:** šablony (`AGENTS.md`), vývěsku (`5467046`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-26).
+- **Převzal:** šablony (`AGENTS.md`), vývěsku (`39baf2f`), strážce záloh, zprávy, čerstvost kopie a nástroj `prostor.mjs` od Knihovny (2026-12-19, aktualizováno 2026-12-27).
 
 ## Pro Knihovnu
 

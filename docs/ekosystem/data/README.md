@@ -34,7 +34,7 @@ Domova (zobrazení Knihovny), pak OKO a semínko (`ekosystem/SEMINKO_NAVRH.md`).
 ## Pravidla
 
 - **Jen ke čtení.** Konzument data nemění; chybu nebo potřebu hlásí Knihovně (profil „Pro Knihovnu", přímá zpráva).
-- **Nic soukromého:** v `kartoteka.json` jen dokumenty se soukromím `plne` (žádná Adel), nikde text dokumentů ani tajemství.
+- **Nic soukromého:** v `kartoteka.json` jen dokumenty se soukromím `plne` (od 2026-12-26 včetně Adel), nikde text dokumentů ani tajemství.
 - **Balík Čítárny je mimo vývěsku** (`kartoteka/vydej/`: `oddily.json` = obsah dokumentů, `vazby.json` = odkazy, `stitky.json` = slovník štítků, `druhy.json` = slovník druhů a kategorií v pořadí; stejný `INDEX.json` se
   `schema/`), ať si ho projekty se stažením vývěsky netahají. Bere ho Domov z repa Knihovny (`ekosystem/CITARNA_NAVRH.md`).
 - **Nová verze tvaru = nové schéma vedle starého** (`kartoteka.v1` zůstává ve `schema/`); konzument ověřuje podle `type` + `schema_version`.

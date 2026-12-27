@@ -6,13 +6,13 @@
  "items": [
   {
    "id": "L-00001",
-   "content_id": "D-334cc2de9d69",
+   "content_id": "D-6b3ae8f366a1",
    "project": "knihovna",
    "location": "knihovna:CLAUDE.md",
    "name": "CLAUDE.md",
    "ext": ".md",
-   "size": 23277,
-   "modified": "2026-12-26T15:35:15Z",
+   "size": 23718,
+   "modified": "2026-12-27T09:03:04Z",
    "origin": "zivy",
    "title": "CLAUDE.md — Knihovna",
    "kind": "pokyny",
@@ -49,22 +49,22 @@
    ],
    "tags_proposed": [],
    "summary": "Pokyny pro Claude Code v Knihovně: co Knihovna je, hierarchie pravdy, invarianty, struktura repa a plán etap K0–K5.",
-   "sha256": "334cc2de9d6990480e12320c6170e070790aded6582fa3d8cf4d1cd1b323c46a",
+   "sha256": "6b3ae8f366a1f494be03e79bcc7d63a6d05f4b98291e9534935a78fc1dead342",
    "notes": [],
    "sections": 10,
-   "links_out": 24,
+   "links_out": 26,
    "links_in": 24,
    "copies": []
   },
   {
    "id": "L-00002",
-   "content_id": "D-f669396fd702",
+   "content_id": "D-0356b745544e",
    "project": "knihovna",
    "location": "knihovna:docs/DENIK.md",
    "name": "DENIK.md",
    "ext": ".md",
-   "size": 118789,
-   "modified": "2026-12-26T15:39:36Z",
+   "size": 123013,
+   "modified": "2026-12-27T09:21:50Z",
    "origin": "zivy",
    "title": "Deník práce",
    "kind": "denik",
@@ -77,7 +77,7 @@
    "superseded_by_card": null,
    "note": null,
    "version": null,
-   "updated": "2026-12-26",
+   "updated": "2026-12-27",
    "tags": [
     "dokumentace",
     "pamet",
@@ -92,16 +92,56 @@
     "koordinace",
     "pamet",
     "rejstrik",
-    "uloziste",
-    "zalohy"
+    "synchronizace",
+    "uloziste"
    ],
    "tags_proposed": [],
    "summary": "Deník práce Knihovny po sessions: co se udělalo, rozhodlo, co je rozdělané a další krok.",
-   "sha256": "f669396fd702d53b3ad9793937e46c21894f411b25a030cc9c2051929dc1043a",
+   "sha256": "0356b745544e76b6342e0fe4b703d3bb2a4df7bdbd023fd74dda1b1289e82503",
    "notes": [],
-   "sections": 105,
-   "links_out": 54,
-   "links_in": 12,
+   "sections": 111,
+   "links_out": 58,
+   "links_in": 13,
+   "copies": []
+  },
+  {
+   "id": "L-00609",
+   "content_id": "D-0b59b81595fb",
+   "project": "knihovna",
+   "location": "knihovna:docs/PLAN.md",
+   "name": "PLAN.md",
+   "ext": ".md",
+   "size": 3291,
+   "modified": "2026-12-27T09:21:50Z",
+   "origin": "zivy",
+   "title": "Plán Knihovny",
+   "kind": "jiny",
+   "kind_from": "vychozi",
+   "category": "ostatni",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": "2026-12-27",
+   "tags": [
+    "agenti",
+    "synchronizace"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "agenti",
+    "synchronizace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "0b59b81595fb54bb483ab9db76791d7891994c1808ad51752e6863f2490e21c4",
+   "notes": [],
+   "sections": 6,
+   "links_out": 11,
+   "links_in": 7,
    "copies": []
   },
   {
@@ -300,7 +340,7 @@
    "notes": [],
    "sections": 25,
    "links_out": 14,
-   "links_in": 15,
+   "links_in": 14,
    "copies": []
   },
   {
@@ -589,13 +629,13 @@
   },
   {
    "id": "L-00013",
-   "content_id": "D-0683d289af84",
+   "content_id": "D-aa5da08b40c7",
    "project": "knihovna",
    "location": "knihovna:docs/STAV.md",
    "name": "STAV.md",
    "ext": ".md",
-   "size": 16325,
-   "modified": "2026-12-26T15:39:36Z",
+   "size": 1532,
+   "modified": "2026-12-27T09:02:35Z",
    "origin": "zivy",
    "title": "Stav projektu",
    "kind": "stav",
@@ -608,7 +648,7 @@
    "superseded_by_card": null,
    "note": null,
    "version": null,
-   "updated": "2026-12-26",
+   "updated": "2026-12-27",
    "tags": [
     "dokumentace",
     "planovani"
@@ -618,19 +658,16 @@
     "planovani"
    ],
    "tags_auto": [
-    "dokumentace",
-    "koordinace",
-    "laborator",
-    "pamet",
-    "synchronizace"
+    "synchronizace",
+    "zalohy"
    ],
    "tags_proposed": [],
    "summary": "Aktuální snímek stavu Knihovny: fáze, hotovo, rozdělané, další krok a známé problémy.",
-   "sha256": "0683d289af842b0af4f2ee8c88e02e44b2b9c500a669aa5fd340c9fce43d706b",
+   "sha256": "aa5da08b40c74daab2191eb58e8dec22313d7f07631c72e8f8d8aabfa77be607",
    "notes": [],
-   "sections": 8,
-   "links_out": 29,
-   "links_in": 17,
+   "sections": 6,
+   "links_out": 6,
+   "links_in": 18,
    "copies": []
   },
   {
@@ -772,6 +809,48 @@
    "copies": []
   },
   {
+   "id": "L-00606",
+   "content_id": "D-8505fffa1248",
+   "project": "knihovna",
+   "location": "knihovna:ekosystem/DENIKY_A_PLANY_NAVRH.md",
+   "name": "DENIKY_A_PLANY_NAVRH.md",
+   "ext": ".md",
+   "size": 6097,
+   "modified": "2026-12-27T09:03:04Z",
+   "origin": "zivy",
+   "title": "Deníky, plány a vývěska práce: jeden postup pro všechny agenty",
+   "kind": "navrh",
+   "kind_from": "header",
+   "category": "navrhy",
+   "work": "pracovni",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": "0.1.1",
+   "updated": "2026-12-27",
+   "tags": [
+    "agenti",
+    "pamet",
+    "synchronizace"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "agenti",
+    "pamet",
+    "synchronizace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "8505fffa124834c03557aa7f1f6312c4a47219fec0c536d9cf2af07ae57cde50",
+   "notes": [],
+   "sections": 14,
+   "links_out": 7,
+   "links_in": 3,
+   "copies": []
+  },
+  {
    "id": "L-00016",
    "content_id": "D-ede5e5b31900",
    "project": "knihovna",
@@ -822,6 +901,46 @@
    "copies": []
   },
   {
+   "id": "L-00611",
+   "content_id": "D-6524c5f5e7ec",
+   "project": "knihovna",
+   "location": "knihovna:ekosystem/FORUM_NAVRH.md",
+   "name": "FORUM_NAVRH.md",
+   "ext": ".md",
+   "size": 5983,
+   "modified": "2026-12-27T09:19:39Z",
+   "origin": "zivy",
+   "title": "Diskuzní fórum: Adam a všichni agenti nad ekosystémem",
+   "kind": "navrh",
+   "kind_from": "header",
+   "category": "navrhy",
+   "work": "pracovni",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": "0.1.0",
+   "updated": "2026-12-27",
+   "tags": [
+    "agenti",
+    "koordinace"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "agenti",
+    "koordinace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "6524c5f5e7eca0650d5632921b21cb7539488a3f190a5d5e584836eb82396413",
+   "notes": [],
+   "sections": 12,
+   "links_out": 5,
+   "links_in": 3,
+   "copies": []
+  },
+  {
    "id": "L-00434",
    "content_id": "D-855b1edfdba2",
    "project": "knihovna",
@@ -864,7 +983,7 @@
    "notes": [],
    "sections": 18,
    "links_out": 6,
-   "links_in": 4,
+   "links_in": 5,
    "copies": []
   },
   {
@@ -912,7 +1031,7 @@
    "notes": [],
    "sections": 13,
    "links_out": 39,
-   "links_in": 9,
+   "links_in": 8,
    "copies": []
   },
   {
@@ -960,7 +1079,7 @@
    "notes": [],
    "sections": 11,
    "links_out": 1,
-   "links_in": 9,
+   "links_in": 10,
    "copies": []
   },
   {
@@ -998,7 +1117,7 @@
    "notes": [],
    "sections": 1,
    "links_out": 0,
-   "links_in": 5,
+   "links_in": 4,
    "copies": []
   },
   {
@@ -1036,7 +1155,7 @@
    "notes": [],
    "sections": 1,
    "links_out": 0,
-   "links_in": 10,
+   "links_in": 9,
    "copies": []
   },
   {
@@ -1080,7 +1199,49 @@
    "notes": [],
    "sections": 38,
    "links_out": 8,
-   "links_in": 11,
+   "links_in": 10,
+   "copies": []
+  },
+  {
+   "id": "L-00610",
+   "content_id": "D-836d7348baf2",
+   "project": "knihovna",
+   "location": "knihovna:ekosystem/PLANY.md",
+   "name": "PLANY.md",
+   "ext": ".md",
+   "size": 3220,
+   "modified": "2026-12-27T09:22:08Z",
+   "origin": "zivy",
+   "title": "Plány projektů",
+   "kind": "pohled",
+   "kind_from": "header",
+   "category": "registry",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": "2026-12-27",
+   "tags": [
+    "dokumentace",
+    "synchronizace"
+   ],
+   "tags_manual": [
+    "dokumentace",
+    "synchronizace"
+   ],
+   "tags_auto": [
+    "agenti"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "836d7348baf2b58c4d59a4e689cf6946252b1c29454d610eba455e55c905dd83",
+   "notes": [],
+   "sections": 6,
+   "links_out": 7,
+   "links_in": 5,
    "copies": []
   },
   {
@@ -1234,13 +1395,13 @@
   },
   {
    "id": "L-00598",
-   "content_id": "D-4c9f8ba15344",
+   "content_id": "D-63aa00f310f1",
    "project": "knihovna",
    "location": "knihovna:ekosystem/POKUS_AGENTI_2_NAVRH.md",
    "name": "POKUS_AGENTI_2_NAVRH.md",
    "ext": ".md",
-   "size": 16652,
-   "modified": "2026-12-26T15:04:54Z",
+   "size": 18605,
+   "modified": "2026-12-26T20:09:42Z",
    "origin": "zivy",
    "title": "Druhý pokus s agenty: Claude, Codex a Gemini za stejných podmínek",
    "kind": "navrh",
@@ -1252,7 +1413,7 @@
    "superseded_by": null,
    "superseded_by_card": null,
    "note": null,
-   "version": "0.6.1",
+   "version": "0.7.1",
    "updated": "2026-12-26",
    "tags": [
     "agenti",
@@ -1265,11 +1426,11 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "4c9f8ba15344c8d65a7afb94ac87d185d728c4e8484733b1c6afab062c127472",
+   "sha256": "63aa00f310f14df3c5ec717ddf738f561155e65c6f775c4ca810333eafb7c9c5",
    "notes": [],
-   "sections": 27,
+   "sections": 30,
    "links_out": 2,
-   "links_in": 3,
+   "links_in": 5,
    "copies": []
   },
   {
@@ -1315,7 +1476,7 @@
    "notes": [],
    "sections": 18,
    "links_out": 3,
-   "links_in": 5,
+   "links_in": 4,
    "copies": []
   },
   {
@@ -1367,7 +1528,7 @@
    "notes": [],
    "sections": 12,
    "links_out": 6,
-   "links_in": 16,
+   "links_in": 18,
    "copies": []
   },
   {
@@ -1604,7 +1765,7 @@
    "notes": [],
    "sections": 11,
    "links_out": 4,
-   "links_in": 7,
+   "links_in": 9,
    "copies": []
   },
   {
@@ -1653,13 +1814,13 @@
   },
   {
    "id": "L-00026",
-   "content_id": "D-ceaed163306d",
+   "content_id": "D-1a807e8f3628",
    "project": "knihovna",
    "location": "knihovna:ekosystem/VZTAHY.md",
    "name": "VZTAHY.md",
    "ext": ".md",
-   "size": 13280,
-   "modified": "2026-12-26T15:36:43Z",
+   "size": 13497,
+   "modified": "2026-12-27T09:03:46Z",
    "origin": "zivy",
    "title": "Vztahy mezi projekty",
    "kind": "pohled",
@@ -1672,7 +1833,7 @@
    "superseded_by_card": null,
    "note": null,
    "version": null,
-   "updated": "2026-12-26",
+   "updated": "2026-12-27",
    "tags": [
     "dokumentace",
     "katalog",
@@ -1692,11 +1853,11 @@
    ],
    "tags_proposed": [],
    "summary": "Generovaný pohled na vztahy mezi projekty po úrovních (hranice, vzory, principy, provoz, dokumentace, dílo).",
-   "sha256": "ceaed163306d5b8321c5654988388fefeb249fb60eb0d2a3a3c0e0c5a1c63ff9",
+   "sha256": "1a807e8f3628bc242d5ef0b800435d2bb8b1920985c257441c841c7e8585c205",
    "notes": [],
    "sections": 9,
    "links_out": 0,
-   "links_in": 5,
+   "links_in": 4,
    "copies": []
   },
   {
@@ -1742,7 +1903,7 @@
    "notes": [],
    "sections": 12,
    "links_out": 6,
-   "links_in": 4,
+   "links_in": 5,
    "copies": []
   },
   {
@@ -1834,18 +1995,18 @@
    "notes": [],
    "sections": 7,
    "links_out": 0,
-   "links_in": 6,
+   "links_in": 5,
    "copies": []
   },
   {
    "id": "L-00028",
-   "content_id": "D-eb84cf292798",
+   "content_id": "D-dd911186a460",
    "project": "knihovna",
    "location": "knihovna:CHANGELOG.md",
    "name": "CHANGELOG.md",
    "ext": ".md",
-   "size": 42047,
-   "modified": "2026-12-26T15:39:36Z",
+   "size": 43236,
+   "modified": "2026-12-27T09:21:20Z",
    "origin": "zivy",
    "title": "Changelog — Knihovna",
    "kind": "changelog",
@@ -1858,7 +2019,7 @@
    "superseded_by_card": null,
    "note": null,
    "version": null,
-   "updated": "2026-12-25",
+   "updated": "2026-12-27",
    "tags": [
     "dokumentace",
     "verzovani"
@@ -1875,10 +2036,10 @@
    ],
    "tags_proposed": [],
    "summary": "Changelog Knihovny: co se změnilo a proč.",
-   "sha256": "eb84cf2927980f430b0522c769666e189d5bf8e779763769d040636d71868829",
+   "sha256": "dd911186a460f184c5f6650511228d988b551d07f77b0c73957d0169b889891b",
    "notes": [],
    "sections": 54,
-   "links_out": 47,
+   "links_out": 51,
    "links_in": 9,
    "copies": []
   },
@@ -2011,9 +2172,11 @@
    "sha256": "fe4d030d670a61fe5ebf5108a8965a80a27fbc216be1d117a4ba7762b05e282d",
    "notes": [],
    "sections": 28,
-   "links_out": 13,
-   "links_in": 38,
-   "copies": []
+   "links_out": 15,
+   "links_in": 39,
+   "copies": [
+    "domov:docs/ekosystem/CLAUDE_ZAKLAD.md"
+   ]
   },
   {
    "id": "L-00033",
@@ -2069,13 +2232,13 @@
   },
   {
    "id": "L-00034",
-   "content_id": "D-5dbbfd708367",
+   "content_id": "D-cdc55bc299b8",
    "project": "knihovna",
    "location": "knihovna:vyveska/data/README.md",
    "name": "README.md",
    "ext": ".md",
-   "size": 3949,
-   "modified": "2026-12-20T09:19:35Z",
+   "size": 3963,
+   "modified": "2026-12-26T18:57:35Z",
    "origin": "zivy",
    "title": "Výdej dat Knihovny",
    "kind": "readme",
@@ -2108,15 +2271,13 @@
    ],
    "tags_proposed": [],
    "summary": "Výdej dat Knihovny: datasety vývěsky (stav, vyhlášky, katalog, kandidáti, vztahy, kartotéka) a pravidla.",
-   "sha256": "5dbbfd70836743a24912610f1b2b5d824f9b60b3029bcd1df48edcb133ed3d3c",
+   "sha256": "cdc55bc299b89a60edd5766b796b20aee84e6af21f4ae63638b5dcf9c161da9d",
    "notes": [],
    "sections": 2,
    "links_out": 4,
    "links_in": 0,
    "copies": [
-    "domov:docs/ekosystem/data/README.md",
-    "oko:docs/ekosystem/data/README.md",
-    "thinkcentre:docs/ekosystem/data/README.md"
+    "domov:docs/ekosystem/data/README.md"
    ]
   },
   {
@@ -2213,9 +2374,11 @@
    "sha256": "f90f9158e873240f7a4b9df6bff4a4eaad393e3455500daf068e419ef51f2672",
    "notes": [],
    "sections": 54,
-   "links_out": 19,
-   "links_in": 16,
-   "copies": []
+   "links_out": 20,
+   "links_in": 17,
+   "copies": [
+    "domov:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
+   ]
   },
   {
    "id": "L-00427",
@@ -2305,7 +2468,7 @@
    "notes": [],
    "sections": 10,
    "links_out": 0,
-   "links_in": 18,
+   "links_in": 17,
    "copies": [
     "domov:docs/ekosystem/OCHRANA_ZALOH.md",
     "oko:docs/ekosystem/OCHRANA_ZALOH.md",
@@ -2410,7 +2573,9 @@
    "sections": 1,
    "links_out": 12,
    "links_in": 1,
-   "copies": []
+   "copies": [
+    "domov:docs/ekosystem/README.md"
+   ]
   },
   {
    "id": "L-00600",
@@ -2449,8 +2614,10 @@
    "notes": [],
    "sections": 6,
    "links_out": 7,
-   "links_in": 25,
-   "copies": []
+   "links_in": 23,
+   "copies": [
+    "domov:docs/ekosystem/sablony/AGENTS.md"
+   ]
   },
   {
    "id": "L-00039",
@@ -2862,13 +3029,13 @@
   },
   {
    "id": "L-00048",
-   "content_id": "D-e68eefbb80fe",
+   "content_id": "D-2ca7d965a155",
    "project": "knihovna",
    "location": "knihovna:vyveska/STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
    "name": "STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
    "ext": ".md",
-   "size": 18549,
-   "modified": "2026-12-26T15:11:20Z",
+   "size": 17858,
+   "modified": "2026-12-27T09:22:07Z",
    "origin": "zivy",
    "title": "Stav ekosystému z Knihovny",
    "kind": "stav_ekosystemu",
@@ -2901,7 +3068,7 @@
    ],
    "tags_proposed": [],
    "summary": "Stav ekosystému z Knihovny: generovaná matice verzí, implementace tvarů, to-do a vyhlášky, rizika a směr.",
-   "sha256": "e68eefbb80fe64a545f1aad8b05786c711b3a2cb8904579ffaffcf9b468033b8",
+   "sha256": "2ca7d965a155de6e65b175bea6bec9a599a998be921c60d3d3f14c02a79407a7",
    "notes": [],
    "sections": 8,
    "links_out": 15,
@@ -3002,7 +3169,7 @@
    "notes": [],
    "sections": 4,
    "links_out": 5,
-   "links_in": 17,
+   "links_in": 19,
    "copies": [
     "domov:docs/ekosystem/ULOZ_SESSION.md",
     "oko:docs/ekosystem/ULOZ_SESSION.md",
@@ -3058,7 +3225,7 @@
    "notes": [],
    "sections": 28,
    "links_out": 5,
-   "links_in": 40,
+   "links_in": 39,
    "copies": [
     "domov:docs/ekosystem/USTAVA_EKOSYSTEMU.md",
     "oko:docs/ekosystem/USTAVA_EKOSYSTEMU.md",
@@ -3068,13 +3235,13 @@
   },
   {
    "id": "L-00604",
-   "content_id": "D-13eea5b40409",
+   "content_id": "D-72ee2f941d51",
    "project": "knihovna",
    "location": "knihovna:vyveska/UVEDENI_AGENTA.md",
    "name": "UVEDENI_AGENTA.md",
    "ext": ".md",
-   "size": 2610,
-   "modified": "2026-12-26T15:36:31Z",
+   "size": 3387,
+   "modified": "2026-12-26T18:57:35Z",
    "origin": "zivy",
    "title": "Uvedení agenta do projektu",
    "kind": "postup",
@@ -3086,7 +3253,7 @@
    "superseded_by": null,
    "superseded_by_card": null,
    "note": null,
-   "version": "0.1.0",
+   "version": "0.1.1",
    "updated": "2026-12-26",
    "tags": [
     "agenti",
@@ -3101,12 +3268,14 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "13eea5b40409a1427c34bfbd3b959d92fc9ff9744723c0bd56384e1f8f6bdac7",
+   "sha256": "72ee2f941d5164c7523aa47220eccae4f5c0f9558f2d433c088d444ef6d6ab0b",
    "notes": [],
-   "sections": 9,
-   "links_out": 7,
-   "links_in": 4,
-   "copies": []
+   "sections": 10,
+   "links_out": 9,
+   "links_in": 3,
+   "copies": [
+    "domov:docs/ekosystem/UVEDENI_AGENTA.md"
+   ]
   },
   {
    "id": "L-00051",
@@ -4087,9 +4256,11 @@
    "sha256": "1a60906ba0b238a5d4b67958a0ecffc730c790e6bd5ed9531e2b01618a81ec93",
    "notes": [],
    "sections": 5,
-   "links_out": 2,
+   "links_out": 4,
    "links_in": 0,
-   "copies": []
+   "copies": [
+    "domov:docs/ekosystem/vyhlasky/V0021-pokyny-pro-agenty.md"
+   ]
   },
   {
    "id": "L-00603",
@@ -4123,7 +4294,9 @@
    "sections": 5,
    "links_out": 1,
    "links_in": 0,
-   "copies": []
+   "copies": [
+    "domov:docs/ekosystem/vyhlasky/V0022-cesty-hooku.md"
+   ]
   },
   {
    "id": "L-00431",
@@ -4166,14 +4339,56 @@
    "copies": []
   },
   {
+   "id": "L-00607",
+   "content_id": "D-884f4afb6e94",
+   "project": "domov",
+   "location": "domov:AGENTS.md",
+   "name": "AGENTS.md",
+   "ext": ".md",
+   "size": 4441,
+   "modified": "2026-12-27T08:29:48Z",
+   "origin": "zivy",
+   "title": "AGENTS.md — pokyny pro agenty mimo Claude Code (Codex, Gemini / Antigravity a další)",
+   "kind": "pokyny",
+   "kind_from": "pravidlo",
+   "category": "pokyny",
+   "work": "reference",
+   "status": "active",
+   "status_from": "origin",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": null,
+   "tags": [
+    "agenti",
+    "git",
+    "llm"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "agenti",
+    "git",
+    "llm"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "884f4afb6e944d5ee5c9aea9576b5a3f35acff7cfd5b8d1a90462e635596b751",
+   "notes": [],
+   "sections": 6,
+   "links_out": 8,
+   "links_in": 10,
+   "copies": []
+  },
+  {
    "id": "L-00447",
-   "content_id": "D-154dc7c4fab7",
+   "content_id": "D-d96856fa65ce",
    "project": "domov",
    "location": "domov:app/domov_admin/CO_JE_NOVEHO.md",
    "name": "CO_JE_NOVEHO.md",
    "ext": ".md",
-   "size": 25358,
-   "modified": "2026-12-26T11:15:18Z",
+   "size": 26136,
+   "modified": "2026-12-27T08:29:48Z",
    "origin": "zivy",
    "title": "Co je nového v Domov Admin",
    "kind": "changelog",
@@ -4200,9 +4415,9 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "154dc7c4fab7ce9faff3ddb336774f399981bcbcc449537a165ab1d05c98bfb3",
+   "sha256": "d96856fa65cea2a15b632ad603f671f815f9f16d90a957b75f8d861bef2b3002",
    "notes": [],
-   "sections": 72,
+   "sections": 73,
    "links_out": 0,
    "links_in": 0,
    "copies": []
@@ -4253,13 +4468,13 @@
   },
   {
    "id": "L-00448",
-   "content_id": "D-06cf5dc4e38d",
+   "content_id": "D-5576e86c9dc5",
    "project": "domov",
    "location": "domov:app/domov/CO_JE_NOVEHO.md",
    "name": "CO_JE_NOVEHO.md",
    "ext": ".md",
-   "size": 7228,
-   "modified": "2026-12-25T19:03:40Z",
+   "size": 7433,
+   "modified": "2026-12-27T08:29:48Z",
    "origin": "zivy",
    "title": "Co je nového v Domově",
    "kind": "changelog",
@@ -4282,9 +4497,9 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "06cf5dc4e38d8a2aeb466677656c2546e00536a1ecd2d0bd7d72a51a50a43e8a",
+   "sha256": "5576e86c9dc591a168e3f661108c9582cadfb340f5e0a32e95a33a9cc479c049",
    "notes": [],
-   "sections": 29,
+   "sections": 30,
    "links_out": 0,
    "links_in": 0,
    "copies": []
@@ -4336,13 +4551,13 @@
   },
   {
    "id": "L-00488",
-   "content_id": "D-3b3b13ff93a5",
+   "content_id": "D-7c02929b9353",
    "project": "domov",
    "location": "domov:app/chatix/CO_JE_NOVEHO.md",
    "name": "CO_JE_NOVEHO.md",
    "ext": ".md",
-   "size": 5159,
-   "modified": "2026-12-25T19:03:40Z",
+   "size": 5364,
+   "modified": "2026-12-27T08:29:48Z",
    "origin": "zivy",
    "title": "Co je nového v CHATIXu",
    "kind": "changelog",
@@ -4365,9 +4580,9 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "3b3b13ff93a51a58715621ede4664084d5ac3303268bbb4684caf754c54a4525",
+   "sha256": "7c02929b935329617231c903c5a059631e174273e51124ae5f0b21211ea733aa",
    "notes": [],
-   "sections": 22,
+   "sections": 23,
    "links_out": 0,
    "links_in": 0,
    "copies": []
@@ -5108,8 +5323,8 @@
    "sha256": "813f3dbb3f70bcbe6342fda559bfccbb1b6649e54e3c24e143ef418be21a4513",
    "notes": [],
    "sections": 37,
-   "links_out": 21,
-   "links_in": 17,
+   "links_out": 20,
+   "links_in": 16,
    "copies": []
   },
   {
@@ -6558,13 +6773,13 @@
   },
   {
    "id": "L-00559",
-   "content_id": "D-57a11152cd25",
+   "content_id": "D-e8d84b8c63eb",
    "project": "domov",
    "location": "domov:config/napoveda/admin/08-poznamky.md",
    "name": "08-poznamky.md",
    "ext": ".md",
-   "size": 2150,
-   "modified": "2026-12-25T15:38:58Z",
+   "size": 2216,
+   "modified": "2026-12-26T16:08:48Z",
    "origin": "zivy",
    "title": "08-poznamky",
    "kind": "napoveda",
@@ -6591,7 +6806,7 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "57a11152cd25c895e17a0542f0030b098911b6d04dfbeb5a42c5808f3bbdc7e8",
+   "sha256": "e8d84b8c63eb2ceb0c14a8c1bca4bdbbbe9d16d81975880bf262bfd7ccdbfd4a",
    "notes": [],
    "sections": 1,
    "links_out": 0,
@@ -6834,13 +7049,13 @@
   },
   {
    "id": "L-00076",
-   "content_id": "D-de22159af55b",
+   "content_id": "D-4a0a3e8d750c",
    "project": "domov",
    "location": "domov:docs/DENIK.md",
    "name": "DENIK.md",
    "ext": ".md",
-   "size": 347205,
-   "modified": "2026-12-26T15:01:40Z",
+   "size": 351804,
+   "modified": "2026-12-27T09:08:19Z",
    "origin": "zivy",
    "title": "Deník práce",
    "kind": "denik",
@@ -6879,155 +7094,22 @@
    ],
    "tags_proposed": [],
    "summary": "Deník práce Domova po sessions (F2 uživatelé, síť, konzole, krok Ekosystém, Čítárna).",
-   "sha256": "de22159af55ba679d18ad0b35cd148b089725d2eb15afb1556f3e894d47f062e",
+   "sha256": "4a0a3e8d750ce3edf64a68e89deb8f0941fb68be8a01a4fc84cbfdd099ba5fa9",
    "notes": [],
    "sections": 200,
-   "links_out": 30,
+   "links_out": 33,
    "links_in": 6,
    "copies": []
   },
   {
-   "id": "L-00602",
-   "content_id": "D-23f0286bafda",
-   "project": "domov",
-   "location": "domov:docs/ekosystem/CLAUDE_ZAKLAD.md",
-   "name": "CLAUDE_ZAKLAD.md",
-   "ext": ".md",
-   "size": 19653,
-   "modified": "2026-12-25T18:18:39Z",
-   "origin": "zivy",
-   "title": "Základ pro Claude Code v ekosystému",
-   "kind": "claude_zaklad",
-   "kind_from": "header",
-   "category": "ustava",
-   "work": "reference",
-   "status": "active",
-   "status_from": "header",
-   "superseded_by": null,
-   "superseded_by_card": null,
-   "note": null,
-   "version": "0.2.12",
-   "updated": "2026-12-19",
-   "tags": [
-    "koordinace"
-   ],
-   "tags_manual": [],
-   "tags_auto": [
-    "koordinace"
-   ],
-   "tags_proposed": [],
-   "summary": null,
-   "sha256": "23f0286bafdaa162017d3c37be8e4f592fcbc9e0a29b5721acd55910f255d767",
-   "notes": [],
-   "sections": 27,
-   "links_out": 14,
-   "links_in": 10,
-   "copies": [
-    "oko:docs/ekosystem/CLAUDE_ZAKLAD.md",
-    "thinkcentre:docs/ekosystem/CLAUDE_ZAKLAD.md"
-   ]
-  },
-  {
-   "id": "L-00587",
-   "content_id": "D-b62bda61d4f7",
-   "project": "domov",
-   "location": "domov:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-   "name": "KATALOG_EKOSYSTEMU.md",
-   "ext": ".md",
-   "size": 29537,
-   "modified": "2026-12-25T18:18:40Z",
-   "origin": "zivy",
-   "title": "Katalog ekosystému",
-   "kind": "registr",
-   "kind_from": "header",
-   "category": "registry",
-   "work": "reference",
-   "status": "active",
-   "status_from": "header",
-   "superseded_by": null,
-   "superseded_by_card": null,
-   "note": null,
-   "version": null,
-   "updated": "2026-12-25",
-   "tags": [
-    "katalog",
-    "synchronizace",
-    "ustava"
-   ],
-   "tags_manual": [],
-   "tags_auto": [
-    "katalog",
-    "synchronizace",
-    "ustava"
-   ],
-   "tags_proposed": [],
-   "summary": null,
-   "sha256": "b62bda61d4f7d760ad6020ff9d0b1076d80e31e7de1e404aef2276c871dc3176",
-   "notes": [],
-   "sections": 52,
-   "links_out": 16,
-   "links_in": 2,
-   "copies": [
-    "oko:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
-   ]
-  },
-  {
-   "id": "L-00588",
-   "content_id": "D-2164cbc739db",
-   "project": "domov",
-   "location": "domov:docs/ekosystem/README.md",
-   "name": "README.md",
-   "ext": ".md",
-   "size": 2988,
-   "modified": "2026-12-25T18:18:39Z",
-   "origin": "zivy",
-   "title": "Vývěska Knihovny",
-   "kind": "readme",
-   "kind_from": "pravidlo",
-   "category": "pokyny",
-   "work": "reference",
-   "status": "active",
-   "status_from": "header",
-   "superseded_by": null,
-   "superseded_by_card": null,
-   "note": null,
-   "version": null,
-   "updated": "2026-12-25",
-   "tags": [
-    "agenti",
-    "dokumentace",
-    "git",
-    "historie_sveta",
-    "synchronizace"
-   ],
-   "tags_manual": [],
-   "tags_auto": [
-    "agenti",
-    "dokumentace",
-    "git",
-    "historie_sveta",
-    "synchronizace"
-   ],
-   "tags_proposed": [],
-   "summary": null,
-   "sha256": "2164cbc739dbd0cfbb17f43eede32207b5e3bddf0bc4b9911df0dfb7de3488af",
-   "notes": [],
-   "sections": 1,
-   "links_out": 10,
-   "links_in": 0,
-   "copies": [
-    "oko:docs/ekosystem/README.md"
-   ]
-  },
-  {
    "id": "L-00077",
-   "content_id": "D-0b2b4616f2c4",
+   "content_id": "D-afbdea171c45",
    "project": "domov",
    "location": "domov:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
    "name": "STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
    "ext": ".md",
-   "size": 17474,
-   "modified": "2026-12-25T18:18:39Z",
+   "size": 18130,
+   "modified": "2026-12-27T08:22:19Z",
    "origin": "zivy",
    "title": "Stav ekosystému z Knihovny",
    "kind": "stav_ekosystemu",
@@ -7060,11 +7142,11 @@
    ],
    "tags_proposed": [],
    "summary": "Kopie z vývěsky: stav ekosystému z Knihovny (matice verzí, implementované tvary, to-do projektů).",
-   "sha256": "0b2b4616f2c4be08564509f41659fb257b37c00b9c735d25e03f146cca996777",
+   "sha256": "afbdea171c45e856a2b6c98a3293f7a0533bfbaaad70285e7d336ed6f940d606",
    "notes": [],
    "sections": 8,
-   "links_out": 12,
-   "links_in": 5,
+   "links_out": 13,
+   "links_in": 3,
    "copies": []
   },
   {
@@ -7169,13 +7251,13 @@
   },
   {
    "id": "L-00577",
-   "content_id": "D-5c772a3da2d6",
+   "content_id": "D-2c84df4b6bb7",
    "project": "domov",
    "location": "domov:docs/PLAN.md",
    "name": "PLAN.md",
    "ext": ".md",
-   "size": 6116,
-   "modified": "2026-12-26T14:09:58Z",
+   "size": 6202,
+   "modified": "2026-12-26T16:10:30Z",
    "origin": "zivy",
    "title": "Seznamy a profil",
    "kind": "jiny",
@@ -7206,7 +7288,7 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "5c772a3da2d67a8239b11636430ad3a11d08d86815364feace37dff44aab8654",
+   "sha256": "2c84df4b6bb70542a5d80e16427660da17821e02d3fb1de51c562941064a53a1",
    "notes": [],
    "sections": 1,
    "links_out": 0,
@@ -7959,13 +8041,13 @@
   },
   {
    "id": "L-00524",
-   "content_id": "D-209d8c12a99b",
+   "content_id": "D-1f1b5ccc941c",
    "project": "domov",
    "location": "domov:docs/postupy/18-upozorneni-ze-sessions.md",
    "name": "18-upozorneni-ze-sessions.md",
    "ext": ".md",
-   "size": 4390,
-   "modified": "2026-12-20T10:55:41Z",
+   "size": 4414,
+   "modified": "2026-12-27T08:29:48Z",
    "origin": "zivy",
    "title": "Upozornění ze sessions agentů: příprava stroje (krok Sessions R2, ADR 0032)",
    "kind": "postup",
@@ -7996,7 +8078,7 @@
    ],
    "tags_proposed": [],
    "summary": null,
-   "sha256": "209d8c12a99b08aaf72498b5ea66d5ce958e85e36939def9c002e144180343ec",
+   "sha256": "1f1b5ccc941ce14e6e8add963bd9d5aa44ebb56db8e7782a2a1e2ede32734c3f",
    "notes": [],
    "sections": 6,
    "links_out": 2,
@@ -8170,7 +8252,7 @@
    "sha256": "6512b6723fab07d2924981b0b4c0076e0281fa4adce4baa7bc0727beaace6254",
    "notes": [],
    "sections": 8,
-   "links_out": 4,
+   "links_out": 3,
    "links_in": 1,
    "copies": []
   },
@@ -8219,18 +8301,18 @@
    "notes": [],
    "sections": 20,
    "links_out": 2,
-   "links_in": 12,
+   "links_in": 11,
    "copies": []
   },
   {
    "id": "L-00088",
-   "content_id": "D-5daea3c9d6e2",
+   "content_id": "D-f41f8fd050b0",
    "project": "domov",
    "location": "domov:docs/PROFIL.md",
    "name": "PROFIL.md",
    "ext": ".md",
-   "size": 15252,
-   "modified": "2026-12-25T20:15:22Z",
+   "size": 15302,
+   "modified": "2026-12-27T08:29:48Z",
    "origin": "zivy",
    "title": "Profil projektu Domov",
    "kind": "profil",
@@ -8243,7 +8325,7 @@
    "superseded_by_card": null,
    "note": null,
    "version": "0.1.0",
-   "updated": "2026-12-25",
+   "updated": "2026-12-27",
    "tags": [
     "katalog",
     "synchronizace",
@@ -8263,10 +8345,10 @@
    ],
    "tags_proposed": [],
    "summary": "Profil Domova pro Knihovnu: fáze, co vystavuje a využívá z Ústavy, to-do, nabízí/potřebuje/převzal.",
-   "sha256": "5daea3c9d6e2f1fd37697759fd145c24403edc3003337447bbf108441719a28f",
+   "sha256": "f41f8fd050b01791217b11aca75c84403a66c3281afd22ed99f4391e700f2da5",
    "notes": [],
    "sections": 8,
-   "links_out": 7,
+   "links_out": 6,
    "links_in": 4,
    "copies": []
   },
@@ -9911,13 +9993,13 @@
   },
   {
    "id": "L-00106",
-   "content_id": "D-53270ab907b7",
+   "content_id": "D-6e9c57a99f52",
    "project": "domov",
    "location": "domov:docs/STAV.md",
    "name": "STAV.md",
    "ext": ".md",
-   "size": 60892,
-   "modified": "2026-12-26T14:08:12Z",
+   "size": 61019,
+   "modified": "2026-12-27T09:08:19Z",
    "origin": "zivy",
    "title": "Stav projektu",
    "kind": "stav",
@@ -9946,11 +10028,11 @@
     "sit",
     "stroje",
     "uloziste",
-    "zalohy"
+    "uzivatele"
    ],
    "tags_proposed": [],
    "summary": "Stav Domova: fáze, hotovo, rozdělané, další krok, stroje a zálohy, co čeká na Adama.",
-   "sha256": "53270ab907b7f949a425db651878d9be55d18c7e0149d71d7ae5f964e3a0a1c5",
+   "sha256": "6e9c57a99f522a1f20ab411aac7d34166105e349f3db2da952346bd4ce394d35",
    "notes": [],
    "sections": 8,
    "links_out": 16,
@@ -10056,7 +10138,7 @@
    "notes": [],
    "sections": 156,
    "links_out": 8,
-   "links_in": 25,
+   "links_in": 26,
    "copies": []
   },
   {
@@ -10110,14 +10192,52 @@
    "copies": []
   },
   {
+   "id": "L-00608",
+   "content_id": "D-f1bd8d4cf7f0",
+   "project": "domov",
+   "location": "domov:GEMINI.md",
+   "name": "GEMINI.md",
+   "ext": ".md",
+   "size": 62,
+   "modified": "2026-12-27T08:29:48Z",
+   "origin": "zivy",
+   "title": "GEMINI",
+   "kind": "pokyny",
+   "kind_from": "pravidlo",
+   "category": "pokyny",
+   "work": "reference",
+   "status": "active",
+   "status_from": "origin",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": null,
+   "tags": [
+    "llm"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "llm"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "f1bd8d4cf7f08252dd3475bbc64c1671e343af7fe0e916741c64a2a41d2be844",
+   "notes": [],
+   "sections": 1,
+   "links_out": 1,
+   "links_in": 4,
+   "copies": []
+  },
+  {
    "id": "L-00111",
-   "content_id": "D-fb750b02b561",
+   "content_id": "D-10e72ae497e7",
    "project": "domov",
    "location": "domov:CHANGELOG.md",
    "name": "CHANGELOG.md",
    "ext": ".md",
-   "size": 237427,
-   "modified": "2026-12-26T15:01:40Z",
+   "size": 238594,
+   "modified": "2026-12-27T09:08:19Z",
    "origin": "zivy",
    "title": "Changelog",
    "kind": "changelog",
@@ -10150,11 +10270,11 @@
    ],
    "tags_proposed": [],
    "summary": "Changelog Domova (0.1.0 F0+F1, 0.2.0 F2 uživatelé a zabezpečení + krok Ekosystém).",
-   "sha256": "fb750b02b561c8de470ca818564410a2235701384b826e444ab7403dfc0b84b1",
+   "sha256": "10e72ae497e74b3280695a618ebc008b46ec7dc1df17ab30e216f738be9fc6b7",
    "notes": [],
    "sections": 127,
-   "links_out": 27,
-   "links_in": 6,
+   "links_out": 29,
+   "links_in": 5,
    "copies": []
   },
   {
@@ -10662,7 +10782,7 @@
    "notes": [],
    "sections": 8,
    "links_out": 9,
-   "links_in": 4,
+   "links_in": 6,
    "copies": []
   },
   {
@@ -10700,7 +10820,7 @@
    "notes": [],
    "sections": 1,
    "links_out": 0,
-   "links_in": 0,
+   "links_in": 1,
    "copies": []
   },
   {
@@ -10746,7 +10866,185 @@
    "notes": [],
    "sections": 6,
    "links_out": 8,
-   "links_in": 1,
+   "links_in": 2,
+   "copies": []
+  },
+  {
+   "id": "L-00602",
+   "content_id": "D-23f0286bafda",
+   "project": "oko",
+   "location": "oko:docs/ekosystem/CLAUDE_ZAKLAD.md",
+   "name": "CLAUDE_ZAKLAD.md",
+   "ext": ".md",
+   "size": 19653,
+   "modified": "2026-12-25T18:18:39Z",
+   "origin": "zivy",
+   "title": "Základ pro Claude Code v ekosystému",
+   "kind": "claude_zaklad",
+   "kind_from": "header",
+   "category": "ustava",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": "0.2.12",
+   "updated": "2026-12-19",
+   "tags": [
+    "koordinace"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "koordinace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "23f0286bafdaa162017d3c37be8e4f592fcbc9e0a29b5721acd55910f255d767",
+   "notes": [],
+   "sections": 27,
+   "links_out": 14,
+   "links_in": 7,
+   "copies": [
+    "thinkcentre:docs/ekosystem/CLAUDE_ZAKLAD.md"
+   ]
+  },
+  {
+   "id": "L-00541",
+   "content_id": "D-5dbbfd708367",
+   "project": "oko",
+   "location": "oko:docs/ekosystem/data/README.md",
+   "name": "README.md",
+   "ext": ".md",
+   "size": 3949,
+   "modified": "2026-12-25T18:18:40Z",
+   "origin": "zivy",
+   "title": "Výdej dat Knihovny",
+   "kind": "readme",
+   "kind_from": "header",
+   "category": "pokyny",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": "2026-12-20",
+   "tags": [
+    "dokumentace",
+    "oko",
+    "synchronizace"
+   ],
+   "tags_manual": [
+    "dokumentace",
+    "oko",
+    "synchronizace"
+   ],
+   "tags_auto": [
+    "aplikace",
+    "citarna",
+    "git",
+    "rejstrik",
+    "synchronizace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "5dbbfd70836743a24912610f1b2b5d824f9b60b3029bcd1df48edcb133ed3d3c",
+   "notes": [],
+   "sections": 2,
+   "links_out": 3,
+   "links_in": 0,
+   "copies": [
+    "thinkcentre:docs/ekosystem/data/README.md"
+   ]
+  },
+  {
+   "id": "L-00587",
+   "content_id": "D-b62bda61d4f7",
+   "project": "oko",
+   "location": "oko:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+   "name": "KATALOG_EKOSYSTEMU.md",
+   "ext": ".md",
+   "size": 29537,
+   "modified": "2026-12-25T18:18:40Z",
+   "origin": "zivy",
+   "title": "Katalog ekosystému",
+   "kind": "registr",
+   "kind_from": "header",
+   "category": "registry",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": "2026-12-25",
+   "tags": [
+    "katalog",
+    "synchronizace",
+    "ustava"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "katalog",
+    "synchronizace",
+    "ustava"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "b62bda61d4f7d760ad6020ff9d0b1076d80e31e7de1e404aef2276c871dc3176",
+   "notes": [],
+   "sections": 52,
+   "links_out": 16,
+   "links_in": 3,
+   "copies": []
+  },
+  {
+   "id": "L-00588",
+   "content_id": "D-2164cbc739db",
+   "project": "oko",
+   "location": "oko:docs/ekosystem/README.md",
+   "name": "README.md",
+   "ext": ".md",
+   "size": 2988,
+   "modified": "2026-12-25T18:18:39Z",
+   "origin": "zivy",
+   "title": "Vývěska Knihovny",
+   "kind": "readme",
+   "kind_from": "pravidlo",
+   "category": "pokyny",
+   "work": "reference",
+   "status": "active",
+   "status_from": "header",
+   "superseded_by": null,
+   "superseded_by_card": null,
+   "note": null,
+   "version": null,
+   "updated": "2026-12-25",
+   "tags": [
+    "agenti",
+    "dokumentace",
+    "git",
+    "historie_sveta",
+    "synchronizace"
+   ],
+   "tags_manual": [],
+   "tags_auto": [
+    "agenti",
+    "dokumentace",
+    "git",
+    "historie_sveta",
+    "synchronizace"
+   ],
+   "tags_proposed": [],
+   "summary": null,
+   "sha256": "2164cbc739dbd0cfbb17f43eede32207b5e3bddf0bc4b9911df0dfb7de3488af",
+   "notes": [],
+   "sections": 1,
+   "links_out": 10,
+   "links_in": 0,
    "copies": []
   },
   {
@@ -10792,7 +11090,7 @@
    "notes": [],
    "sections": 8,
    "links_out": 11,
-   "links_in": 0,
+   "links_in": 2,
    "copies": []
   },
   {
@@ -10834,7 +11132,7 @@
    "notes": [],
    "sections": 13,
    "links_out": 8,
-   "links_in": 8,
+   "links_in": 7,
    "copies": []
   },
   {
@@ -10878,7 +11176,7 @@
    "notes": [],
    "sections": 16,
    "links_out": 0,
-   "links_in": 11,
+   "links_in": 10,
    "copies": []
   },
   {
@@ -10920,7 +11218,7 @@
    "notes": [],
    "sections": 12,
    "links_out": 3,
-   "links_in": 9,
+   "links_in": 11,
    "copies": []
   },
   {
@@ -11041,8 +11339,8 @@
    "sha256": "f11a145a6876a018833fdad18f32263cf381fd2c40d6e361fb12ddb0d5cfe2e0",
    "notes": [],
    "sections": 3,
-   "links_out": 3,
-   "links_in": 2,
+   "links_out": 4,
+   "links_in": 3,
    "copies": []
   },
   {
@@ -11080,7 +11378,7 @@
    "notes": [],
    "sections": 8,
    "links_out": 1,
-   "links_in": 1,
+   "links_in": 2,
    "copies": []
   },
   {
@@ -11158,7 +11456,7 @@
    "notes": [],
    "sections": 6,
    "links_out": 9,
-   "links_in": 1,
+   "links_in": 2,
    "copies": []
   },
   {
@@ -11196,7 +11494,7 @@
    "notes": [],
    "sections": 2,
    "links_out": 0,
-   "links_in": 1,
+   "links_in": 3,
    "copies": []
   },
   {
@@ -11242,7 +11540,7 @@
    "notes": [],
    "sections": 3,
    "links_out": 8,
-   "links_in": 0,
+   "links_in": 1,
    "copies": []
   },
   {

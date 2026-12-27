@@ -122,9 +122,9 @@
    "state": "aktivni",
    "version": "0.10.0",
    "last_commit": {
-    "hash": "8a6dd77",
-    "date": "2026-12-26",
-    "message": "Historie konzole se nezdvojuje a sahá hlouběji, nástěnka po projektech, zobrazení konzolí na strojích, pruh prostředí po klávesnici"
+    "hash": "996401b",
+    "date": "2026-12-27",
+    "message": "Společné vydání nasazené a vydané: deník, stav, changelog"
    },
    "descriptor_version": 3,
    "components": [
@@ -132,31 +132,19 @@
     "admin"
    ],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (2 norem)",
+   "notice_board": "aktuální (stav/katalog starší)",
    "profile": "ano",
-   "pending_notices": [
-    {
-     "number": "V0021",
-     "mandatory": false
-    },
-    {
-     "number": "V0022",
-     "mandatory": true
-    }
-   ],
-   "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0021-pokyny-pro-agenty.md",
-    "nepotvrzená povinná vyhláška"
-   ]
+   "pending_notices": [],
+   "problems": []
   },
   {
    "id": "knihovna",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "a9b6742",
-    "date": "2026-12-26",
-    "message": "Zkouška pravidel schválená a zapsaná, nález relativních cest hooků"
+    "hash": "26b02d1",
+    "date": "2026-12-27",
+    "message": "Zkouška docs/PLAN.md: jedno místo pro co dál, krátký STAV, přehled plánů projektů"
    },
    "descriptor_version": null,
    "components": [],
@@ -171,106 +159,51 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "d7fc4cc",
-    "date": "2026-12-26",
-    "message": "Konec dne: nálezy v hlídači z pokusu, stav a deník"
+    "hash": "b47434b",
+    "date": "2026-12-27",
+    "message": "Hlídač 0.4.2 běží na Dellu"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
    "notice_board": "aktuální (stav/katalog starší)",
    "profile": "ano",
-   "pending_notices": [
-    {
-     "number": "V0022",
-     "mandatory": true
-    }
-   ],
-   "problems": [
-    "nepotvrzená povinná vyhláška"
-   ]
+   "pending_notices": [],
+   "problems": []
   },
   {
    "id": "laborator",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "f5570e3",
-    "date": "2026-12-19",
-    "message": "AGENTS.md a GEMINI.md: pokyny pro Codex a Gemini jako sessions projektu"
+    "hash": "854ca26",
+    "date": "2026-12-27",
+    "message": "L1: opravy UX, ukládání konceptu a dosahu sil ve webovém plátně"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (5 norem)",
+   "notice_board": "aktuální (stav/katalog starší)",
    "profile": "ano",
-   "pending_notices": [
-    {
-     "number": "V0018",
-     "mandatory": false
-    },
-    {
-     "number": "V0019",
-     "mandatory": false
-    },
-    {
-     "number": "V0020",
-     "mandatory": false
-    },
-    {
-     "number": "V0021",
-     "mandatory": false
-    },
-    {
-     "number": "V0022",
-     "mandatory": true
-    }
-   ],
-   "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
-    "nepotvrzená povinná vyhláška"
-   ]
+   "pending_notices": [],
+   "problems": []
   },
   {
    "id": "adel-4x",
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "8814dc8",
-    "date": "2026-12-19",
-    "message": "Obsah založení: CLAUDE.md, stav, profil, deník, changelog, návrh hry v docs/hra"
+    "hash": "eb5218e",
+    "date": "2026-12-27",
+    "message": "A0: tři začátky hry bez LLM a samostatná měřítka partií"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (5 norem)",
+   "notice_board": "aktuální (stav/katalog starší)",
    "profile": "ano",
-   "pending_notices": [
-    {
-     "number": "V0018",
-     "mandatory": false
-    },
-    {
-     "number": "V0019",
-     "mandatory": false
-    },
-    {
-     "number": "V0020",
-     "mandatory": false
-    },
-    {
-     "number": "V0021",
-     "mandatory": false
-    },
-    {
-     "number": "V0022",
-     "mandatory": true
-    }
-   ],
-   "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0018-uloz-session.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
-    "nepotvrzená povinná vyhláška"
-   ]
+   "pending_notices": [],
+   "problems": []
   },
   {
    "id": "thinkcentre",
@@ -284,7 +217,7 @@
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (4 norem)",
+   "notice_board": "zastaralá (5 norem)",
    "profile": "ano",
    "pending_notices": [
     {
@@ -305,7 +238,7 @@
     }
    ],
    "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md, vyhlasky/V0022-cesty-hooku.md",
     "nepotvrzená povinná vyhláška"
    ]
   }

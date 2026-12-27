@@ -18,7 +18,25 @@ case "$zdroj" in
   /*)          url="file://$zdroj" ;;
   *)           url="file:///$zdroj" ;;
 esac
-git clone -q --depth 1 --filter=blob:none --no-checkout "$url" "$tmp/knihovna"
+# Repo na NAS patří jinému uživateli (git: „dubious ownership“) a přes ssh odmítá stahovat jednotlivé soubory
+# („unadvertised object“). Výjimka platí jen pro tohle jedno repo a jen pro toto čtení, nastavení gitu se nemění.
+volby=()
+case "$url" in
+  *github.com*) ;;
+  *)
+    case "$url" in
+      file:///[A-Za-z]:/*) cesta_repa="${url#file:///}" ;;
+      file://*)            cesta_repa="${url#file://}" ;;
+      *://*)               cesta_repa="/${url#*://*/}" ;;
+      *)                   cesta_repa="${url#*:}" ;;
+    esac
+    # Cesta jde do příkazu pro shell na druhé straně: jiné znaky než běžné v cestě nepouštět.
+    if [[ "$cesta_repa" =~ ^[A-Za-z0-9_./:~-]+$ ]]; then
+      cteni="git -c safe.directory=$cesta_repa -c uploadpack.allowFilter=true -c uploadpack.allowAnySHA1InWant=true upload-pack"
+      volby=(--upload-pack "$cteni" -c "remote.origin.uploadpack=$cteni")
+    fi ;;
+esac
+git clone -q --depth 1 --filter=blob:none --no-checkout ${volby[@]+"${volby[@]}"} "$url" "$tmp/knihovna"
 # Režim cone se jménem bez lomítka: Git Bash na Windows by "/vyveska/" přepsal na cestu do instalace Gitu.
 git -C "$tmp/knihovna" sparse-checkout set vyveska
 git -C "$tmp/knihovna" checkout -q

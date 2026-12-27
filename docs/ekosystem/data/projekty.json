@@ -207,7 +207,7 @@
      "CLAUDE.md"
     ]
    },
-   "note": "Založeno 2026-12-19 (Adam). Originály zatím v Knihovně (laborator/, LABORATOR_NAVRH, KONTEXT_NAVRH), převzetí je krok L0. GitHub od 2026-12-19. Linuxová část na ThinkCentru (Adam 2026-12-24)."
+   "note": "Založeno 2026-12-19 (Adam). Originály převzaty z Knihovny 2026-12-19. Od 2026-12-26 session na ThinkCentru vede Gemini (Antigravity)."
   },
   {
    "id": "adel-4x",
@@ -250,7 +250,7 @@
      "docs/hra/Adel 4X – principy a architektura.md"
     ]
    },
-   "note": "Založeno 2026-12-19 (Adam). Hra ze světa Adel, tahoun laboratoře. Adel odtajněn (Adam 2026-12-19); GitHub a zveřejnění až s přechodem Adel na veřejný režim. Do Kartotéky až s přechodem."
+   "note": "Založeno 2026-12-19 (Adam). Hra ze světa Adel, tahoun laboratoře. Adel odtajněn (Adam 2026-12-26), v Kartotéce jako běžný projekt. GitHub od 2026-12-26. Session na ThinkCentru vede Codex."
   },
   {
    "id": "thinkcentre",

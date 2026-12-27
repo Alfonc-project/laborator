@@ -8,7 +8,7 @@
    "type": "ecosystem_status",
    "schema_version": 1,
    "items": 7,
-   "sha256": "94310f6ac10a99c3346e562375c0594033e7f08241ccff624abed16a48140322"
+   "sha256": "3af76524a7769dd4ffb445fb9f59230f11eab2f0958b25e0532952aff5a022f2"
   },
   {
    "path": "vyhlasky.json",
@@ -35,29 +35,29 @@
    "path": "vztahy.json",
    "type": "relations",
    "schema_version": 1,
-   "items": 58,
-   "sha256": "1a0627b5edf31549c02dcd85044b6d6bb7cfbd5fd451ee71f4e0c5319789c6e6"
+   "items": 59,
+   "sha256": "2c538a99a62f29b30d4552cd26c1a735323916e3b9cc70caac8e2753a745c813"
   },
   {
    "path": "kartoteka.json",
    "type": "kartoteka",
    "schema_version": 2,
-   "items": 542,
-   "sha256": "c8b620ee9f6c5770982eb057ea033f7fe267134d0ce8ed92122ed150ad827b01"
+   "items": 549,
+   "sha256": "bfb31b077c2cf7c7da8ddf363bc1e6f00b49100e92b6704caa882929b37351f7"
   },
   {
    "path": "projekty.json",
    "type": "project_registry",
    "schema_version": 1,
    "items": 7,
-   "sha256": "8dd3d68c090eecf758e64cc66470c3792bd8232a8ead23c1eaf2296d8c50c9e3"
+   "sha256": "9a1a594102f6a5518c51e33a6827ca4afa9d2457cf0d4e29c8a6e8eb8f01b468"
   },
   {
    "path": "projekt_dokumenty.json",
    "type": "project_documents",
    "schema_version": 1,
    "items": 7,
-   "sha256": "67b57930d56bbb18a9d575a3907ef778d4169e4cbe8a128783094ee1b3494dcd"
+   "sha256": "c624a53dc5a4859c1990d9507bb8b472579b901d8eca6f7d5acb58a0dd4a0295"
   }
  ]
 }
