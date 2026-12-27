@@ -196,8 +196,12 @@ function vycentrujPohled() {
 function upravVelikostCanvasu() {
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
-  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  const cilW = Math.max(1, Math.round(rect.width * dpr));
+  const cilH = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== cilW || canvas.height !== cilH) {
+    canvas.width = cilW;
+    canvas.height = cilH;
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
@@ -267,10 +271,21 @@ function nakresliTvarUzlu(n) {
 }
 
 function vykresli() {
+  const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
-  ctx.clearRect(0, 0, rect.width, rect.height);
+  const cilW = Math.max(1, Math.round(rect.width * dpr));
+  const cilH = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== cilW || canvas.height !== cilH) {
+    canvas.width = cilW;
+    canvas.height = cilH;
+  }
+  // Vždy vymazat celý fyzický buffer v identitě (1:1) a pak znovu nastavit dpr:
+  // brání rozmazaným stopám na Android Chrome po návratu z jiné appky nebo změně viewportu.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (!stav) return;
 
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.save();
   ctx.translate(kamera.x, kamera.y);
   ctx.scale(kamera.zoom, kamera.zoom);
@@ -1152,9 +1167,16 @@ function smycka() {
   requestAnimationFrame(smycka);
 }
 
-window.addEventListener("resize", () => {
+function prekresliPoZmeneOkna() {
   upravVelikostCanvasu();
   vykresli();
+}
+
+window.addEventListener("resize", prekresliPoZmeneOkna);
+window.addEventListener("pageshow", prekresliPoZmeneOkna);
+window.visualViewport?.addEventListener("resize", prekresliPoZmeneOkna);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) prekresliPoZmeneOkna();
 });
 
 async function start() {
