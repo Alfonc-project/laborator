@@ -18,6 +18,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- Nezávislý rozbor a návrhy pro konzoli Domova `docs/NAVRH_KONZOLE_DOMOVA.md` (úkol `M-328ab34edad7`, Antigravity, Gemini, vysoké úsilí, 2026-12-27): pohled z kódu Domova (`745276d`) a živé session `laborator-agy` (chyby `inputBox()`/`type_message()` u `agy`, O(N²) v `RemoteHelper._data()`, chybějící `leaveCopyMode()` v `sendText()`, stránkování historie přes `#{history_size}`, read-only náhled bez souboje rozlišení, vyhledávání v historii, telemetrie) + srovnání s `oko/docs/NAVRH_KONZOLE.md`; výsledek poslán zprávou Domovu.
 - L1 CLI validátor a deterministický simulátor `platno/over-graf.mjs` (`npm run over-graf`, Gemini, Antigravity, vysoké úsilí, 2026-12-26) + testy `testy/over_graf.test.mjs`, sdílený validátor pro `platno/server.mjs`.
 - L1 Krok A4 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): lokální server `platno/server.mjs` (`npm run platno`) a interaktivní webové plátno `platno/web/` (sdílené `/jadro.mjs`, živé ladění fyziky, editor uzlů a vztahů, přepínač ukázek a předvoleb, ověřený import/export JSON `graph` v1) + integrační testy `testy/server.test.mjs`.
 - L1 Krok A3 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): adaptér `platno/adaptery/vztahy_ekosystemu.mjs` (reálná data `vztahy.json` → `graph` v1), ukázkové grafy `platno/ukazky/laborator_prompty.json` a `adel_vztahy.json`, registr `platno/ukazky/index.mjs` a testy `testy/ukazky.test.mjs`.
