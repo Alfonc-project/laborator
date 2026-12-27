@@ -119,7 +119,7 @@
    "group": "Kandidátské tvary",
    "name": "document v1 (hlavička dokumentu)",
    "kind": "tvar",
-   "maturity": "standard (řád)",
+   "maturity": "standard (Ústava v0.8 §4.8)",
    "where": "Knihovna",
    "links": "K18"
   },
@@ -375,9 +375,9 @@
    "group": "Nástroje a postupy",
    "name": "Zprávy mezi projekty a sessions (message v1, hooky na startu i za běhu, pojistky proti zacyklení, skill)",
    "kind": "nástroj + tvar",
-   "maturity": "1 projekt, ve vývěsce pro všechny",
+   "maturity": "standard (Ústava v0.8 §4.9)",
    "where": "Knihovna",
-   "links": "K35, V0014, V0016"
+   "links": "K35, V0014, V0016, V0024"
   },
   {
    "group": "Nástroje a postupy",
@@ -437,10 +437,10 @@
   },
   {
    "group": "Nástroje a postupy",
-   "name": "machine v1 (registr strojů: role, identita, adresy podle priority)",
+   "name": "machine v2 (registr strojů: role, identita, adresy podle priority)",
    "kind": "tvar + data",
-   "maturity": "1 projekt (Domov F2b.1, 2026-10-24)",
-   "where": "Domov schema/machine.v1.schema.json, výdej X:/pracovni/stroje/machines.json",
+   "maturity": "standard (Ústava v0.8 §4.11)",
+   "where": "schéma common/machine.v2.schema.json, data Domov, výdej X:/pracovni/stroje/machines.json",
    "links": "K34"
   },
   {

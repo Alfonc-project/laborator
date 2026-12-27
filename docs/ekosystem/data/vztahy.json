@@ -613,7 +613,7 @@
    "to": "domov",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "46 odkazů živých dokumentů",
+   "what": "43 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "knihovna:CLAUDE.md",
@@ -625,46 +625,12 @@
    "generated": true
   },
   {
-   "id": "G-oko-knihovna",
-   "from": "oko",
-   "to": "knihovna",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "42 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "oko:CLAUDE.md",
-    "oko:docs/DENIK.md",
-    "oko:docs/ekosystem/CLAUDE_ZAKLAD.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
-   "id": "G-laborator-knihovna",
-   "from": "laborator",
-   "to": "knihovna",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "40 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "laborator:CLAUDE.md",
-    "laborator:docs/ekosystem/CLAUDE_ZAKLAD.md",
-    "laborator:docs/ekosystem/data/README.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
    "id": "G-domov-knihovna",
    "from": "domov",
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "38 odkazů živých dokumentů",
+   "what": "41 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "domov:AGENTS.md",
@@ -676,12 +642,46 @@
    "generated": true
   },
   {
+   "id": "G-laborator-knihovna",
+   "from": "laborator",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "35 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:CLAUDE.md",
+    "laborator:docs/ekosystem/CLAUDE_ZAKLAD.md",
+    "laborator:docs/ekosystem/data/README.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-oko-knihovna",
+   "from": "oko",
+   "to": "knihovna",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "34 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "oko:CLAUDE.md",
+    "oko:docs/DENIK.md",
+    "oko:docs/ekosystem/CLAUDE_ZAKLAD.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
    "id": "G-forum-knihovna",
    "from": "forum",
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "38 odkazů živých dokumentů",
+   "what": "29 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "forum:diskuze/2026-12-27-tvar-planu/00-otazka.md",
@@ -715,7 +715,7 @@
    "to": "knihovna",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "23 odkazů živých dokumentů",
+   "what": "18 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
@@ -732,12 +732,12 @@
    "to": "oko",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "13 odkazů živých dokumentů",
+   "what": "14 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
+    "domov:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
     "domov:docs/ekosystem/STAV_EKOSYSTEMU_Z_KNIHOVNY.md",
-    "domov:docs/NAVRH_ROLE_OKO.md",
-    "domov:docs/STAV_EKOSYSTEMU.md"
+    "domov:docs/NAVRH_ROLE_OKO.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -749,12 +749,46 @@
    "to": "domov",
    "level": "dokumentace",
    "direction": "pouziva",
-   "what": "8 odkazů živých dokumentů",
+   "what": "11 odkazů živých dokumentů",
    "state": "plati",
    "sources": [
     "oko:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "oko:docs/NAVRH_OKO.md",
-    "oko:docs/PLAN_HLIDAC.md"
+    "oko:docs/ekosystem/README.md",
+    "oko:docs/NAVRH_OKO.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-laborator-domov",
+   "from": "laborator",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "8 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "laborator:docs/ekosystem/README.md",
+    "laborator:docs/LABORATOR_NAVRH.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-thinkcentre-domov",
+   "from": "thinkcentre",
+   "to": "domov",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "8 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "thinkcentre:CLAUDE.md",
+    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
+    "thinkcentre:docs/ekosystem/README.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -772,38 +806,6 @@
     "knihovna:docs/DENIK.md",
     "knihovna:ekosystem/DENIKY_A_PLANY_NAVRH.md",
     "knihovna:ekosystem/FILOZOFIE_EKOSYSTEMU.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
-   "id": "G-laborator-domov",
-   "from": "laborator",
-   "to": "domov",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "5 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "laborator:docs/ekosystem/KATALOG_EKOSYSTEMU.md",
-    "laborator:docs/LABORATOR_NAVRH.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
-   "id": "G-thinkcentre-domov",
-   "from": "thinkcentre",
-   "to": "domov",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "5 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "thinkcentre:CLAUDE.md",
-    "thinkcentre:docs/ekosystem/KATALOG_EKOSYSTEMU.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",
@@ -924,21 +926,6 @@
    "generated": true
   },
   {
-   "id": "G-knihovna-forum",
-   "from": "knihovna",
-   "to": "forum",
-   "level": "dokumentace",
-   "direction": "pouziva",
-   "what": "1 odkazů živých dokumentů",
-   "state": "plati",
-   "sources": [
-    "knihovna:ekosystem/DENIKY_A_PLANY_NAVRH.md"
-   ],
-   "since": null,
-   "basis": "vazby (krok 2), generováno",
-   "generated": true
-  },
-  {
    "id": "G-domov-laborator",
    "from": "domov",
    "to": "laborator",
@@ -1023,6 +1010,21 @@
    "state": "plati",
    "sources": [
     "forum:diskuze/2026-12-27-tvar-planu/1-gemini.md"
+   ],
+   "since": null,
+   "basis": "vazby (krok 2), generováno",
+   "generated": true
+  },
+  {
+   "id": "G-forum-thinkcentre",
+   "from": "forum",
+   "to": "thinkcentre",
+   "level": "dokumentace",
+   "direction": "pouziva",
+   "what": "1 odkazů živých dokumentů",
+   "state": "plati",
+   "sources": [
+    "forum:diskuze/2026-12-27-ustava-v08/zaver.md"
    ],
    "since": null,
    "basis": "vazby (krok 2), generováno",

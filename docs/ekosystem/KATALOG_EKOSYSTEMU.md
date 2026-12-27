@@ -75,7 +75,7 @@ v profilu a Knihovna posune zralost.
 | `principal` v1 | tvar | 1 projekt (Edo má vlastní CRM s tiery) | Domov | K5 |
 | `auth_policy`, `trusted_device`, `device`, `invite` v1 | tvar | 1 projekt | Domov | K6, K7 |
 | `session` v1 | tvar | 1 projekt (F2.6, 2026-10-23) | Domov | K28 |
-| `document` v1 (hlavička dokumentu) | tvar | standard (řád) | Knihovna | K18 |
+| `document` v1 (hlavička dokumentu) | tvar | standard (Ústava v0.8 §4.8) | Knihovna | K18 |
 | `vyveska_manifest` v1 | tvar | 1 projekt | Knihovna | — |
 | **Vzory a moduly v kódu** | | | | |
 | Zapisovač health per komponenta | modul | 1 projekt (Edo má vlastní v1) | Domov | Ústava §4.4 |
@@ -109,7 +109,7 @@ v profilu a Knihovna posune zralost.
 | Inventura dokumentů (otisky, kopie, verze napříč zdroji) | nástroj | 1 projekt | Knihovna | K1 |
 | Kartotéka: rejstřík, hledání, přehled naživo | nástroj | 1 projekt | Knihovna | ADR 0004, K26 |
 | Nástěnka práce (kdo z sessions co dělá) | nástroj | 1 projekt, ve vývěsce pro všechny | Knihovna | K27, V0013 |
-| Zprávy mezi projekty a sessions (`message` v1, hooky na startu i za běhu, pojistky proti zacyklení, skill) | nástroj + tvar | 1 projekt, ve vývěsce pro všechny | Knihovna | K35, V0014, V0016 |
+| Zprávy mezi projekty a sessions (`message` v1, hooky na startu i za běhu, pojistky proti zacyklení, skill) | nástroj + tvar | standard (Ústava v0.8 §4.9) | Knihovna | K35, V0014, V0016, V0024 |
 | Strážce záloh (hook, pravidla jako data) + ochrana záloh ve třech vrstvách | nástroj + postup | 1 projekt, ve vývěsce pro všechny | Knihovna | V0015 |
 | `AGENTS.md` — pokyny pro agenty mimo Claude Code (Codex, Gemini): čti základ, ruční strážce, nástěnka a zprávy s vlastním `--id` | postup | návrh → 1 projekt (oko, laborator, 2026-12-19) | Knihovna | `oko/AGENTS.md`; do vývěsky, až se osvědčí |
 | Ověřování záloh (`backup_audit` v1; týdně noční snímek; `backup.verified` / `backup.verify_failed`, `verify` v profilu, `alert_policy` `backup_verify`) — Pi ověřuje i zálohy ostatních projektů | postup + tvar | 1 projekt (Domov, na Pi běží od 2026-12-01: 14 cílů v `config/backup_audit.json`, první běh vše v pořádku; nový cíl = řádek Domovu) | Domov | kandidát `backup_audit` v1 Domova, úkol `M-54d838e18760` |
@@ -117,7 +117,7 @@ v profilu a Knihovna posune zralost.
 | Balík Čítárny: oddíly, odkazy, texty, slovník štítků (`kartoteka_tags` v2) | tvar | převzato (Knihovna vydává, Domov Č2–Č4c čte) | Knihovna `kartoteka/vydej/` → Domov | K31, Čítárna |
 | `document_annotation` v1 (štítky a poznámky jako proud) | tvar | převzato (Domov drží a zrcadlí, Knihovna čte) | Domov `stav/citarna/`, NAS `X:/pracovni/citarna/` | K32 |
 | `collection` v1 (oblíbené a sbírky napříč typy) | tvar | 1 projekt (Domov Č5, schváleno 2026-10-24) | Domov `schema/collection.v1.schema.json` | K33 |
-| `machine` v1 (registr strojů: role, identita, adresy podle priority) | tvar + data | 1 projekt (Domov F2b.1, 2026-10-24) | Domov `schema/machine.v1.schema.json`, výdej `X:/pracovni/stroje/machines.json` | K34 |
+| `machine` v2 (registr strojů: role, identita, adresy podle priority) | tvar + data | standard (Ústava v0.8 §4.11) | schéma `common/machine.v2.schema.json`, data Domov, výdej `X:/pracovni/stroje/machines.json` | K34 |
 | Soukromý balík projektu (`scope: private` + `owner` = principal Domova) | vzor | návrh (Knihovna Adel hotová, Domov Č7 čeká) | Knihovna `X:/pracovni/citarna/soukrome/` | K31, Čítárna §2a |
 
 ---
@@ -167,7 +167,7 @@ v profilu a Knihovna posune zralost.
 **Vazby:** K5–K7, Ústava §6 (tier je vlastnost principalu), servisní účty strojů.
 **Kdo může vzít:** OKO (přihlášení, servisní účty, zvaní agentů); Edo po obnovení (jeho CRM s tiery je druhá instance identity).
 
-### `document` v1 — tvar · standard (řád)
+### `document` v1 — tvar · standard (Ústava §4.8)
 **Co to je:** YAML hlavička každého základního dokumentu (`type`, `schema_version`, `kind`, `project`, `version`, `updated`, `status`, `superseded_by`, `ustava`).
 **Odkud brát:** `vyveska/RAD_DOKUMENTACE.md` §2, schéma `vyveska/schema/document.v1.schema.json`, šablony `vyveska/sablony/`.
 
@@ -317,7 +317,7 @@ do svého proudu na Pi (originál od V0017, kopie na NAS dělá Pi), bez Pi odch
 Za běhu (V0016) hooky vloží nové zprávy do kontextu a před koncem odpovědi jednou připomenou nevyřízené; pojistky proti
 zacyklení (vlákno nejvýš 6 zpráv, nejvýš 10 zpráv agentům za hodinu, hooky nic neposílají).
 Vzor: Edovy schránky (`EDO_ARCHITEKTURA_v0_2` §6.1), tady poprvé v provozu. **Odkud brát:** vývěska `nastroje/zpravy.mjs`,
-instalace `nastroje/nainstaluj-zpravy.mjs`, skill `nastroje/zpravy-skill.md`, schéma `data/schema/message.v1.schema.json`,
+instalace `nastroje/nainstaluj-zpravy.mjs`, skill `nastroje/zpravy-skill.md`, schéma `common/message.v1.schema.json`,
 pravidlo `CLAUDE_ZAKLAD.md` §7b (V0014). **Kdo může vzít:** každý projekt; Edo převezme ověřené principy pro manažery.
 
 ### Strážce záloh — nástroj + postup · 1 projekt

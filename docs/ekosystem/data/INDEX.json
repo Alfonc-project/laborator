@@ -8,21 +8,21 @@
    "type": "ecosystem_status",
    "schema_version": 1,
    "items": 7,
-   "sha256": "82929a47ebd1987f0289b1010d1c06786655b859d1c4a62b73ee596e372934d3"
+   "sha256": "fd0ec8ef6ffe93c395a427a521b7feea0b448f5bcb0aab043956cf5ccea7a47b"
   },
   {
    "path": "vyhlasky.json",
    "type": "notices",
    "schema_version": 1,
-   "items": 23,
-   "sha256": "0609085425152aba3fcaa0cb6d1b64f640f94d7320cca5ce1407276cddbcc56d"
+   "items": 24,
+   "sha256": "971bdde0e372c44cf3aaeed4123541c971b213b86daff4174775733cf358661f"
   },
   {
    "path": "katalog.json",
    "type": "catalog",
    "schema_version": 1,
    "items": 56,
-   "sha256": "42b8f29070388ee93e1f72ec646a3905101ad59ac1e0c6eb7dfa7213e0ec98c4"
+   "sha256": "4c9f124d2bccfa7ac8b32a72efa5b64f0ac9679c75d4b2ce82057e361d3e12e3"
   },
   {
    "path": "kandidati.json",
@@ -36,14 +36,14 @@
    "type": "relations",
    "schema_version": 1,
    "items": 64,
-   "sha256": "2d37a16dda89ed167afa2a00ba89cb1e87dbcf2bb1191bca8c8ff476c3280876"
+   "sha256": "30d78cc4fee57cd8f08d746b277cac0d7dca512c9d7539928b42f24d05abc57e"
   },
   {
    "path": "kartoteka.json",
    "type": "kartoteka",
    "schema_version": 2,
-   "items": 568,
-   "sha256": "ed0c9e54af3d0547ebfe919e14e63bc12f0cf09f678a5187582894c0b7e12cbe"
+   "items": 581,
+   "sha256": "81c91f57e8d4b6e7c66038b70f685f91857e1fb443ed48d71e0a2107e01c45ba"
   },
   {
    "path": "projekty.json",
@@ -57,7 +57,7 @@
    "type": "project_documents",
    "schema_version": 1,
    "items": 8,
-   "sha256": "24f556113ce014e8c34730786d51c5956e425a65c9150907e1036d9edd66a02c"
+   "sha256": "3adc363d1a5d8fbca56680cdc388e61b90ab798cfe12d0e2358ae377c6416c98"
   }
  ]
 }

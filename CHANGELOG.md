@@ -7,7 +7,7 @@ version: null
 updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 ---
 
 # Changelog
@@ -26,6 +26,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 - L1 Krok A1 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát Ústavy `graph` v1 pro sdílené plátno volných a silových grafů — Laboratoř, `adel-4x`, Domov Admin) a testy `testy/graph.test.mjs`.
 
 ### Změněno
+- Vývěska Knihovny aktualizována na `43d2ae1` a provedena povinná vyhláška V0024 — Ústava ekosystému v0.8 (Antigravity, Gemini, vysoké úsilí, 2026-12-27): 96 souborů ověřeno proti `MANIFEST.json`; aktualizovány odkazy na Ústavu v0.8 (`CLAUDE.md`, `docs/PROFIL.md`, `docs/ARCHITEKTURA.md`, `docs/STAV.md`), převzata šablona `AGENTS.md` 0.1.1 (§3 pravidlo pro zprávy od `adam`), obnoven skill `zpravy` (`nainstaluj-zpravy.mjs --id laborator-gemini-thinkcentre`), zapsáno známé riziko k §6.2 bodům 5–6 do `docs/ARCHITEKTURA.md` a `docs/STAV.md`, a V0024 potvrzena v `docs/PROFIL.md`.
 - Vývěska Knihovny aktualizována na `40a41ea` a potvrzena vyhláška V0023 (Antigravity, Gemini, vysoké úsilí, 2026-12-27): 87 souborů ověřeno proti `MANIFEST.json` (staženo novým skriptem přímo z NAS přes SSH); `zpravy.mjs` a `nastenka.mjs` rozpoznávají projekty s pomlčkou ve jménu podle `data/projekty.json`, V0023 zapsána jako `provedeno` v `docs/PROFIL.md`.
 - Vývěska Knihovny aktualizována na `39baf2f` (Antigravity, Gemini, vysoké úsilí, 2026-12-27): 86 souborů ověřeno proti `MANIFEST.json`; opravený `stahni-vyvesku.sh` (NAS/SSH), `--id` v `nainstaluj-zpravy.mjs`, `UVEDENI_AGENTA.md` 0.1.1, aktuální data ekosystému (59 vazeb ve `vztahy.json`, stav projektů z 27. 12.); vyhlášky zůstávají na V0022 (všechny potvrzené v `docs/PROFIL.md`).
 - Webové plátno `platno/web/` (Antigravity, Gemini, vysoké úsilí, 2026-12-27): stavový banner přesunut jako plovoucí nad plátno (viditelný i při sbaleném panelu na mobilu), editor vztahů zachovává a zpřístupňuje `min_distance`/`max_distance`, ukládání konceptu do `localStorage` při všech úpravách, přidání/smazání uzlu či vztahu neresetuje kameru, přepnutí mezi režimy `force`/`free` dosazuje odpovídající výchozí gravitaci a tlumení.

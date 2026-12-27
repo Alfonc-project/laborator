@@ -2,7 +2,7 @@
  "type": "ecosystem_status",
  "schema_version": 1,
  "source": "knihovna",
- "constitution": "0.7.0",
+ "constitution": "0.8.0",
  "descriptor": 3,
  "projects": [
   {
@@ -111,11 +111,15 @@
     {
      "number": "V0023",
      "mandatory": false
+    },
+    {
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
     "deskriptor v1 < v3",
-    "Ústava 0.5 < platná 0.7.0",
+    "Ústava 0.5 < platná 0.8.0",
     "vývěska nestažena",
     "profil chybí",
     "nepotvrzená povinná vyhláška"
@@ -126,9 +130,9 @@
    "state": "aktivni",
    "version": "0.10.0",
    "last_commit": {
-    "hash": "745276d",
+    "hash": "9338e27",
     "date": "2026-12-27",
-    "message": "Plán Diskuze agentů, deník a stav po vydání Domov Admin 0.85.0"
+    "message": "Konzole: text i Enter jen do session, kde se zmáčklo Odeslat, rozepsaný text u každé zvlášť"
    },
    "descriptor_version": 3,
    "components": [
@@ -136,16 +140,18 @@
     "admin"
    ],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (1 norem)",
+   "notice_board": "zastaralá (11 norem)",
    "profile": "ano",
    "pending_notices": [
     {
-     "number": "V0023",
-     "mandatory": false
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
-    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+    "Ústava 0.7.0 < platná 0.8.0",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, USTAVA_EKOSYSTEMU.md, common/README.md, common/document.v1.schema.json, common/ecosystem_service.v1.schema.json, common/library_index.v1.schema.json, common/machine.v2.schema.json, common/message.v1.schema.json, common/nastenka_zaznam.v1.schema.json, schema/document.v1.schema.json, vyhlasky/V0024-ustava-v0.8.md",
+    "nepotvrzená povinná vyhláška"
    ]
   },
   {
@@ -153,13 +159,13 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "3e300e3",
+    "hash": "cc403ed",
     "date": "2026-12-27",
-    "message": "Zprávy a nástěnka poznají projekt s pomlčkou (adel-4x), vyhláška V0023"
+    "message": "BREAKING: Ústava ekosystému v0.8, common v0.8.0, základ 0.2.14 a vyhláška V0024"
    },
    "descriptor_version": null,
    "components": [],
-   "constitution": "v0.7.0 (shodná s vydáním)",
+   "constitution": "v0.8.0 (shodná s vydáním)",
    "notice_board": "originál",
    "profile": "ano",
    "pending_notices": [],
@@ -170,23 +176,25 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "cb34758",
+    "hash": "8e81f50",
     "date": "2026-12-27",
-    "message": "Postup ostré zkoušky H5 (Dell po výpadku proudu, vypnutí Pi)"
+    "message": "V0023: nová vývěska, zprávy a nástěnka poznají projekt s pomlčkou"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (1 norem)",
+   "notice_board": "zastaralá (11 norem)",
    "profile": "ano",
    "pending_notices": [
     {
-     "number": "V0023",
-     "mandatory": false
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
-    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+    "Ústava 0.7.0 < platná 0.8.0",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, USTAVA_EKOSYSTEMU.md, common/README.md, common/document.v1.schema.json, common/ecosystem_service.v1.schema.json, common/library_index.v1.schema.json, common/machine.v2.schema.json, common/message.v1.schema.json, common/nastenka_zaznam.v1.schema.json, schema/document.v1.schema.json, vyhlasky/V0024-ustava-v0.8.md",
+    "nepotvrzená povinná vyhláška"
    ]
   },
   {
@@ -194,23 +202,25 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "4ab756e",
+    "hash": "c26be69",
     "date": "2026-12-27",
-    "message": "Vývěska Knihovny 39baf2f (vyhlášky stále V0001–V0022, opravený stahni-vyvesku a data z 27. 12.)"
+    "message": "Návrh zlepšení konzole Domova z pohledu Laboratoře (M-328ab34edad7)"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (1 norem)",
+   "notice_board": "zastaralá (11 norem)",
    "profile": "ano",
    "pending_notices": [
     {
-     "number": "V0023",
-     "mandatory": false
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
-    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+    "Ústava 0.7.0 < platná 0.8.0",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, USTAVA_EKOSYSTEMU.md, common/README.md, common/document.v1.schema.json, common/ecosystem_service.v1.schema.json, common/library_index.v1.schema.json, common/machine.v2.schema.json, common/message.v1.schema.json, common/nastenka_zaznam.v1.schema.json, schema/document.v1.schema.json, vyhlasky/V0024-ustava-v0.8.md",
+    "nepotvrzená povinná vyhláška"
    ]
   },
   {
@@ -218,23 +228,25 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "a393ea7",
+    "hash": "603554e",
     "date": "2026-12-27",
-    "message": "A0: návrh zkoušky změny podrobnosti města mimo mapu"
+    "message": "A0: vlastní iniciativa hrdinů podle vah bez LLM"
    },
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (1 norem)",
+   "notice_board": "zastaralá (11 norem)",
    "profile": "ano",
    "pending_notices": [
     {
-     "number": "V0023",
-     "mandatory": false
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
-    "vývěska zastaralá: vyhlasky/V0023-projekt-s-pomlckou.md"
+    "Ústava 0.7.0 < platná 0.8.0",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, USTAVA_EKOSYSTEMU.md, common/README.md, common/document.v1.schema.json, common/ecosystem_service.v1.schema.json, common/library_index.v1.schema.json, common/machine.v2.schema.json, common/message.v1.schema.json, common/nastenka_zaznam.v1.schema.json, schema/document.v1.schema.json, vyhlasky/V0024-ustava-v0.8.md",
+    "nepotvrzená povinná vyhláška"
    ]
   },
   {
@@ -249,7 +261,7 @@
    "descriptor_version": null,
    "components": [],
    "constitution": "v0.7.0 (shodná s vydáním)",
-   "notice_board": "zastaralá (6 norem)",
+   "notice_board": "zastaralá (16 norem)",
    "profile": "ano",
    "pending_notices": [
     {
@@ -271,10 +283,15 @@
     {
      "number": "V0023",
      "mandatory": false
+    },
+    {
+     "number": "V0024",
+     "mandatory": true
     }
    ],
    "problems": [
-    "vývěska zastaralá: CLAUDE_ZAKLAD.md, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md, vyhlasky/V0022-cesty-hooku.md, vyhlasky/V0023-projekt-s-pomlckou.md",
+    "Ústava 0.7.0 < platná 0.8.0",
+    "vývěska zastaralá: CLAUDE_ZAKLAD.md, USTAVA_EKOSYSTEMU.md, common/README.md, common/document.v1.schema.json, common/ecosystem_service.v1.schema.json, common/library_index.v1.schema.json, common/machine.v2.schema.json, common/message.v1.schema.json, common/nastenka_zaznam.v1.schema.json, schema/document.v1.schema.json, vyhlasky/V0019-prostor-pro-sessions.md, vyhlasky/V0020-cerstvost-kopie.md, vyhlasky/V0021-pokyny-pro-agenty.md, vyhlasky/V0022-cesty-hooku.md, vyhlasky/V0023-projekt-s-pomlckou.md, vyhlasky/V0024-ustava-v0.8.md",
     "nepotvrzená povinná vyhláška"
    ]
   }

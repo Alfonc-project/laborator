@@ -324,6 +324,23 @@
    "deadline": null,
    "relates_to": "V0014",
    "path": "vyveska/vyhlasky/V0023-projekt-s-pomlckou.md"
+  },
+  {
+   "number": "V0024",
+   "title": "Ústava ekosystému v0.8 (BREAKING: vlastní data člověka)",
+   "severity": "povinne",
+   "applies_to": [
+    "domov",
+    "oko",
+    "laborator",
+    "adel-4x",
+    "thinkcentre",
+    "edo"
+   ],
+   "issued": "2026-12-27",
+   "deadline": null,
+   "relates_to": "ustava/v0.8.0",
+   "path": "vyveska/vyhlasky/V0024-ustava-v0.8.md"
   }
  ]
 }

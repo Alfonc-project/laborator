@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/machine.v2.schema.json",
+  "title": "Machine",
+  "description": "Stroj ekosystému, Ústava §4.11: role s vypínačem, systémy na něm nainstalované, schopnosti a cesty k němu. Přepisovaný snímek. Podobu bez provozních údajů (macs, host_keys, console) musí označit obálka.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "schema_version",
+    "id",
+    "label",
+    "kind",
+    "host_id",
+    "roles",
+    "features",
+    "macs",
+    "systems",
+    "active_system",
+    "power",
+    "online",
+    "last_seen",
+    "addresses",
+    "updated_at"
+  ],
+  "properties": {
+    "type": {
+      "const": "machine"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "$ref": "common.defs.schema.json#/$defs/identifier",
+      "description": "Jméno stroje v ekosystému, stálé."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "computer",
+        "nas",
+        "phone",
+        "vm"
+      ]
+    },
+    "host_id": {
+      "anyOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stroj, na kterém virtuálka běží; jinak null."
+    },
+    "roles": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "enabled",
+          "changed_at"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.defs.schema.json#/$defs/identifier"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "changed_at": {
+            "$ref": "common.defs.schema.json#/$defs/nullable_timestamp"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "access",
+          "agents",
+          "console",
+          "power",
+          "workspace"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Dopočítá server: sjednocení funkcí zapnutých rolí (machine_role)."
+    },
+    "macs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$"
+      },
+      "uniqueItems": true
+    },
+    "systems": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "os",
+          "arch",
+          "hostname",
+          "tailscale_node",
+          "host_keys",
+          "console",
+          "module",
+          "capabilities",
+          "last_seen"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.defs.schema.json#/$defs/identifier"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "os": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "arch": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "hostname": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "tailscale_node": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "host_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SHA256:[A-Za-z0-9+/]{43}$"
+            },
+            "uniqueItems": true
+          },
+          "console": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "user",
+                  "port"
+                ],
+                "properties": {
+                  "user": {
+                    "type": "string",
+                    "pattern": "^[a-z_][a-z0-9_-]{0,31}$"
+                  },
+                  "port": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65535
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null = na systém konzole nevede."
+          },
+          "module": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version",
+                  "reported_at"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                  },
+                  "reported_at": {
+                    "$ref": "common.defs.schema.json#/$defs/timestamp"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null = systém modul nemá."
+          },
+          "capabilities": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "version",
+                "status",
+                "detail",
+                "params"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "common.defs.schema.json#/$defs/dotted_name"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "available",
+                    "unavailable"
+                  ]
+                },
+                "detail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "params": {
+                  "type": "object",
+                  "description": "Vlastnosti schopnosti, tvar podle id."
+                }
+              }
+            },
+            "description": "Položky jako v capabilities v1."
+          },
+          "last_seen": {
+            "$ref": "common.defs.schema.json#/$defs/nullable_timestamp"
+          }
+        }
+      }
+    },
+    "active_system": {
+      "anyOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Systém, který se ozval naposledy."
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wake",
+        "suspend",
+        "poweroff"
+      ],
+      "properties": {
+        "wake": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "null = neví se."
+        },
+        "suspend": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "null = neví se."
+        },
+        "poweroff": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "null = neví se."
+        }
+      }
+    },
+    "online": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "last_seen": {
+      "$ref": "common.defs.schema.json#/$defs/nullable_timestamp"
+    },
+    "addresses": {
+      "type": "array",
+      "description": "Cesty ke stroji v pořadí zkoušení.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "host",
+          "system",
+          "source",
+          "seen_at"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lan",
+              "tailscale",
+              "mdns"
+            ]
+          },
+          "host": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "system": {
+            "anyOf": [
+              {
+                "$ref": "common.defs.schema.json#/$defs/identifier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Systém, kterému adresa patří; null = celému stroji."
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,31}$"
+          },
+          "seen_at": {
+            "$ref": "common.defs.schema.json#/$defs/nullable_timestamp"
+          }
+        }
+      }
+    },
+    "updated_at": {
+      "$ref": "common.defs.schema.json#/$defs/timestamp"
+    }
+  }
+}

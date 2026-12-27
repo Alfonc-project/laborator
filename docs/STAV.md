@@ -7,7 +7,7 @@ version: null
 updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 ---
 
 # Stav projektu
@@ -21,7 +21,7 @@ ustava: 0.7.0
 
 ## Hotovo
 
-- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `40a41ea`, vyhlášky V0001–V0023, `AGENTS.md` (šablona 0.1.0), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
+- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `43d2ae1`, vyhlášky V0001–V0024 (Ústava v0.8), `AGENTS.md` (šablona 0.1.1), `GEMINI.md`, hooky `.claude/`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
 - **L1 Krok A1–A4 hotové:** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1), deterministické fyzikální jádro `platno/jadro.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` (`npm run platno`) + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, rychlá lišta výběru, auto-save v `localStorage`).
 - **CLI kotva:** `platno/over-graf.mjs` (`npm run over-graf`), sdílená validace i pro server; celkem `npm test` 18/18.
 - **Konzole Domova (`M-328ab34edad7`):** dokončen nezávislý pohled a návrh Laboratoře v `docs/NAVRH_KONZOLE_DOMOVA.md` (včetně srovnání s `oko/docs/NAVRH_KONZOLE.md`), výsledek poslán zprávou Domovu a úkol vyřízen (2026-12-27).
@@ -39,3 +39,4 @@ Nic (session uzavřena 2026-12-26; zkušební server plátna zastaven, pro zít�
 ## Známé problémy
 
 - V kódu žádné.
+- **Známé riziko (Ústava v0.8 §6.2 body 5–6, podrobnosti `docs/ARCHITEKTURA.md`):** přímý SSH přístup na Pi bez podpisu odesílatele a společný uživatelský účet agentů na ThinkCentru; vynucení cílem a oddělenými účty vyřeší návrh Domova a izolace stupně B.

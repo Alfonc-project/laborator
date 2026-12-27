@@ -4,10 +4,10 @@ schema_version: 1
 kind: pokyny
 project: laborator
 version: 0.2.0
-updated: 2026-12-26
+updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 ---
 
 # CLAUDE.md — Laboratoř

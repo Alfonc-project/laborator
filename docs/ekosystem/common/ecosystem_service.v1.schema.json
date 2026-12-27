@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knihovna.local/common/ecosystem_service.v1.schema.json",
+  "title": "EcosystemService",
+  "description": "Služba ekosystému a její držitel, Ústava §4.11: co ekosystém potřebuje, aby někdo dělal, a kdo to dělá právě teď. Adresy nenese, ty má registr strojů.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "schema_version",
+    "id",
+    "label",
+    "portable",
+    "roles",
+    "holder",
+    "changed_at",
+    "changed_by"
+  ],
+  "properties": {
+    "type": {
+      "const": "ecosystem_service"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.defs.schema.json#/$defs/identifier"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "portable": {
+      "type": "boolean",
+      "description": "false = seznam držitele jen popisuje, předat jinam nejde."
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true,
+      "description": "Držitelem smí být stroj s aspoň jednou z těchto rolí zapnutou. Role oko smí držet kteroukoli službu, nevypisuje se."
+    },
+    "holder": {
+      "description": "Nejvýš jeden. null = zatím nikdo.",
+      "anyOf": [
+        {
+          "title": "MachineHolder",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "machine_id",
+            "system_id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "machine"
+            },
+            "machine_id": {
+              "$ref": "common.defs.schema.json#/$defs/identifier"
+            },
+            "system_id": {
+              "$ref": "common.defs.schema.json#/$defs/identifier"
+            }
+          }
+        },
+        {
+          "title": "ExternalHolder",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "external"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changed_at": {
+      "$ref": "common.defs.schema.json#/$defs/nullable_timestamp",
+      "description": "Kdy se držitel naposledy změnil; null = výchozí stav."
+    },
+    "changed_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z]{1,3}_[a-z0-9]{6,32}$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Principal, který držitele změnil (jen člověk)."
+    }
+  }
+}

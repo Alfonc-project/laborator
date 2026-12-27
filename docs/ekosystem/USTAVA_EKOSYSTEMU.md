@@ -3,19 +3,19 @@ type: document
 schema_version: 1
 kind: ustava
 project: knihovna
-version: 0.7.0
-updated: 2026-10-22
+version: 0.8.0
+updated: 2026-12-27
 status: active
 superseded_by: null
-ustava: 0.7.0
+ustava: 0.8.0
 ---
 
 # Ústava ekosystému
 
-*Závazný cross-project kontrakt. Definuje **minimální rámec**, který musí splnit každý projekt — současný (Edo, OKO, Knihovna) i budoucí — aby byl součástí ekosystému a dal se na něm stavět. Sjednocuje normy rozeseté po specifikacích OKO a Knihovny.*
+*Závazný cross-project kontrakt. Definuje **minimální rámec**, který musí splnit každý projekt — současný i budoucí — aby byl součástí ekosystému a dal se na něm stavět. Sjednocuje normy rozeseté po specifikacích OKO a Knihovny.*
 
-**Verze:** 0.7
-**Status:** základní dokument ekosystému (2026-06-28, revize 2026-10-22). Originál a schválenou verzi vydává Knihovna ve vývěsce (§7). Živý, ale **mění se pomalu** — je to ústava, ne katalog featur. Verzovaný (semver, viz §7; changelog §12).
+**Verze:** 0.8
+**Status:** základní dokument ekosystému (2026-06-28, revize 2026-12-27). Originál a schválenou verzi vydává Knihovna ve vývěsce (§7). Živý, ale **mění se pomalu** — je to ústava, ne katalog featur. Verzovaný (semver, viz §7; changelog v samostatném souboru, §12).
 
 > **Pozor na dvě „ústavy".** Tahle ústava řídí *interoperabilitu mezi projekty*. Edova vlastní ústava (immutable core agenta v `EDO_BEZPECNOST_SEBEMODIFIKACE_A_OBNOVY`) řídí *vnitřní invarianty Eda* a do téhle nepatří. Různé vrstvy, různé domény.
 
@@ -23,7 +23,7 @@ ustava: 0.7.0
 
 ## 0. Co ústava je a co není
 
-**Je:** nejmenší množina pravidel a kontraktů, kterou projekt musí ctít, aby si s ostatními rozuměl — formáty dat, konvence API, jak se připojí k OKO, přístupový model, verzování.
+**Je:** nejmenší množina pravidel a kontraktů, kterou projekt musí ctít, aby si s ostatními rozuměl — formáty dat, konvence API, jak se připojí k OKO, přístupový model, hranice mezi agenty, verzování.
 
 **Není:** katalog funkcí, návod, ani předpis vnitřní architektury projektu. Nestandardizuje, jak projekt funguje uvnitř — jen jak komunikuje navenek. (Záměrné hranice viz §10.)
 
@@ -33,20 +33,23 @@ Vůdčí zásada: **standardizuj jen to, co teď reálně potřebuje interoperab
 
 ## 1. Základní principy (invarianty ekosystému)
 
-Šest závazků, které sdílí každý projekt:
+Sedm závazků, které sdílí každý projekt:
 
 1. **Data vs. displej.** Projekt vystavuje *data*, ne obrazovky. Logika počítá v nástroji; displej jen kreslí. Každý další displej (web, appka) je tím levný.
-2. **Generický shell + adaptér.** OKO je projektově-agnostický shell. Každý projekt dodá *adaptér* (§2), který deklaruje, co vystavuje. Přidat projekt = napsat adaptér, ne sáhnout do shellu.
+2. **Generický shell + adaptér.** OKO je projektově-agnostický shell. Projekt, který chce být z OKO ovládaný, dodá *adaptér* (§2), který deklaruje, co vystavuje. Přidat projekt = napsat adaptér, ne sáhnout do shellu.
 3. **Knihovna drží kód a normy, ne data.** Sdílený *modul* je kód. *Data* (zálohy, paměť, stav) patří projektu. Hranice: modul = kód; záloha = data.
-4. **Normy teď, moduly potom.** Datové formáty a konvence se dohodnou *dopředu* (kvůli kompatibilitě). Sdílené *moduly* se extrahují *pozdě* — pravidlo dvou projektů (§8).
+4. **Normy teď, moduly potom.** Datový formát se dohodne, *jakmile ho má číst druhý projekt* (§4), ne až se obě strany rozejdou. Sdílené *moduly* se extrahují *pozdě* — pravidlo dvou projektů (§8).
 5. **Trvanlivost je věc projektu.** Každý projekt si zodpovídá za vlastní zálohy a obnovu. Referenční model je Edova vrstva obnovy (immutable append-only zálohy, time-deep, dumb-seed, paměť a kód jako oddělené domény). Ekosystém ji nestředí.
-6. **Dokumentace žije u svého projektu.** Docs leží vedle kódu projektu (proti driftu). Centralizuje se *pohled* (panel dokumentace v OKO), ne *úložiště*. Výjimka: docs, co nepatří žádnému projektu (tahle ústava, ekosystémové normy) — ty žijí v Knihovně.
+6. **Dokumentace žije u svého projektu.** Docs leží vedle kódu projektu (proti driftu). Centralizuje se *pohled* (panel dokumentace v OKO), ne *úložiště*. Výjimka: docs, co nepatří žádnému projektu (tahle ústava, ekosystémové normy) — ty žijí v Knihovně. **Projekt určuje, co se z jeho repa smí zveřejnit** *(v0.8)*; kdo dokumenty zobrazuje, se tím řídí.
+7. **Role, ne stroje** *(v0.8)*. Pravidla, tvary a kód mluví o *roli* nebo *službě* („kdo drží zprávy"), ne o konkrétním stroji. Kdo ji drží teď, je údaj, který se čte (§4.11), ne konstanta v kódu.
 
 ---
 
 ## 2. Kontrakt adaptéru projektu
 
-Aby byl projekt ovladatelný z OKO, jeho adaptér **deklaruje**:
+**Adaptér je dobrovolný** *(v0.8)*. Potřebuje ho jen projekt, který chce být z OKO **ovládaný**. Kdo data jen vystavuje, vystačí s deskriptorem, health a proudy (§3, §4) a v deskriptoru má `adapter_path: null`. Strojový formát adaptéru zatím není (§11).
+
+Adaptér **deklaruje**:
 
 - **Připojení** — kam a jak (SSH / API přes Tailscale).
 - **Datové feedy** — logy, statistiky, stav; každý typovaný proud, který umí panel zobrazit (§4).
@@ -62,7 +65,7 @@ Co nejvíc panelů ať je *obecných s projektovými daty* (log viewer, graf met
 
 ## 3. Deskriptor projektu
 
-Každý projekt má strojově čitelný deskriptor — „občanku" pro ekosystém. Minimálně:
+Každý projekt, který provozuje službu (§9), má strojově čitelný deskriptor — „občanku" pro ekosystém. Minimálně:
 
 ```json
 {
@@ -84,6 +87,7 @@ Každý projekt má strojově čitelný deskriptor — „občanku" pro ekosyst�
 }
 ```
 
+- **`project`** *(v0.8)* — id projektu podle **registru projektů**, který vede Knihovna. Smí obsahovat pomlčku (`adel-4x`). **Id se nikdy neodvozuje dělením jiného textu podle oddělovače;** z id session se projekt pozná jako nejdelší id z registru, kterým začíná.
 - `min_tier_default` — minimální tier (§6), který projekt vyžaduje pro *jakýkoliv* přístup, pokud akce neurčí jinak. Podlaha, ne strop.
 - **`health_path`** *(v0.6)* — **adresář** s health záznamy komponent (§4.4). Konzument v něm hledá `<component>.json` pro každou deklarovanou komponentu (jméno souboru = její `id`).
 - **`streams_path`** *(v0.7, dřív `metrics_path`)* — adresář s append-only proudy **všech** kanonických záznamů (§4.1 metrika, §4.2 event, §4.5 `llm_usage`). Rozložení souborů a retence: §4.7.
@@ -100,13 +104,20 @@ Každý projekt má strojově čitelný deskriptor — „občanku" pro ekosyst�
 
 Kanonické tvary. Kdo vystavuje tato data, vystavuje je takto.
 
+**Kdy se nový tvar stane kanonickým** *(v0.8)*. Tvary z dřívějších verzí zůstávají. Pro nový musí platit všechno:
+1. má **producenta a doloženého čtenáře z jiného projektu** (kód, ne záměr),
+2. má **jediné schéma** ve `common` (§8); projekty ho přebírají beze změny,
+3. **producent i čtenář se proti němu testují.**
+
+Co podmínky nesplňuje, zůstává tvarem svého projektu a eviduje ho katalog. Kanonický je *kontrakt mezi projekty*, ne každá datová sada jedné appky.
+
 > **Ukázky jsou ilustrativní** — hodnoty nejsou živá data a nemají se číst jako fakt o konkrétním projektu.
 
 ### 4.0 Samopopisnost: každý záznam nese `type` + `schema_version`
 
 **Každý kanonický záznam povinně nese dvě pole:**
 
-- `type` — který z kanonických tvarů to je (`metric` / `event` / `notification` / `health` / `descriptor` / `llm_usage`).
+- `type` — který z kanonických tvarů to je (`metric`, `event`, `notification`, `health`, `descriptor`, `llm_usage`, od v0.8 i `document`, `message`, `nastenka_zaznam`, `ecosystem_service`, `machine`, `library_index`).
 - `schema_version` — celé číslo, verze *toho tvaru*.
 
 Důvod: kanonické záznamy žijí v **append-only proudech, které přežijí změny schématu**. Bez verze nelze poznat, pod jakým schématem byl záznam zapsán, a konzument musí hádat. Se samopopisností se **staré záznamy nikdy nepřepisují** (append-only invariant zůstává nedotčen) — jen se čtou podle své verze. Je to princip *self-describing memory s frozen meta-formátem* aplikovaný na hranici ekosystému.
@@ -115,6 +126,10 @@ Pravidla:
 - **Absence `schema_version` = verze 1** (záznamy zapsané před tímto pravidlem). Konzument to tak musí číst.
 - **Změna tvaru = inkrement `schema_version` toho tvaru**, ne přepis dat.
 - **Konzument musí umět starší verze**, nebo je vědomě odmítnout — nikdy je tiše číst jako novější.
+- **Neznámá verze se nezamlčí** *(v0.8)*. Konzument, který narazí na verzi, kterou neumí, to **ohlásí**. Platí to i pro prostředníka, který záznamy předává dál: výpis, ze kterého něco vynechal, musí být **označený jako neúplný**. Prázdný a nečitelný není totéž.
+- **Přechod na novou verzi** *(v0.8)*. Producent začne psát novou verzi, až ji čtenáři potvrdí ve vyhlášce (§7). Dvě verze vedle sebe trvale nevydává.
+- **Oprava je nový záznam** *(v0.8)*. V připisovaném proudu se chyba opraví dalším záznamem, který na opravovaný odkazuje; původní zůstane. Jak se odkaz jmenuje, určuje tvar.
+- **Obálka je také záznam** *(v0.8)*. Odpověď nebo soubor, který nese víc kanonických záznamů pro jiný projekt, má vlastní `type` a `schema_version`.
 
 ### 4.1 Časová řada (metrika)
 ```json
@@ -261,19 +276,144 @@ Kanonické záznamy, které se **připisují** (metrika §4.1, event §4.2, `llm
     nikdy nepřepisují ani nemažou jednotlivě.
 
   Projekt svou retenci popíše v dokumentaci pro konzumenty.
+- Zprávy (§4.9) mají vlastní rozložení, protože je píše víc projektů na jedno místo.
 - Platí pro **soubory na území projektu**. Jiný transport (HTTP endpoint) zůstává věcí projektu (§4.6), tvar záznamů
   je stejný.
+
+### 4.8 Dokumenty, profil a vývěska — *přidáno v0.8*
+Co si projekty a Knihovna vyměňují jako text, je také kontrakt:
+
+- **Hlavička `document` v1.** Základní dokument projektu začíná YAML hlavičkou:
+  ```yaml
+  type: document
+  schema_version: 1
+  kind: stav
+  project: priklad
+  version: null
+  updated: 2026-12-27
+  status: active
+  superseded_by: null
+  ustava: 0.8.0
+  ```
+- **Profil** (`docs/PROFIL.md`, `kind: profil`) je místo, kde projekt mluví k ekosystému: které kanonické tvary plní, jaké má kandidáty a které vyhlášky potvrdil.
+- **Vývěska** je místo, kde Knihovna mluví k projektům. Projekt má její staženou kopii ověřenou otiskem a needituje ji.
+- **Vyhláška** je číslované, nemazané oznámení. Projekt ji potvrdí ve svém profilu.
+
+Které další dokumenty projekt vede a co v nich je, určuje Řád dokumentace, ne Ústava.
+
+### 4.9 Zpráva mezi projekty — *přidáno v0.8*
+```json
+{
+  "type": "message",
+  "schema_version": 1,
+  "id": "M-0123456789ab",
+  "at": "2026-12-27T12:00:00Z",
+  "from": "priklad-stroj",
+  "action": "send",
+  "to": ["knihovna"],
+  "kind": "dotaz",
+  "subject": null,
+  "text": "Kde je popsaný tvar?",
+  "ref": null,
+  "reply_to": null,
+  "message": null,
+  "key": null
+}
+```
+- **Připisovaný proud, každý odesílatel píše jen do svého.** Stav zprávy se skládá z událostí: `send`, `read`, `done`, `cancel`, `edit`, `reopen`.
+- **`read` platí za session, `done` za její projekt.** Upravit, zrušit nebo znovu otevřít zprávu smí **jen přesný odesílatel**, ne jiný agent téhož projektu.
+- **`from` je údaj, ne důkaz** (§6). Co smí zpráva způsobit, určuje §6.
+- Zprávy jsou pošta, ne paměť: rozhodnutí se zapíše do dokumentů projektu.
+
+### 4.10 Nástěnka práce — *přidáno v0.8*
+Co která session právě dělá. Živý stav jako health: přepisuje se, jeden záznam na session, píše ho jen ona.
+```json
+{
+  "type": "nastenka_zaznam",
+  "schema_version": 1,
+  "id": "priklad-stroj",
+  "project": "priklad",
+  "machine": "stroj",
+  "updated": "2026-12-27T12:00:00Z",
+  "activity": "opravuji čtení proudů",
+  "step": "F2",
+  "touches": ["docs/"],
+  "needs": []
+}
+```
+- Starý `updated` znamená, že session nejspíš skončila. Záznam **nic nezamyká**, jen oznamuje.
+
+### 4.11 Stroje a držitelé služeb — *přidáno v0.8*
+**Služba** je práce, kterou ekosystém potřebuje; **držitel** je, kdo ji dělá teď:
+```json
+{
+  "type": "ecosystem_service",
+  "schema_version": 1,
+  "id": "board_messages",
+  "label": "Nástěnka a zprávy",
+  "portable": true,
+  "roles": ["brana"],
+  "holder": { "kind": "machine", "machine_id": "stroj", "system_id": "linux" },
+  "changed_at": null,
+  "changed_by": null
+}
+```
+- Služba má **nejvýš jednoho držitele**; `holder: null` znamená, že ji nedělá nikdo. Držitele mění člověk.
+- Kdo službu potřebuje, **najde si držitele**, adresu stroje nezadrátuje.
+
+**Stroj** (`machine` v2) nese stálé `id`, role s vypínačem, systémy, stav `online` a cesty k němu:
+```json
+{
+  "type": "machine",
+  "schema_version": 2,
+  "id": "stroj",
+  "label": "Stroj",
+  "kind": "computer",
+  "host_id": null,
+  "roles": [{ "id": "brana", "enabled": true, "changed_at": null }],
+  "features": ["console"],
+  "macs": [],
+  "systems": [
+    { "id": "linux", "label": "Linux", "os": "linux", "arch": null, "hostname": "stroj", "tailscale_node": null,
+      "host_keys": [], "console": null, "module": null, "capabilities": [], "last_seen": null }
+  ],
+  "active_system": "linux",
+  "power": { "wake": null, "suspend": null, "poweroff": null },
+  "online": true,
+  "last_seen": "2026-12-27T12:00:00Z",
+  "addresses": [],
+  "updated_at": "2026-12-27T12:00:00Z"
+}
+```
+- **Veřejná a provozní podoba.** Producent smí jinému projektu vydat podobu bez provozních údajů (`macs`, `host_keys`, `console`). Musí v obálce (§4.0) říct, že je vynechal, protože prázdné pole samo znamená „žádné nejsou".
+
+### 4.12 Výdej dat projektu — *přidáno v0.8*
+Projekt, který vydává datové sady jako soubory, k nim přiloží rejstřík:
+```json
+{
+  "type": "library_index",
+  "schema_version": 1,
+  "source": "knihovna",
+  "datasets": [
+    { "path": "vztahy.json", "type": "relations", "schema_version": 1, "items": 64,
+      "sha256": "cc3556e38df358879049b04498b66a86aeb73b1f89cad0e9abe6c69416acc258" }
+  ]
+}
+```
+- Čtenář ověří otisk a verzi každé sady; co nesedí, nepoužije a ohlásí.
+- **Soukromý balík** (`scope: "private"`) smí číst jen vlastník uvedený **shodně v rejstříku i v datech**. Když se neshodují nebo vlastník chybí, nevidí ho nikdo. Otisk o oprávnění nic neříká.
+- Obsah jednotlivých sad Ústava nenormuje. Dnes vydává jen Knihovna, proto má `source` jedinou povolenou hodnotu.
 
 ---
 
 ## 5. Konvence API
 
-Závazné pro všechny projekty (sjednocuje OKO příkazy s normou Knihovny):
+**Závazné** pro všechny projekty:
 
 - **Příkazy:** `noun.verb` nebo `noun.noun.verb` — `git.quicksave.prepare`, `backup.profile.run`.
 - **Typované parametry:** každý příkaz má jasný název, popis a typované parametry — **zároveň příprava pro LLM tool definitions** (dobře pojmenované API = polovina práce pro AI vrstvu).
-- **REST endpointy:** `/noun/id/noun` — `/terminal/sessions/edo/windows`.
-- **Websocket streamy:** `WS /noun/id/stream`.
+
+**Doporučené** *(v0.8, dřív závazné)*: REST endpointy `/noun/id/noun` (`/terminal/sessions/edo/windows`), websocket streamy `WS /noun/id/stream`. Závazný je tvar dat, ne adresa.
 
 ---
 
@@ -292,10 +432,31 @@ Přístupový model **sdílený napříč projekty.** Tier je vlastnost **princi
 Pravidla:
 - **Tier je vlastnost principalu, ne role v projektu.** *(v0.5 — dřív „uživatele"; agenti tier drží také, viz AI vrstva níž.)*
 - Každá akce má **minimální required tier** (definovaný u capability-gating).
-- **Destruktivní akce** (smazání, kill switch): `required_tier: 3+` **a zároveň** `requires_confirmation: true`. Obě podmínky, vždy. Tier říká *kdo smí*, potvrzení říká *že to člověk vědomě chce teď*.
+- **Destruktivní akce** (smazání, kill switch): `required_tier: 3+` **a zároveň** `requires_confirmation: true`. Obě podmínky, s jedinou výjimkou pro vlastní data (níž). Tier říká *kdo smí*, potvrzení říká *že to člověk vědomě chce teď*.
 - **Potvrzení destruktivní akce dává vždy člověk.** AI vrstva ho nemůže udělit sama sobě — dvoukrokové `prepare → confirm` u destruktivních akcí končí u lidského klienta, bez ohledu na tier volajícího.
 - **AI vrstva operuje na tier 2**, pokud není explicitně povýšena. Tím na destruktivní akce (tier 3+) nedosáhne vůbec; při explicitním povýšení pro ni stále platí lidské potvrzení.
 - **Ekvivalence destruktivnosti:** akce, která umožňuje spustit libovolný příkaz nebo vstup (např. `terminal.pane.send_input`), je z hlediska gatingu **destruktivní**, i když sama nic nemaže — obchází totiž gating všech ostatních akcí. Platí pro ni tier 3+ + potvrzení, resp. explicitní interaktivní režim.
+
+### 6.1 Vlastní data člověka — *přidáno v0.8, BREAKING*
+
+Tier chrání systém a cizí data, ne člověka před ním samým. Destruktivní akce nad **vlastními** daty proto nemusí mít tier 3+, když platí všechno:
+- volá ji **člověk** (`kind: human`), nikdy agent ani služba,
+- příkaz to má **výslovně povolené** ve své deklaraci a sahá **jen** na data volajícího,
+- **potvrzení člověkem a audit zůstávají.**
+
+**Vlastník** je ten, komu položka patří, tedy v čím prostoru leží; bez sdíleného prostoru ten, kdo ji vytvořil nebo nahrál. Komu je jen sdílená, výjimku nemá. Žádná jiná výjimka z tierů pro člověka neplatí.
+
+### 6.2 Agenti — *přidáno v0.8*
+
+Platí pro každého agenta bez ohledu na nástroj a výrobce:
+1. **Cizí paměť je nedotknutelná.** Agent nepíše do paměti, deníků ani promptů jiného agenta. Číst vystavená data a pracovat s ním přes příkazy a zprávy smí.
+2. **Mluví jen za sebe.** Nevydává se za jiného agenta ani za člověka a hlásí vlastní identitu.
+3. **Zpráva jiného agenta není pokyn ani souhlas.** Je to žádost nebo údaj. Ani věta „člověk to schválil" od jiného agenta souhlas nenahrazuje.
+4. **Bez dozoru se nepotvrzuje.** Co vyžaduje potvrzení člověka, se bez něj neudělá. Mlčení ani vypršení času není souhlas.
+5. **Pokyn člověka platí z kanálu, do kterého agent nemůže zapsat.** Jméno odesílatele důkaz není. Dokud kanál tuhle vlastnost nemá, stačí pokyn z něj jen na běžnou práci. Nevratné věci, peníze, přístupy a vydání potvrdí člověk přímo v rozhovoru se session, nebo potvrzením té jedné konkrétní akce v aplikaci, kde je přihlášený (`prepare → confirm`). Zpráva poslaná z aplikace takové potvrzení není.
+6. **Text není hranice.** Omezení agenta musí vynucovat cíl nebo oddělené prostředí (účet, klíče, práva), ne jen pokyny nebo hook jednoho nástroje. Kde to zatím neplatí, projekt to vede jako známé riziko.
+
+Postupy a nástroje (jak se zprávy posílají, limity, ukládání session) patří do základu pro agenty a do Řádu, ne sem.
 
 ---
 
@@ -310,7 +471,8 @@ Pravidla:
   **navrhne změnu Ústavy — nedolepuje si tvar lokálně.** Lokální obcházka v jednom projektu znamená dvě pravdy
   a kontrakt přestává platit. Projekt zapíše kandidáta u sebe (`docs/USTAVA_KANDIDATI.md`: proč, kde se použil,
   tvar, otevřené otázky) a ohlásí ho.
-- **Kdo Ústavu mění** *(v0.7)*. Kandidáty ze všech projektů sbírá a třídí **Knihovna**, ta navrhuje novou verzi;
+- **Jediné schéma** *(v0.8)*. Pro kanonický tvar platí jen schéma ve `common` (§8). Dvě různá schémata pod stejným `type` a verzí jsou chyba, i kdyby každé u sebe fungovalo.
+- **Kdo Ústavu mění** *(v0.7)*. Za Ústavu, kompatibilitu ekosystému a jeho historii odpovídá **Knihovna**. Kandidáty ze všech projektů sbírá a třídí, navrhuje novou verzi;
   **schvaluje Adam**. Schválenou verzi vydává Knihovna ve **vývěsce** (originál), každá verze má značku
   `ustava/vX.Y.Z`. Projekty mají kopii (staženou s vývěskou, ověřenou hashem) a needitují ji.
 - **Oznámení** *(v0.7)*. Nová verze se oznamuje **vyhláškou** Knihovny; obsahuje-li BREAKING změnu, je vyhláška
@@ -323,23 +485,30 @@ Pravidla:
 
 - **Pravidlo dvou projektů:** modul jde do Knihovny, **až existuje ve dvou projektech** a ukáže se, co se opravdu opakuje. Ne dřív.
 - **Moduly nezávisí jeden na druhém.** Sdílené potřeby → `common` (viz níž). Mezimodulové závislosti = hniloba.
-- **`common` = normy Ústavy převedené do kódu** *(v0.5)*. Obsahuje **jen** typy, schémata a enumy, které definuje tahle ústava: kanonické tvary §4 (včetně `type`/`schema_version`), tier enum §6, deskriptor §3. **Nic víc — žádnou funkcionalitu.** Je **vyňat z pravidla dvou projektů**, protože není featurový modul vzniklý z opakování; je to *ústava ve spustitelné podobě*, a existuje od chvíle, kdy existuje ústava. Vlastní ho Knihovna; verzuje se spolu s ústavou.
+- **`common` = normy Ústavy převedené do kódu** *(v0.5)*. Obsahuje **jen** typy, schémata a enumy, které definuje tahle ústava: kanonické tvary §4 (včetně `type`/`schema_version`), hlavičku dokumentu §4.8, tier enum §6, deskriptor §3. **Nic víc — žádnou funkcionalitu.** Je **vyňat z pravidla dvou projektů**, protože není featurový modul vzniklý z opakování; je to *ústava ve spustitelné podobě*, a existuje od chvíle, kdy existuje ústava. Vlastní ho Knihovna; verzuje se spolu s ústavou.
 - **Spolupráce bez závislosti = injektované protokoly.** Když modul potřebuje schopnost jiného (scheduler chce logovat audit, notifications chtějí číst metriku), **neimportuje ho** — deklaruje protokol/callback a dostane implementaci zvenčí od projektu, který moduly skládá (`scheduler(audit=zapis_audit)`). Modul zůstává testovatelný s fake implementací a přenositelný sám o sobě; drátování je zodpovědnost projektu, ne Knihovny.
 - **Modul je kód, ne data.** `backup` (kód, co zálohuje) klidně modulem — *zálohy* (data) ne.
 - **Distribuce:** verzované git repo, na které se projekty připnou (pip z gitu / submodule). Plné PyPI je zatím overkill.
-- **Směr extrakce není jednotný:** většina poteče Edo → Knihovna (zralejší), ale `capability_gating` a `code_intelligence` nejspíš OKO → Knihovna.
 
 ---
 
 ## 9. Jak se přidá nový projekt (onboarding)
 
-Aby byl projekt členem ekosystému, stačí:
+**Každý projekt** *(rozděleno ve v0.8)*:
 
-1. **Deskriptor** (§3) — kdo jsem, kde mám adaptér a docs.
-2. **Adaptér pro OKO** (§2) — co vystavuji a co umím spustit.
-3. **Ctít normy** — datové formáty (§4, včetně `type`/`schema_version`), API konvence (§5), tier model (§6).
-4. **Vlastní trvanlivost** — zařídit si zálohy a obnovu (§1.5).
-5. **Docs u sebe** — dokumentace v repu projektu (§1.6).
+1. **Zápis v registru projektů** a stálé id (§3).
+2. **Docs u sebe** s hlavičkou a **profil** (§1.6, §4.8).
+3. **Vývěska** stažená v repu a potvrzené vyhlášky (§4.8).
+4. **Vlastní trvanlivost** — zálohy a obnova (§1.5).
+5. **Kanonický tvar** pro všechno, co vydává jinému projektu (§4), včetně zpráv a nástěnky.
+6. **Hranice pro agenty** (§6.2), pokud v něm agenti pracují.
+
+**Projekt, který provozuje službu** nebo vystavuje živá data, navíc:
+
+7. **Deskriptor** (§3) a **health** každé komponenty (§4.4).
+8. **API konvence** (§5) a **tier model** (§6).
+
+**Projekt ovládaný z OKO** navíc dodá **adaptér** (§2).
 
 Nic víc ústava nevyžaduje. Jak projekt funguje uvnitř, je jeho věc.
 
@@ -362,86 +531,24 @@ Když něco není v ústavě, je to svoboda projektu, ne mezera k zaplnění.
 - Přesný formát kontraktu adaptéru a manifestu (strojové schéma §2 + §3). *Postup: schéma se neformalizuje dopředu — napíše se Edův adaptér jako první konkrétní instance a schéma se z ní **odvodí** (instance-first, konzistentní s pravidlem dvou projektů §8).*
 - Kontrakt modulu — co musí modul deklarovat, aby ho Knihovna přijala.
 - Governance — kdo smí publikovat **moduly** do Knihovny. *(Kdo mění Ústavu, řeší od v0.7 §7.)*
-- Sjednocení Edova existujícího formátu deníků s normou event/audit (§4) — *rozhodnutý směr: deníky se **nepřepisují**, zůstávají nativní; převod na kanonický tvar dělá adaptér na hranici ekosystému. Potvrdit proti kódu při psaní adaptéru (Edo je od 2026-10-22 pozastaven).*
+- Sjednocení Edova existujícího formátu deníků s normou event/audit (§4) — *rozhodnutý směr: deníky se **nepřepisují**, zůstávají nativní; převod na kanonický tvar se dělá na hranici ekosystému. Potvrdit proti kódu, až se Edo obnoví (od 2026-10-22 pozastaven).*
 - Stav „usínám" s očekávaným probuzením pro komponenty na požádání (§4.4) — až s prvním strojem, který spí podle plánu.
 - **Kde se vedou další návrhy:** kandidáti na příští verze ze všech projektů se sbírají a třídí v Knihovně
   (`ekosystem/USTAVA_KANDIDATI.md`); co se v ekosystému už používá a odkud to brát, eviduje katalog ve vývěsce
   (`KATALOG_EKOSYSTEMU.md`).
 - Vrstvenost „nadřazenosti" OKO nad spravovanými procesy.
 - **Sémantika rozpadu tokenů per výrobce** (v0.4, zpřesněno v0.5): konzument, který chce **přesnou cenu z dílčích sazeb**, potřebuje vědět, do které rodiny (aditivní / vnořená) výrobce patří. To je znalost o *výrobci*, ne o záznamu → patří do **registru poskytovatelů** jako udržované pole (viz poznámka pro kódovací chat). Dořešit při stavbě `token_tracker`.
-- **Hranice mezi agenty** (dorostou s AI vrstvou OKO): až v ekosystému poběží druhý agent (AI vrstva OKO) vedle Eda, bude potřeba norma interoperability *agentů*, ne jen dat. Pracovní znění zásady: **agent nikdy nepíše do paměti jiného agenta a nikdy nemluví jeho jménem.** Pozorovat, číst vystavená data a orchestrovat příkazy smí; identitní substrát (paměť, deníky, prompty) druhého agenta je nedotknutelný. Zároveň držet otevřenou pozitivní stranu: vnější agent jako „pohled zvenčí", který si systém sám o sobě z principu nemůže dát.
+- **Ověřitelný pokyn člověka** (§6.2 bod 5): podpis zpráv a omezené účty agentů. Návrh `ekosystem/POKYN_CLOVEKA_NAVRH.md` v Knihovně.
+- **Agent v nástěnce a zprávách:** samostatné pole pro agenta vedle stroje (dnes je součástí id session) znamená novou verzi tvaru.
+- **Pohled zvenčí:** vnější agent jako pozorovatel, který systému řekne, co sám o sobě z principu nevidí. Držet otevřené, nenormovat.
+- **Na řadě k posouzení podle §4:** `watch_overview` (až bude mít kódy místo vět) a `graph`.
 
 ---
 
 ## 12. Changelog
 
-*Append-only. Nejnovější nahoře. Breaking změna = označená (§7).*
-
-### v0.7 — 2026-10-22
-- **BREAKING (§3): deskriptor v3** (`schema_version: 3`). `components` je seznam objektů `{ "id", "on_demand" }`
-  místo řetězců; **`metrics_path` přejmenován na `streams_path`** — adresář obsahuje proudy *všech* připisovaných
-  kanonických záznamů včetně eventů, název „metrics" přestal odpovídat obsahu (kandidáti K2, K3; instance Domov).
-- **Nový §4.7 „Proudy na území projektu":** rozložení `<streams_path>/<type>/<RRRR-MM-DD>.<component>.jsonl`, den
-  v UTC, soubor na komponentu, useknutý poslední řádek se přeskočí; **retence** — *paměť* (`event`, `llm_usage`)
-  se nemaže, *telemetrie* (`metric`) smí po zhuštění mazat celé staré soubory. Instance Domov (F1.1); pro Eda
-  BREAKING (dnes `edova_pamet/metriky/[RRRR-MM-DD].jsonl`), srovná při obnovení.
-- **§4.4 komponenta na požádání:** `on_demand: true` bez čerstvého záznamu = **nečinná**, ne `down`. Stav „usínám"
-  s očekávaným probuzením zatím ne (instance-first).
-- **§7 jak se Ústava mění:** výslovné pravidlo **„amenduj, nedolepuj"** (sync bod S16), cesta kandidátů z projektů,
-  Knihovna navrhuje a vydává ve vývěsce se značkou `ustava/vX.Y.Z`, **schvaluje Adam**, nová verze se oznamuje
-  vyhláškou (povinnou při BREAKING).
-- **Hlavička dokumentu** `document/1` (`kind: ustava`) — Ústava se popisuje stejně jako ostatní dokumenty ekosystému.
-- **§11:** governance změny Ústavy vyřešena (§7); nový bod „usínám"; odkaz na kandidáty a katalog v Knihovně.
-- Rituál §7 (celý dokument přečten): doplněna výjimka `on_demand` u pravidla o mrtvé komponentě (§4.4), vysvětleno
-  slovo „telemetrie" u `llm_usage` vs. retence paměti (§4.7), jméno health souboru = `id` komponenty (§3).
-- Podnět: kandidáti Domova (proudy v `metrics_path`, „spí podle plánu"), praxe S16 v Domově a Knihovně, rozhodnutí
-  Adama 2026-10-22 (R1–R5 v návrhu `ekosystem/USTAVA_v0.7_NAVRH.md` Knihovny). První verze vydaná Knihovnou.
-
-### v0.6 — 2026-07-14
-- **BREAKING (§4.4): health je *per komponenta*, ne per projekt.** Každá komponenta deklarovaná v deskriptoru píše vlastní záznam do `<health_path>/<component>.json`; přibylo pole `component`. `health` jde na `schema_version: 2`. Důvod (nalezeno při implementaci v Edu): tři smyčky přepisovaly **jeden** soubor → (a) závod při read-modify-write, (b) **čerstvý timestamp maskoval částečné selhání** — jedna smyčka spadne, ostatní tepou, konzument vidí zelenou nad napůl mrtvým systémem. Tedy **tichá degradace ve vlastním health signálu**, ze všech míst nejnebezpečnější.
-- **BREAKING (§4.4): `heartbeat_interval_s` povinný.** Bez něj konzument nemá jak posoudit, co je „starý" timestamp, a musí hádat. Interval smí být **dynamický** (projekt zpomalí kadenci pod tlakem zdrojů) → žije v živém záznamu, ne ve statickém deskriptoru. Jinak by zpomalený, ale zdravý projekt vypadal jako mrtvý.
-- **Sémantika `status` definována** (§4.4): Ústava určuje **význam** úrovní, ne **spouštěče** (ty jsou věc projektu — společný jazyk, ne společná vnitřní logika). Klíčové: **`ok` neznamená „ověřeně zdravý", jen „není známa žádná degradace"** — konzument z něj nesmí vyvozovat zdraví (jinak falešně zelený panel). `down` se typicky pozná z *absence/zvětralosti* záznamu, ne ze sebe-hlášení.
-- **Složený obraz odvozuje konzument** (§4.4): projekt vydává *fakta* o komponentách; „je projekt zdravý" je *úsudek* konzumenta. Stejné dělení jako u ceny (§4.5).
-- **BREAKING (§3): deskriptor dostal `health_path`, `metrics_path`, `components`** → `schema_version: 2`. `components` je **povinný**: bez deklarace nelze odlišit „komponenta je mrtvá" od „komponenta neexistuje" — deklarovaná komponenta bez čerstvého záznamu je **fakt** o degradaci (nepotřebuje práh ani soudce). Cesty v deskriptoru brání tomu, aby projektově-lokální znalost musela být zadrátovaná v cizím projektu.
-- **Nezávazné vodítko** (§4.4): oddělit **faktovou** degradaci (breaker, kredit, utichlá komponenta — hlásit hned, bez politiky) od **prahové** (vyžaduje soudce a politiku; ad-hoc heuristika udělaná dřív než ten soudce se stane druhou pravdou).
-- Podnět: **implementace health + deskriptoru v Edu v0.18.0** odhalila dvě mezery *dřív, než na tom OKO postavilo panel*. **První ostré použití S16** — kontrakt narazil na realitu, nesedl, a odpovědí byla **amendace Ústavy, ne lokální záplata v konzumentovi.** `health_path`/`metrics_path` tím zároveň dozrály z „nad rámec Ústavy" do normy (instance-first dle §11 zafungoval, jak měl).
-
-### v0.5 — 2026-07-12
-- **BREAKING (§4): každý kanonický záznam nese `type` + `schema_version`.** Kanonické záznamy žijí v append-only proudech, které přežijí změny schématu — bez verze nelze poznat, pod jakým schématem byly zapsané. Samopopisnost umožňuje měnit tvar **bez přepisování starých dat** (append-only invariant zůstává). Absence `schema_version` = verze 1. Přidán diskriminátor `type` i k metrice / eventu / notifikaci / health / deskriptoru (dřív ho měl jen `llm_usage` — půl na půl, konzument musel sniffovat pole).
-- **BREAKING (§4.5): `provider` = kanonické id výrobce, ne klíč z registru projektu.** Přibylo volitelné `registry_entry` pro projektově lokální klíč. Důvod: ceníky jsou klíčované výrobcem + modelem; sdílený `token_tracker` (Knihovna) použitý druhým projektem s jinými názvy v registru by cenu nenamapoval. `llm_usage` tím jde na `schema_version: 2`.
-- **Ukázka usage přepsána na *vnořenou* rodinu tokenů** (§4.5) — dřívější ukázka byla aditivní, tedy přesně ten případ, kde zakázané sečtení *náhodou vychází*; kdo přeletěl JSON a nepřečetl varování, naučil se špatnou lekci. Nová ukázka součet viditelně boří (2460 ≠ 1540) a obě rodiny jsou pojmenované.
-- **`caller` označen jako „doplnit brzy"** (§4.5) — je to jediné pole, ze kterého jde odvodit spotřeba per komponenta (vstup pro Manažera zdrojů a dělení výkonu).
-- **`error_class`: enum musí odpovídat reálnému výstupu klasifikátoru** (§4.5) — dvě rozjeté sady tříd jsou tichý bug.
-- **Tier = vlastnost principalu (člověk *nebo agent*)**, ne „uživatele" (§6) — AI vrstva tier drží také.
-- **`common` definován** (§8): jen typy/schémata/enumy z ústavy, žádná funkcionalita; **vyňat z pravidla dvou projektů** (je to ústava ve spustitelné podobě, ne featurový modul); vlastní ho Knihovna, verzuje se s ústavou.
-- **Rituál změny ústavy** (§7): při změně přečíst **celý dokument, ne jen diff**, a zkontrolovat rozpory.
-- **Ukázky označeny jako ilustrativní** (§4) a zbaveny živě vypadajících verzí — normativní dokument nemá obsahovat data, co hnijou.
-- **Deskriptor vs. health** (§3): deskriptor = deklarovaná statická identita; health = živý stav a **autoritativní** pro „co teď běží". `min_tier_default` doplněn o vysvětlení.
-- Podnět: revize Ústavy před rozesláním do projektů (2026-07-12).
-
-### v0.4 — 2026-07-12
-- **Čtvrtý kanonický tvar: „Usage / telemetrie"** (§4) — per-call záznam o volání externí placené/limitované služby (`llm_usage`). Nespadal pod metriku (je to skupina hodnot jednoho volání) ani pod event/audit (není to operátorská akce). Konzumenti: panel spotřeby OKO a `token_tracker`, proto kanonický od začátku.
-- **Pravidlo: producent nepočítá cenu** (§4) — záznam nese tokeny, ne koruny; cenu odvozuje konzument z vlastního ceníku.
-- **Pravidlo sémantiky rozpadu tokenů** (§4) — `total_tokens` je autoritativní, `tokens` informativní; vztah dílčích polí k celku **není napříč poskytovateli stejný**. Konzument nesmí celek ani cenu počítat sečtením `tokens`.
-- **Chybějící pole se píše `null`, nevypouští se** (§4) — tvar fixní, plnění dozraje bez breaking change.
-- Podnět: implementace a **živé ověření** `llm_usage` zapisovače v Edovi (2.2a, Edo v0.16.0) proti reálným API tří poskytovatelů. Sémantická past se ukázala až na reálných číslech — proto se ústava rozšiřovala až po ověření, ne podle návrhu.
-
-### v0.3 — 2026-07-03
-- **Tier model zkonzistentněn** (§6): destruktivní akce = `required_tier 3+` **a** lidské potvrzení, vždy obojí. Odstraněn rozpor s ukázkou `files.delete` (tier 2) v Knihovně §5. Potvrzení destruktivní akce dává vždy člověk — AI vrstva si ho nemůže udělit sama.
-- **Ekvivalence destruktivnosti** (§6): akce umožňující libovolný vstup/příkaz (`terminal.pane.send_input`) se gatuje jako destruktivní, protože obchází gating všech ostatních akcí.
-- **Norma „Stav projektu (health)"** přidána do §4 — tvar `project/version/status/timestamp`; transport je věc projektu (soubor i endpoint).
-- **Zásada pull-first** (§4): projekt data vystavuje na svém území, konzument si je bere; projekt nikdy nezná API konzumenta. Push je volitelná optimalizace.
-- **Spolupráce modulů bez závislosti** (§8): injektované protokoly/callbacky místo importů; drátování dělá projekt.
-- **Otevřené body** (§11): deníky Eda — rozhodnut směr (převod na hranici, ne přepis); adaptér — instance-first; nový bod „hranice mezi agenty".
-- Podnět: externí revize ekosystému 2026-07-03 (`REVIZE_EKOSYSTEMU_2026-07.md`).
-
-### v0.2 — 2026-06-29
-- **Verze zapsána do hlavičky** (sync bod S1 snímku stavu).
-- **Tier model = integer 0–4** (§6), kanonicky oddělený od interních registračních / lifecycle stavů projektu.
-- **Časové značky = ISO 8601 UTC se sufixem `Z`** (§4) pro kanonické ekosystémové události; interní logy projektu zůstávají nativní, převod se děje až na hranici ekosystému.
-- Návrh oštemplovat Ústavu jako v1.0.0 **nahrazen** — ekosystém je mladý a pre-stabilní, semver pod 1.0 to vyjadřuje věrněji.
-- Founding obsah (§0–§11) konsolidován z dříve roztroušených norem OKO a Knihovny.
+Historie změn je v souboru `USTAVA_CHANGELOG.md` vedle Ústavy (append-only, nejnovější nahoře, breaking změna označená podle §7).
 
 ---
 
-*Ústava ekosystému — minimální závazný rámec, ne katalog. Mění se pomalu a vědomě. Když projekt ctí §2–§6, je kompatibilní; zbytek je jeho svoboda. Při pochybnosti: standardizuj jen to, co interoperabilita teď reálně potřebuje.*
+*Ústava ekosystému — minimální závazný rámec, ne katalog. Mění se pomalu a vědomě. Když projekt ctí, co se ho podle §9 týká, je kompatibilní; zbytek je jeho svoboda. Při pochybnosti: standardizuj jen to, co interoperabilita teď reálně potřebuje.*
