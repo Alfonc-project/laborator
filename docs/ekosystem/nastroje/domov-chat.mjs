@@ -291,6 +291,17 @@ export function deliverText(items) {
 
 const DENIED = "Adam to v Domov Admin nepovolil. Nezkoušej to jinou cestou a zeptej se ho.";
 
+const EXPIRED = "Adam v Domov Admin do minuty neodpověděl. Není to souhlas ani zákaz. Nezkoušej to jinou cestou, řekni mu, co potřebuješ povolit, a počkej na něj.";
+
+// Bez odpovědi není souhlas (Ústava v0.8 §6.2). Claude Code má dotaz celou dobu v konzoli, tam zůstane. Antigravity se zeptá
+// v konzoli, `force_ask` i přes „povoleno pro celou konverzaci“ (u `ask` se příkaz 2026-12-27 pustil sám). Codex by po hooku mohl
+// nevratné schválit svou automatickou kontrolou, proto se odmítne; vratné si rozhodne podle svého nastavení.
+export function unanswered(agent, req) {
+  if (agent === "agy") return { decision: "force_ask", reason: EXPIRED };
+  if (agent !== "codex" || req.destructive === false) return null;
+  return { hookSpecificOutput: { hookEventName: "PermissionRequest", decision: { behavior: "deny", message: EXPIRED } } };
+}
+
 // Rozhodnutí z appky → odpověď hooku; null = rozhoduje se v konzoli.
 export function decision(req, input) {
   if (req.status !== "answered") return null;
@@ -323,12 +334,12 @@ async function permission(event, agent, session) {
     try {
       req = await talk("GET", `/sessions/request/${req.id}/wait`, null, { timeout: Math.min(35_000, Math.max(1000, end - Date.now() + 1000)), force: true });
     } catch (err) {
-      if (err.status >= 400 && err.status < 500) return null;
+      if (err.status >= 400 && err.status < 500) break;  // dotaz už server nezná = bez odpovědi
       if (Date.now() < end) await wait(3000);  // výpadek sítě: čeká se dál, konzole mezitím odpovědět může
     }
   }
+  if (req.status !== "answered") return unanswered(agent, req);
   if (preview) {
-    if (req.status !== "answered") return { decision: "ask" };  // zeptá se konzole
     return req.answer === "allow" ? { decision: "allow" } : { decision: "deny", reason: DENIED };
   }
   return decision(req, tool.input);

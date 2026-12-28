@@ -3,7 +3,7 @@ type: document
 schema_version: 1
 kind: postup
 project: knihovna
-version: 0.1.0
+version: 0.1.3
 updated: 2026-12-27
 status: draft
 superseded_by: null
@@ -12,8 +12,8 @@ ustava: 0.8.0
 
 # Chat se session v Domov Admin
 
-*Adam vidí zprávy session v telefonu, odpovídá na ně a povoluje příkazy (konzole, ⋮ → Jen zprávy). **Zatím zkouška** v adel-4x (Codex) a Laboratoři
-(Antigravity). Ostatní projekty počkají na vyhlášku. Chat a skripty vyvíjí Domov, vývěska je rozesílá.*
+*Adam vidí zprávy session v telefonu, odpovídá na ně a povoluje příkazy (konzole, ⋮ → Jen zprávy). Adam 2026-12-27: zapnout ve všech projektech při nejbližší
+práci. S Codexem a Antigravity se živě zkouší v adel-4x a Laboratoři. Chat a skripty vyvíjí Domov, vývěska je rozesílá.*
 
 ## Zapnout
 
@@ -39,12 +39,29 @@ Jen text, který napíše člověk nebo agent. Výpisy příkazů a přemýšlen
 | 3 | Adam píše z telefonu, když agent pracuje | agent zprávu dostane při dalším kroku nebo na konci |
 | 4 | V konzoli je rozepsaný text a Adam píše z telefonu | appka odmítne, nic se nesmíchá |
 | 5 | Neškodný příkaz, který chce povolení: jednou povolit, jednou odmítnout | platí volba z telefonu |
-| 6 | Stejný příkaz bez odpovědi | nejdéle po minutě se agent zeptá v konzoli (Claude Code se ptá v konzoli hned) |
-| 7 | Esc v konzoli, zatímco čeká zpráva z telefonu | agent zůstane stát |
+| 6 | Stejný příkaz bez odpovědi | příkaz se sám neprovede: Codex nevratný po minutě odmítne, Antigravity se zeptá v konzoli, Claude Code se tam ptá hned |
+| 7 | Esc v konzoli, zatímco čeká zpráva z telefonu | agent zůstane stát, nová zpráva z telefonu ho rozběhne |
 
-Výsledek pošli Domovu i Knihovně: která čísla prošla, která ne a co se stalo. Co nešlo zkusit, napiš taky.
+## Opravené závady (Domov `1cbb358`, čeká na zopakování bodů 6 a 7)
+
+- **Bez odpovědi není souhlas.** Codex nevratný příkaz odmítne, o vratném rozhodne podle svého nastavení. Antigravity se zeptá v konzoli.
+- **Po Esc** nová zpráva z telefonu agenta rozběhne, starší čekající se ukáže jako nedoručená.
+- Když se Antigravity ptá jen v konzoli, do minuty přijde upozornění na telefon.
+
+Oprava platí po stažení vývěsky a novém spuštění session. Limit 75 s u hooků nezkracovat: opožděný hook u Antigravity příkaz pustí.
+
+Výsledek zkoušky pošli Domovu i Knihovně: která čísla prošla, která ne a co se stalo. Co nešlo zkusit, napiš taky.
 
 ## Changelog
+
+### 0.1.3 — 2026-12-27
+- Opravený skript z Domova (`1cbb358`), body 6 a 7 podle opravy.
+
+### 0.1.2 — 2026-12-27
+- Známé závady ze zkoušky s Codexem a Antigravity.
+
+### 0.1.1 — 2026-12-27
+- Adam rozhodl zapnout chat ve všech projektech, nečeká se na vyhlášku.
 
 ### 0.1.0 — 2026-12-27
 - První verze pro zkoušku, podle postupu 23 Domova.

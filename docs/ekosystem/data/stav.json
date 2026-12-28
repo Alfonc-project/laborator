@@ -130,9 +130,9 @@
    "state": "aktivni",
    "version": "0.10.0",
    "last_commit": {
-    "hash": "9b3eaa7",
+    "hash": "84ff2e9",
     "date": "2026-12-27",
-    "message": "Dokumentace kroku Konzole a chat agentů: deník, stav, plán, odložené nápady"
+    "message": "Agenti: zápis na nástěnku a posílání zpráv jsou vratné příkazy, cizí podpis ne; zápis konce dne"
    },
    "descriptor_version": 3,
    "components": [
@@ -150,9 +150,9 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "703e813",
+    "hash": "99528e0",
     "date": "2026-12-27",
-    "message": "Chat a konzoli staví Domov, fórum a další vylepšení až potom"
+    "message": "Výsledky zkoušky chatu s Codexem a Antigravity, známé závady v návodu"
    },
    "descriptor_version": null,
    "components": [],
@@ -167,9 +167,9 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "ae2cdef",
+    "hash": "ddffc51",
     "date": "2026-12-27",
-    "message": "Zadání chat a konzole OKO neřeší (Adam)"
+    "message": "Vývěska 541aea2: návod k chatu pro všechny projekty"
    },
    "descriptor_version": null,
    "components": [],
@@ -184,9 +184,9 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "5535a6d",
+    "hash": "458d0a2",
     "date": "2026-12-27",
-    "message": "L2 Krok B4: offline spouštění grafu z plátna (human_gate, odznaky) + aktualizace dokumentace"
+    "message": "Dokumentace: zkouška chatu (M-936890b39cc4) a živé ověření plátna + L2"
    },
    "descriptor_version": null,
    "components": [],
@@ -201,9 +201,9 @@
    "state": "aktivni",
    "version": null,
    "last_commit": {
-    "hash": "8270d38",
+    "hash": "1b02913",
     "date": "2026-12-27",
-    "message": "A0: místní podnikání jako reakce na potřeby obyvatel"
+    "message": "A0: podrobnost simulace místních podniků podle významu pro říši"
    },
    "descriptor_version": null,
    "components": [],

@@ -33,11 +33,11 @@ ustava: 0.6.0
 | Projekt | Poslední commit | Verze | Deskriptor | Kopie Ústavy | Vývěska | Profil | CLAUDE.md | Kandidáti | Nepotvrzené vyhlášky |
 |---|---|---|---|---|---|---|---|---|---|
 | **edo** (pozastaven) | `9f8d96a` 2026-07-14 | 0.18.0 | v1 | v0.5 (neshoduje se s žádným vydáním) | nestažena | ne | odkaz na Knihovnu | — | V0001, V0002, V0003, V0004, V0005, V0006, V0007, V0008, V0009, V0010!, V0011, V0012!, V0013, V0014, V0015!, V0016, V0017!, V0018, V0019, V0020, V0021, V0022!, V0023, V0024! |
-| **domov** | `9b3eaa7` 2026-12-27 | 0.10.0 | v3 | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 86 (49 čeká) | — |
-| **knihovna** | `703e813` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | originál | ano | importuje základ | — | — |
-| **oko** | `ae2cdef` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 2 (2 čeká) | — |
-| **laborator** | `5535a6d` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 1 (0 čeká) | — |
-| **adel-4x** | `8270d38` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 1 (1 čeká) | — |
+| **domov** | `84ff2e9` 2026-12-27 | 0.10.0 | v3 | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 86 (49 čeká) | — |
+| **knihovna** | `99528e0` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | originál | ano | importuje základ | — | — |
+| **oko** | `ddffc51` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 2 (2 čeká) | — |
+| **laborator** | `458d0a2` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 1 (0 čeká) | — |
+| **adel-4x** | `1b02913` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 1 (1 čeká) | — |
 | **thinkcentre** | `17064ac` 2026-12-27 | — | — | v0.8.0 (shodná s vydáním) | aktuální (stav/katalog starší) | ano | importuje základ | 1 (1 čeká) | — |
 
 Mimo projekty: **forum** (diskuze), poslední commit `1a1a63c` 2026-12-27.

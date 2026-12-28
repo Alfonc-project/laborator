@@ -8,7 +8,7 @@
    "type": "ecosystem_status",
    "schema_version": 1,
    "items": 7,
-   "sha256": "6a355aa3e59b68c28af7cf2f85d20d0da6be3d0a04d5bebdf5b430db2539f909"
+   "sha256": "b6915c92da914f68ef8eaa62d92b00a37f246a61edbdead5256fdbe1408836c0"
   },
   {
    "path": "vyhlasky.json",
@@ -43,7 +43,7 @@
    "type": "kartoteka",
    "schema_version": 2,
    "items": 584,
-   "sha256": "9d10b8bf9e5aae093e8df6222e0f61ba821a4f9a046b3ce1a2c95e2900a6de9b"
+   "sha256": "8e1433e15cf3e804efd859d9b5bc773dcfb492f5c871aa910fa99a9762763f3a"
   },
   {
    "path": "projekty.json",
@@ -57,7 +57,7 @@
    "type": "project_documents",
    "schema_version": 1,
    "items": 8,
-   "sha256": "37cc9e462b0512c1648f5738bdbf91cb6daea1be06053d6df0fd4f19c828a467"
+   "sha256": "229d247b71a37aa5491d01267317ff2b1a6c03a4851cffb2aa88bc4e26075058"
   }
  ]
 }
