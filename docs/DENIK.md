@@ -17,6 +17,25 @@ ustava: 0.8.0
 
 ---
 
+## 2026-12-28 — Modul mapy prvního města pro `adel-4x` (`M-0e4c4b4503cb`)
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Na zadání `adel-4x` (`M-0e4c4b4503cb`, schválil Adam) postaven čistý samostatný ES modul bez závislostí `platno/mapa/mapa.mjs`:
+  - Export `mountMap(element, onSelect, options?)` vrací funkci `render(view)` (s volitelným `render.setTheme(theme)`, `render.resetCamera()` a `render.destroy()`), `DEFAULT_THEME`, `SCHEMATIC_THEME`, `mergeTheme`, `normalizeView`, `buildMapMarkup`.
+  - Plně dodržuje kontrakt `view = { lang: "cs"|"en", sites: [{ id, kind, x, y, label }], links: [{ id, from, to, open, capacity, flow }], selected, heroAt }` bez herní logiky a beze změny vstupu.
+  - Vykresluje v SVG: pevné souřadnice `0–100`, vyměnitelné schematické ikony a barvy pro všech 5 druhů (`mine`, `forge`, `farm`, `housing`, `warehouse`) + zřetelný odznak hrdiny (`heroAt`), směrové spoje se štítkem `flow/capacity`, oddělené oblouky pro souběžné spoje (most + objížďka), čitelný most s řekou a zřetelně přerušenou trasu (`open: false`), pan/zoom/pinch-to-zoom, klávesnici a čistý dotykový výběr až na `pointerup`.
+- Přidána živá ukázka `platno/mapa/ukazka.html` (dvouzlový scénář z `PRVNI_MESTO.md` i celé první město s mostem a objížďkou, porucha mostu, přesun hrdiny, `cs`/`en`, přepnutí motivu) a statické cesty `/mapa` → `/mapa/` a `/mapa/mapa.mjs` v `platno/server.mjs`.
+- Přidány testy `testy/mapa.test.mjs` (geometrie, paralelní spoje, SVG výstup, `cs`/`en`, escapování, `mountMap` + opakovaný `render` + `onSelect` + tah bez falešného výběru + výměna stylu + HTTP test serveru).
+- Ověřeno: `node --check platno/mapa/mapa.mjs`, `npm test` 31/31, `node znalosti/znalosti.mjs over`.
+- Zpráva s cestami, výsledky testů a volitelnými možnostmi rozhraní odeslána do `adel-4x` (úkol `M-0e4c4b4503cb` vyřízen).
+**Rozhodnuto (Adam 2026-12-28):** zkouška chatu (`M-f7808d130443`) zatím odložena, přednost má součinnost s `adel-4x` na prvním městě; plán modulu mapy schválen.
+**Rozdělané:** úkol `M-f7808d130443` (opakování bodů 6 a 7 chatu po restartu session) zůstává záměrně odložený dle pokynu Adama.
+**Další krok:** vyčkat na případnou zpětnou vazbu z `adel-4x` po převzetí modulu, nebo se vrátit ke zkoušce chatu (`M-f7808d130443`) či výběru fáze L3.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-28 — Stažení vývěsky `9588065` pro opakování zkoušky chatu (`M-f7808d130443`)
 
 **Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

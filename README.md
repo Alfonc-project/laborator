@@ -4,7 +4,7 @@ schema_version: 1
 kind: jiny
 project: laborator
 version: null
-updated: 2026-12-27
+updated: 2026-12-28
 status: active
 superseded_by: null
 ustava: 0.8.0
@@ -24,12 +24,13 @@ otázky a data mají projekty, laboratoř jim dává nástroje. Nic se nestaví 
 | Co | Kde | Stav |
 |---|---|---|
 | Sdílené plátno volných grafů (L1) | `platno/`, `schema/graph.v1.schema.json`, `docs/PLATNO_GRAFU_NAVRH.md` | **hotovo A1–A4 + mobilní opravy** (2026-12-27): `graph` v1, deterministické fyzikální jádro `platno/jadro.mjs`, CLI kotva `platno/over-graf.mjs`, adaptér `vztahy.json` + 3 ukázky, webové plátno `npm run platno` |
+| Modul mapy prvního města (pro `adel-4x`) | `platno/mapa/mapa.mjs`, `platno/mapa/ukazka.html`, `testy/mapa.test.mjs` | **hotovo** (`M-0e4c4b4503cb`, 2026-12-28): čistý ES modul bez závislostí (`mountMap(element, onSelect) -> render(view)`), pevné souřadnice `0–100`, vyměnitelné schematické ikony a motivy, hrdina, most a přerušená trasa, `cs`/`en`, dostupný i na `/mapa/` v `npm run platno` |
 | Offline spouštěč prompt-grafů (L2) | `engine/bezec.mjs`, `engine/poskytovatele.mjs`, `platno/server.mjs` | **hotovo B1–B4** (2026-12-27, 0 Kč): DAG s paralelními větvemi a `human_gate`, fake + record/replay poskytovatel, strop jako reflex, kanonické `llm_usage` v2, spouštění přímo z webového plátna |
 | Nástroj znalostí (L2) | `znalosti/znalosti.mjs`, `znalosti.jsonl` | **hotovo B3** (`npm run znalosti`): append-only zápis, validace, vyhledávání a odvozování platnosti (`lab_finding` v1); samotný `znalosti.jsonl` zatím prázdný (žádný nález se nevymýšlí) |
 | Laboratoř dekompozice — SPEC v0.2 | `dekompozice/SPEC_laborator_dekompozice.md` | převzato z artefaktu 2026-10-22 (K4.1) |
 | Harness (krok 1, fake) | `dekompozice/laborator_dekompozice.py` | převzato beze změny; běží lokálně na ThinkCentru (`python3`), **deterministický** |
 | Spuštění (minipc → Dell) | `spust.sh` | `bash spust.sh` — Python 3.12 na Dellu přes ssh (na ThinkCentru není nutný) |
-| Schémata a testy | `schema/*.schema.json`, `testy/` | `npm test` (`lab_finding` v1, `graph` v1, jádro, ukázky, server plátna, engine, znalosti — 27/27) |
+| Schémata a testy | `schema/*.schema.json`, `testy/` | `npm test` (`lab_finding` v1, `graph` v1, jádro, ukázky, server plátna, modul mapy, engine, znalosti — 31/31) |
 
 Harness: konstantní pozorovací aparát + tři vyměnitelné švy (`Rozhodovac`, `Vykonavatel`, `RidiciPolitika`)
 s fake implementací, `Manazer` jako orchestrátor; výstup = strom rozkladu, metriky, trajektorie smyčky, záznam

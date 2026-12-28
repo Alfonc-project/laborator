@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adel 4X · Ukázka modulu mapy (Laboratoř)</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #f6f1e4;
+      --ink: #203b34;
+      --muted: #546158;
+      --line: #cfc7ae;
+      --header: #142f2b;
+      --gold: #e4bf76;
+      --accent: #235044;
+      --danger: #a63222;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.45 system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--header);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-bottom: 2px solid #ac8d52;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    header h1 {
+      margin: 0;
+      font: 700 18px/1.2 Georgia, serif;
+      letter-spacing: 1.5px;
+    }
+    header h1 span { color: var(--gold); font-size: 14px; }
+    .toolbar {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select, button {
+      font: inherit;
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    header select, header button {
+      background: #213e37;
+      color: var(--bg);
+      border: 1px solid #637369;
+    }
+    header button:hover, header select:hover { background: #31544a; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr clamp(280px, 28vw, 350px);
+      min-height: 0;
+    }
+    .stage {
+      padding: 12px;
+      display: flex;
+      min-height: 460px;
+    }
+    #map-host {
+      flex: 1;
+      min-height: 420px;
+      border: 1px solid #b5a782;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    aside {
+      border-left: 1px solid var(--line);
+      background: #efe8d5;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: auto;
+    }
+    h2 {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #6d5835;
+    }
+    .card {
+      background: #faf5e7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    aside button {
+      background: var(--accent);
+      color: #fff9e5;
+      border: 0;
+      font-weight: 600;
+      flex: 1 1 auto;
+    }
+    aside button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    aside button.danger {
+      background: var(--danger);
+    }
+    aside select {
+      width: 100%;
+      background: #fffdf6;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    code {
+      background: #e9e0c6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #dbece5;
+      color: #194d3d;
+    }
+    .badge.broken {
+      background: #fadbd6;
+      color: #8f1d12;
+    }
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .stage {
+        padding: 8px;
+        min-height: clamp(320px, 56dvh, 460px);
+      }
+      #map-host {
+        min-height: clamp(300px, 54dvh, 440px);
+      }
+      aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .toolbar {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ADEL <span>4X · MAPA</span></h1>
+    <div class="toolbar">
+      <select id="scenario" aria-label="Scénář">
+        <option value="city">První město (5 míst + objížďka)</option>
+        <option value="minimal">2 uzly (PRVNI_MESTO.md)</option>
+      </select>
+      <select id="theme" aria-label="Motiv">
+        <option value="cartographic">Kartografický motiv</option>
+        <option value="schematic">Schematický tmavý</option>
+      </select>
+      <button id="lang" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Plátno mapy">
+      <div id="map-host"></div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2 id="h-controls">Zkouška zobrazení (mimo modul)</h2>
+        <div class="row">
+          <button id="toggle-bridge" type="button" class="danger">Porucha mostu</button>
+          <button id="toggle-detour" type="button" class="secondary">Objížďka: zap</button>
+        </div>
+        <label class="meta" for="hero-select" id="lbl-hero">Poloha hrdiny (heroAt):</label>
+        <select id="hero-select"></select>
+      </div>
+
+      <div class="card">
+        <h2 id="h-selected">Výběr (onSelect)</h2>
+        <div id="selection-info" class="meta">—</div>
+      </div>
+
+      <p class="meta" id="hint">
+        Modul <code>platno/mapa/mapa.mjs</code> neobsahuje žádnou herní logiku — ovládací tlačítka zde jen posílají nové <code>view</code> do <code>render(view)</code>.
+      </p>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { mountMap, DEFAULT_THEME, SCHEMATIC_THEME } from "./mapa.mjs";
+
+    const LABELS = {
+      cs: {
+        mine: "Důl",
+        warehouse: "Sklad",
+        forge: "Kovárna",
+        farm: "Statek",
+        housing: "Bydlení",
+      },
+      en: {
+        mine: "Mine",
+        warehouse: "Warehouse",
+        forge: "Forge",
+        farm: "Farm",
+        housing: "Housing",
+      },
+    };
+
+    const state = {
+      scenario: "city",
+      lang: "cs",
+      theme: "cartographic",
+      bridgeOpen: true,
+      detourEnabled: true,
+      selected: "bridge",
+      heroAt: "forge",
+    };
+
+    function buildSampleView() {
+      const names = LABELS[state.lang];
+      if (state.scenario === "minimal") {
+        return {
+          lang: state.lang,
+          sites: [
+            { id: "mine", kind: "mine", x: 18, y: 50, label: names.mine },
+            { id: "forge", kind: "forge", x: 82, y: 50, label: names.forge },
+          ],
+          links: [
+            {
+              id: "bridge",
+              from: "mine",
+              to: "forge",
+              open: state.bridgeOpen,
+              capacity: 6,
+              flow: state.bridgeOpen ? 6 : 0,
+            },
+          ],
+          selected: state.selected,
+          heroAt: state.heroAt,
+        };
+      }
+
+      const links = [
+        {
+          id: "bridge",
+          from: "mine",
+          to: "warehouse",
+          open: state.bridgeOpen,
+          capacity: 6,
+          flow: state.bridgeOpen ? 6 : 0,
+        },
+        {
+          id: "road-ore",
+          from: "warehouse",
+          to: "forge",
+          open: true,
+          capacity: 6,
+          flow: state.bridgeOpen ? 6 : state.detourEnabled ? 4 : 2,
+        },
+        {
+          id: "road-tools",
+          from: "forge",
+          to: "farm",
+          open: true,
+          capacity: 5,
+          flow: state.bridgeOpen ? 4 : state.detourEnabled ? 3 : 1,
+        },
+        {
+          id: "road-food",
+          from: "farm",
+          to: "housing",
+          open: true,
+          capacity: 8,
+          flow: state.bridgeOpen ? 7 : state.detourEnabled ? 6 : 4,
+        },
+        {
+          id: "road-workers",
+          from: "housing",
+          to: "mine",
+          open: true,
+          capacity: 6,
+          flow: 5,
+        },
+      ];
+
+      if (state.detourEnabled) {
+        links.push({
+          id: "detour-ferry",
+          from: "mine",
+          to: "warehouse",
+          open: true,
+          capacity: 4,
+          flow: state.bridgeOpen ? 0 : 4,
+        });
+      }
+
+      return {
+        lang: state.lang,
+        sites: [
+          { id: "mine", kind: "mine", x: 14, y: 46, label: names.mine },
+          { id: "warehouse", kind: "warehouse", x: 46, y: 42, label: names.warehouse },
+          { id: "forge", kind: "forge", x: 76, y: 28, label: names.forge },
+          { id: "farm", kind: "farm", x: 84, y: 74, label: names.farm },
+          { id: "housing", kind: "housing", x: 36, y: 80, label: names.housing },
+        ],
+        links,
+        selected: state.selected,
+        heroAt: state.heroAt,
+      };
+    }
+
+    const host = document.getElementById("map-host");
+    const scenarioEl = document.getElementById("scenario");
+    const themeEl = document.getElementById("theme");
+    const langBtn = document.getElementById("lang");
+    const bridgeBtn = document.getElementById("toggle-bridge");
+    const detourBtn = document.getElementById("toggle-detour");
+    const heroSelect = document.getElementById("hero-select");
+    const selectionInfo = document.getElementById("selection-info");
+
+    const renderMap = mountMap(host, (id) => {
+      state.selected = id;
+      sync();
+    });
+
+    function sync() {
+      const view = buildSampleView();
+      const siteIds = new Set(view.sites.map((s) => s.id));
+      if (state.heroAt && !siteIds.has(state.heroAt)) {
+        state.heroAt = view.sites[0]?.id ?? null;
+        view.heroAt = state.heroAt;
+      }
+
+      renderMap(view);
+
+      heroSelect.innerHTML = "";
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = state.lang === "en" ? "(no hero)" : "(bez hrdiny)";
+      heroSelect.appendChild(noneOpt);
+      for (const s of view.sites) {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.label} (${s.id})`;
+        heroSelect.appendChild(opt);
+      }
+      heroSelect.value = state.heroAt ?? "";
+
+      langBtn.textContent = state.lang === "cs" ? "EN" : "CS";
+      document.getElementById("h-controls").textContent =
+        state.lang === "en" ? "Display test (outside module)" : "Zkouška zobrazení (mimo modul)";
+      document.getElementById("h-selected").textContent =
+        state.lang === "en" ? "Selection (onSelect)" : "Výběr (onSelect)";
+      document.getElementById("lbl-hero").textContent =
+        state.lang === "en" ? "Hero position (heroAt):" : "Poloha hrdiny (heroAt):";
+      bridgeBtn.textContent = state.bridgeOpen
+        ? (state.lang === "en" ? "Break bridge" : "Porucha mostu")
+        : (state.lang === "en" ? "Repair bridge" : "Opravit most");
+      bridgeBtn.classList.toggle("danger", state.bridgeOpen);
+
+      detourBtn.hidden = state.scenario === "minimal";
+      detourBtn.textContent = state.detourEnabled
+        ? (state.lang === "en" ? "Detour: on" : "Objížďka: zap")
+        : (state.lang === "en" ? "Detour: off" : "Objížďka: vyp");
+
+      const site = view.sites.find((s) => s.id === state.selected);
+      const link = view.links.find((l) => l.id === state.selected);
+      if (site) {
+        selectionInfo.innerHTML =
+          `<strong>${site.label}</strong> <code>${site.id}</code><br>` +
+          `kind: <code>${site.kind}</code> · x=${site.x} %, y=${site.y} %` +
+          (view.heroAt === site.id ? `<br><span class="badge">${state.lang === "en" ? "Hero here" : "Je zde hrdina"}</span>` : "");
+      } else if (link) {
+        selectionInfo.innerHTML =
+          `<strong>${link.id}</strong> (<code>${link.from} → ${link.to}</code>)<br>` +
+          `<span class="badge${link.open ? "" : " broken"}">${link.open ? (state.lang === "en" ? "Open" : "Otevřený") : (state.lang === "en" ? "Broken" : "Přerušený")}</span> ` +
+          `flow ${link.flow} / capacity ${link.capacity}`;
+      } else {
+        selectionInfo.textContent = state.lang === "en" ? "Tap a site or link on the map." : "Klepni na místo nebo spoj na mapě.";
+      }
+    }
+
+    scenarioEl.addEventListener("change", () => {
+      state.scenario = scenarioEl.value;
+      state.selected = "bridge";
+      sync();
+    });
+    themeEl.addEventListener("change", () => {
+      state.theme = themeEl.value;
+      renderMap.setTheme(state.theme === "schematic" ? SCHEMATIC_THEME : DEFAULT_THEME);
+    });
+    langBtn.addEventListener("click", () => {
+      state.lang = state.lang === "cs" ? "en" : "cs";
+      sync();
+    });
+    bridgeBtn.addEventListener("click", () => {
+      state.bridgeOpen = !state.bridgeOpen;
+      sync();
+    });
+    detourBtn.addEventListener("click", () => {
+      state.detourEnabled = !state.detourEnabled;
+      sync();
+    });
+    heroSelect.addEventListener("change", () => {
+      state.heroAt = heroSelect.value || null;
+      sync();
+    });
+
+    sync();
+  </script>
+</body>
+</html>

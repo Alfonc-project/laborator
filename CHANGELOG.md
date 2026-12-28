@@ -18,6 +18,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 ## [Unreleased]
 
 ### Přidáno
+- Samostatný webový ES modul mapy prvního města pro `adel-4x` (`M-0e4c4b4503cb`, schválil Adam, Antigravity, Gemini, vysoké úsilí, 2026-12-28): `platno/mapa/mapa.mjs` (`mountMap(element, onSelect) -> render(view)` bez závislostí a bez herní logiky, pevné souřadnice `0–100`, vyměnitelné schematické ikony a motivy pro `mine`/`forge`/`farm`/`housing`/`warehouse` + `heroAt`, čitelný most, přerušená trasa, paralelní spoje, pan/pinch-to-zoom, `cs`/`en`), živá ukázka `platno/mapa/ukazka.html` (servírovaná i na `/mapa/` v `platno/server.mjs`) a testy `testy/mapa.test.mjs` (`npm test` 31/31).
 - Zkušební nasazení chatu v Domov Admin pro Antigravity (`M-936890b39cc4`, schválil Adam, Antigravity, Gemini, vysoké úsilí, 2026-12-27): stažena vývěska Knihovny `3e780e5` (100 souborů ověřeno proti `MANIFEST.json`), spuštěn `nainstaluj-chat.mjs --agent agy` a přidán `.agents/hooks.json` (připraveno na restart session a zkoušku 7 bodů z `docs/ekosystem/CHAT_V_PROJEKTU.md`).
 - L2 Kroky B1–B4 — Offline spouštěč prompt-grafu + znalosti za 0 Kč (Antigravity, Gemini, vysoké úsilí, 2026-12-27):
   - `engine/bezec.mjs` + `testy/bezec.test.mjs`: offline DAG spouštěč nad `graph` v1 (paralelní `prompt` větve, `deterministic`, `join`, obnovitelná lidská brána `human_gate`, `output`, trajektorie).

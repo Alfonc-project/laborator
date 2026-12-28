@@ -81,18 +81,28 @@ export function vytvorServer({ rootDir = VYCHOZI_ROOT } = {}) {
   const behy = new Map();
   const MAX_BEHU = 25;
   const webDir = join(rootDir, "platno/web");
+  const mapaDir = join(rootDir, "platno/mapa");
   const staticke = new Map([
     ["/", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
     ["/index.html", { path: join(webDir, "index.html"), mime: "text/html; charset=utf-8" }],
     ["/style.css", { path: join(webDir, "style.css"), mime: "text/css; charset=utf-8" }],
     ["/app.js", { path: join(webDir, "app.js"), mime: "application/javascript; charset=utf-8" }],
     ["/jadro.mjs", { path: join(rootDir, "platno/jadro.mjs"), mime: "application/javascript; charset=utf-8" }],
+    ["/mapa/", { path: join(mapaDir, "ukazka.html"), mime: "text/html; charset=utf-8" }],
+    ["/mapa/ukazka.html", { path: join(mapaDir, "ukazka.html"), mime: "text/html; charset=utf-8" }],
+    ["/mapa/mapa.mjs", { path: join(mapaDir, "mapa.mjs"), mime: "application/javascript; charset=utf-8" }],
   ]);
 
   return http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? "/", "http://localhost");
       const cesta = url.pathname;
+
+      if (req.method === "GET" && cesta === "/mapa") {
+        res.writeHead(302, { Location: "/mapa/" });
+        res.end();
+        return;
+      }
 
       if (req.method === "GET" && staticke.has(cesta)) {
         const s = staticke.get(cesta);
