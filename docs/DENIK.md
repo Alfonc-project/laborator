@@ -4,7 +4,7 @@ schema_version: 1
 kind: denik
 project: laborator
 version: null
-updated: 2026-12-27
+updated: 2026-12-28
 status: active
 superseded_by: null
 ustava: 0.8.0
@@ -14,6 +14,22 @@ ustava: 0.8.0
 
 *Append-only, nejnovější nahoře. Jeden záznam = jedna session (nebo uzavřený úsek práce).*
 *Aktuální snímek je v `docs/STAV.md`; tady je historie, jak se k němu došlo.*
+
+---
+
+## 2026-12-28 — Stažení vývěsky `9588065` pro opakování zkoušky chatu (`M-f7808d130443`)
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Po potvrzení Adama stažena vývěska Knihovny `9588065` přímo z `ssh://pi5/mnt/nas/zalohy/git/knihovna.git` (100 souborů ověřeno proti `MANIFEST.json`, commit `a484acd`), obsahuje opravený `docs/ekosystem/nastroje/domov-chat.mjs` (`force_ask` při vypršení bez odpovědi pro `agy`) a `docs/ekosystem/CHAT_V_PROJEKTU.md` 0.1.3.
+- Zkontrolováno `.agents/hooks.json` (`timeout: 75` u `PreToolUse` zůstává správně, reinstalace hooků není potřeba).
+- Ověřeno `npm test` (27/27).
+**Rozhodnuto:** Adam potvrdil vyřízení prvního kroku `M-f7808d130443` (stažení vývěsky a příprava na restart session).
+**Rozdělané:**
+- Úkol `M-f7808d130443` záměrně zůstává nevyřízený, dokud po novém spuštění session neprojdeme body 6 a 7 zkoušky chatu a nepošleme výsledek Domovu i Knihovně.
+- V repozitáři není žádná necommitnutá změna.
+**Další krok:** po novém spuštění session v Domov Admin zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md`, poslat výsledek Domovu i Knihovně a vyřídit `M-f7808d130443`.
+**Otázky na Adama:** —
 
 ---
 

@@ -4,7 +4,7 @@ schema_version: 1
 kind: stav
 project: laborator
 version: null
-updated: 2026-12-27
+updated: 2026-12-28
 status: active
 superseded_by: null
 ustava: 0.8.0
@@ -21,7 +21,7 @@ ustava: 0.8.0
 
 ## Hotovo
 
-- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `3e780e5`, vyhlášky V0001–V0024 (Ústava v0.8), `AGENTS.md` (šablona 0.1.1), `GEMINI.md`, hooky `.claude/` a `.agents/hooks.json`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
+- **L0 hotová:** originály z Knihovny, povinné minimum dokumentace, vývěska `9588065`, vyhlášky V0001–V0024 (Ústava v0.8), `AGENTS.md` (šablona 0.1.1), `GEMINI.md`, hooky `.claude/` a `.agents/hooks.json`, oprava odtajnění Adel (2026-12-26), ThinkCentre Linux funkční lokálně.
 - **L1 hotová, doladěná a živě ověřená (2026-12-26–27):** návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát `graph` v1 převzatý i Domovem pro `GraphView`, bajtová shoda ověřena), deterministické fyzikální jádro `platno/jadro.mjs`, CLI kotva `platno/over-graf.mjs`, adaptér `vztahy.json` + 3 ukázky (včetně souběžného obchodu/rivality a směrované dodávky `flow/capacity` pro `adel-4x`), lokální server `platno/server.mjs` + mobilní webové plátno `platno/web/` (sbalitelná lišta a panel, pinch-to-zoom, čistý dotykový výběr bez náhodného označení při posunu/zoomu, oprava Android Chrome Canvas stop přes mazání plného bufferu v identitě, zvýraznění sousedů, vyhledávání bez diakritiky, dynamický počet 59 vazeb, `min/max_distance`, auto-save v `localStorage`).
 - **L2 Kroky B1–B4 hotové a živě ověřené Adamem (2026-12-27, 0 Kč):**
   - `engine/bezec.mjs` (DAG řazení, paralelní větve `prompt`, deterministické kontroly, `join`, obnovitelná brána `human_gate`, `output`, trajektorie).
@@ -35,12 +35,12 @@ ustava: 0.8.0
 ## Rozdělané
 
 - Nic v kódu ani v dokumentaci; lokální server plátna na portu `4310` čistě vypnut.
-- Ve schránce čeká úkol `M-f7808d130443` od Knihovny (na příští práci po potvrzení Adama): Domov opravil obě závady chatu (vývěska `9588065`) — stáhnout vývěsku, commitnout a po restartu session zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md`.
+- Ve schránce čeká rozpracovaný úkol `M-f7808d130443` od Knihovny: vývěska `9588065` je stažená a commitnutá (`a484acd`), `.agents/hooks.json` beze změny (`timeout: 75` u `PreToolUse`). Zbývá po novém spuštění session zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md` a poslat výsledek Domovu i Knihovně.
 - Živý lokální server plátna lze kdykoli spustit přes `HOST=0.0.0.0 npm run platno` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`).
 
 ## Další krok
 
-1. Při příští práci po potvrzení Adama stáhnout vývěsku `9588065` a po novém spuštění session zopakovat body 6 a 7 zkoušky chatu (`M-f7808d130443`).
+1. Po novém spuštění session zopakovat s Adamem body 6 a 7 zkoušky chatu (`docs/ekosystem/CHAT_V_PROJEKTU.md`), poslat výsledek Domovu i Knihovně a vyřídit `M-f7808d130443`.
 2. Adam zkontroluje případný kredit u DeepSeek (nebo možnost lokální AI); pro automatizované spouštění prompt-grafů se nebudou používat osobní předplatné coding agentů.
 3. Po výběru a výslovném schválení Adama navrhnout fázi **L3** (OpenAI-kompatibilní adaptér v `engine/poskytovatele.mjs` s tvrdým stropem útraty a kanonickým `llm_usage` v2), případně později doladit plátno podle zkušeností z používání.
 

@@ -4,7 +4,7 @@ schema_version: 1
 kind: changelog
 project: laborator
 version: null
-updated: 2026-12-27
+updated: 2026-12-28
 status: active
 superseded_by: null
 ustava: 0.8.0
@@ -33,6 +33,7 @@ Pod 1.0 smí breaking změna přijít i v minor verzi, ale vždy je označená *
 - L1 Krok A1 (Gemini, Antigravity, vysoké úsilí, 2026-12-26): návrh `docs/PLATNO_GRAFU_NAVRH.md`, schéma `schema/graph.v1.schema.json` (kandidát Ústavy `graph` v1 pro sdílené plátno volných a silových grafů — Laboratoř, `adel-4x`, Domov Admin) a testy `testy/graph.test.mjs`.
 
 ### Změněno
+- Vývěska Knihovny aktualizována na `9588065` (`M-f7808d130443`, schválil Adam, Antigravity, Gemini, vysoké úsilí, 2026-12-28): 100 souborů ověřeno proti `MANIFEST.json` (`domov-chat.mjs` s `force_ask` při nevyřízeném dotazu pro `agy`, `CHAT_V_PROJEKTU.md` 0.1.3), připraveno k restartu session a opakování bodů 6 a 7 zkoušky chatu.
 - Živá zkouška chatu v Domov Admin pro Antigravity (`M-936890b39cc4`, Antigravity, Gemini, vysoké úsilí, 2026-12-27): projity všechny 7 bodů (1–5 prošly s nálezem ke `skipped`, 6 neprošel kvůli `ask` vs. `force_ask`, 7 částečně — po `Esc` další zpráva neprobudila session přes tmux), výsledky odeslány Knihovně (`M-0ce50c1c4829`) a Domovu (`M-af5a54c0853f`); zároveň Adam živě ověřil opravy plátna L1 i offline spouštěč prompt-grafů L2 v prohlížeči/mobilu.
 - Oprava artefaktů (stop předchozích snímků) v `platno/web/app.js` na Android Chrome (Antigravity, Gemini, vysoké úsilí, 2026-12-27): podle Adamových screenshotů z NAS `vykresli()` vždy maže celý fyzický buffer `canvas.width × canvas.height` v identitě a znovu nastavuje `dpr` transformaci, plus přibylo překreslení při `visibilitychange`, `pageshow` a `visualViewport.resize`.
 - Dotykový výběr ve webovém plátně `platno/web/app.js` (Antigravity, Gemini, vysoké úsilí, 2026-12-27): výběr a zvýraznění uzlu/hrany se spouští až při čistém klepnutí (`pointerup` bez pohybu a bez `pinch`), takže posun plochy ani přibližování dvěma prsty nechtěně nevybírají ani neztlumují graf.
