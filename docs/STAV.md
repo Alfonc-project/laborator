@@ -30,13 +30,14 @@ ustava: 0.8.0
   - Napojení na plátno (`platno/server.mjs` `POST /api/run` a `/api/run/resume` + `platno/web/`: tlačítko `⚡ Spustit graf`, odznaky stavu uzlů na plátně, plovoucí i panelová lišta `✓ Schválit` / `✕ Zamítnout` pro `human_gate`, výstup a tokeny v inspektoru).
   - Ověřeno `npm test` 27/27, Python harness, `over-graf` i `znalosti over`.
 - **Chat a konzole Domova (`M-328ab34edad7`, `M-30ffa56a6e15`, `M-936890b39cc4`):** dokončen návrh chatu pro Antigravity `docs/NAVRH_CHATU.md` a `docs/NAVRH_KONZOLE_DOMOVA.md` 0.1.1; provedena živá zkouška 7 bodů chatu pro `agy` (body 1–5 prošly s nálezem ke `skipped`, bod 6 neprošel kvůli `ask` vs. `force_ask`, bod 7 částečně — po `Esc` další zpráva neprobudila session přes tmux); výsledek odeslán Knihovně (`M-0ce50c1c4829`, `M-936890b39cc4` vyřízeno) i Domovu (`M-af5a54c0853f`).
-- **Spolupráce s `adel-4x`:** hotov samostatný webový ES modul mapy prvního města `platno/mapa/mapa.mjs` + živá ukázka `platno/mapa/ukazka.html` (servírovaná i na `/mapa/` přes `npm run platno`) + testy `testy/mapa.test.mjs` (`M-0e4c4b4503cb`, 2026-12-28, `npm test` 31/31); výsledek a cesta předány zprávou zpět do `adel-4x`.
+- **Spolupráce s `adel-4x`:** hotov samostatný webový ES modul mapy prvního města `platno/mapa/mapa.mjs` + živá ukázka `platno/mapa/ukazka.html` (servírovaná i na `/mapa/` přes `npm run platno`) + testy `testy/mapa.test.mjs` (`M-0e4c4b4503cb`, 2026-12-28); výsledek a cesta předány zprávou zpět do `adel-4x`.
+- **Sdílený spouštěč náhledových serverů (`nastroje/nahled.mjs`, `npm run nahled`):** hotov a živě ověřen na ThinkCentru (LAN `192.168.0.108` i Tailscale `100.100.253.67`, 2026-12-28, `npm test` 36/36). Spouští read-only statickou složku i vlastní příkaz (`HOST`/`PORT`, `{HOST}`/`{PORT}`), přiděluje volné porty `4400–4499`, drží sdílený registr `~/.ekosystem/nahledy/`, hlídá TTL auto-vypnutí a chrání cizí náhledy. Nabídnuto Knihovně do vývěsky a oznámeno `adel-4x`.
 
 ## Rozdělané
 
 - Nic v kódu ani v dokumentaci; lokální server plátna na portu `4310` čistě vypnut.
 - Ve schránce čeká rozpracovaný úkol `M-f7808d130443` od Knihovny: vývěska `9588065` je stažená a commitnutá (`a484acd`), `.agents/hooks.json` beze změny (`timeout: 75` u `PreToolUse`). Zbývá po novém spuštění session zopakovat body 6 a 7 z `docs/ekosystem/CHAT_V_PROJEKTU.md` a poslat výsledek Domovu i Knihovně.
-- Živý lokální server plátna lze kdykoli spustit přes `HOST=0.0.0.0 npm run platno` (LAN `http://192.168.0.108:4310`, Tailscale `http://100.100.253.67:4310`; ukázka mapy na `/mapa/`).
+- Živý náhled libovolné složky nebo serveru (LAN + Tailscale) lze kdykoli pustit jedním příkazem přes `npm run nahled -- spust --nazev <id> --slozka <cesta> [--cesta /soubor.html]` nebo `--prikaz "<příkaz>"` (např. `platno/mapa/` na `/ukazka.html` nebo `node platno/server.mjs` na `/mapa/`).
 
 ## Další krok
 

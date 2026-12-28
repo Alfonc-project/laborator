@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test \"testy/**/*.test.mjs\"",
     "platno": "node platno/server.mjs",
+    "nahled": "node nastroje/nahled.mjs",
     "over-graf": "node platno/over-graf.mjs",
     "znalosti": "node znalosti/znalosti.mjs"
   },

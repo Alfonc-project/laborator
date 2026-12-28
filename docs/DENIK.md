@@ -17,6 +17,23 @@ ustava: 0.8.0
 
 ---
 
+## 2026-12-28 — Sdílený nástroj `nastroje/nahled.mjs` pro dočasné náhledové servery (LAN + Tailscale)
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Na pokyn Adama postaven čistý Node ESM nástroj bez závislostí `nastroje/nahled.mjs` (`npm run nahled`):
+  - Příkazy `spust` (`--slozka` pro vestavěný read-only statický HTTP server, nebo `--prikaz` pro vlastní server s `HOST`/`PORT` a šablonou `{HOST}`/`{PORT}`), `seznam`, `zastav` (včetně `--vse` a ochrany cizího projektu bez `--vynutit`), `log` a `adresy` (vše s podporou `--json`).
+  - Automatické zjištění LAN a Tailscale IPv4 přes `os.networkInterfaces()` (bez externích nástrojů, filtruje `docker0`/virtuální adaptéry), volba `--jen vse|lan|tailscale|local`, automatické přidělování volných portů `4400–4499`, sdílený registr na stroji `~/.ekosystem/nahledy/` (přepisovatelný `EKOSYSTEM_NAHLEDY_DIR`), automatický TTL watchdog (výchozí 120 min, max 480 min) a readiness check před návratem.
+- Přidány testy `testy/nahled.test.mjs` (detekce adres, path-traversal ochrana `403`, živý statický i příkazový náhled, ochrana cizího projektu, úklid mrtvých záznamů).
+- Ověřeno: `node --check nastroje/nahled.mjs`, `npm test` **36/36**, a živá zkouška CLI na `platno/mapa/` (`LAN HTTP 200` na `192.168.0.108:4400`, `Tailscale HTTP 200` na `100.100.253.67:4400`, `seznam`, `log`, `zastav` a čistý úklid registru).
+- Zapsáno do `docs/PROFIL.md` („Nabízí“ + „Pro Knihovnu“); odeslána nabídka Knihovně k zařazení do vývěsky a oznámení `adel-4x`.
+**Rozhodnuto (Adam 2026-12-28):** mít jednoduchý společný systém pro spouštění lokálních náhledových serverů přes LAN i Tailscale pro všechny sessions.
+**Rozdělané:** úkol `M-f7808d130443` (opakování bodů 6 a 7 chatu po restartu session) zůstává odložený dle pokynu Adama.
+**Další krok:** vyčkat na případnou další práci pro `adel-4x` / zpětnou vazbu k `nahled.mjs` z Knihovny, nebo se vrátit ke zkoušce chatu (`M-f7808d130443`) či výběru fáze L3.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-28 — Modul mapy prvního města pro `adel-4x` (`M-0e4c4b4503cb`)
 
 **Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
