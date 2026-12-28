@@ -17,6 +17,26 @@ ustava: 0.8.0
 
 ---
 
+## 2026-12-28 — Mapa města verze 2 pro `adel-4x` (`M-643e23a206e3`)
+
+**Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).
+**Hotovo:**
+- Na zadání `adel-4x` (`M-643e23a206e3`, schválil Adam) rozšířen samostatný ES modul `platno/mapa/mapa.mjs` o nativní podporu verze 2 (při zachování 100 % zpětné kompatibility s verzí 1):
+  - `areas`: 4 druhy oblastí (`civil`, `industrial`, `field`, `mining`) kreslené jako obecný `<path class="adel-map-area-shape">` přes `areaOutlinePath()` (připravené na budoucí náhradu mnohoúhelníkem `area.polygon`), ohlídání okrajů u `x=0/100`, `y=0/100`, volné (`null`), rozestavěné (`"building"`) i obsazené sloty budov (`mine`, `forge`, `farm`, `mill`, `housing`) a medailon hrdiny (`hero: true`).
+  - `junctions`: kompaktní křižovatky bez popisku s velkou dotykovou zónou pro výběr na telefonu.
+  - `roads`: dvě úrovně (`main` širší než `side`), jasné rozlišení volné, plné (`flow >= capacity`), přerušené (`open: false`, s mostem a `✕`) a plánované (`planned: true`), korektní zobrazení `flow: null` (`·/kapacita`), štítky cest v horní vrstvě posunuté blíž ke křižovatce a souběžné cesty jako oddělené oblouky.
+  - Do obou vyměnitelných motivů (`DEFAULT_THEME` i `SCHEMATIC_THEME`) doplněna ikona `mill`, značka `"building"`, palety zón, křižovatek a stavů cest; `onSelect(id)`, `setTheme`, pan/pinch-to-zoom, klávesnice a `cs`/`en` zachovány.
+- Aktualizována živá ukázka `platno/mapa/ukazka.html` o výchozí scénář Živé město v2 podle `adel-4x/data/living.json` (plus stávající v1 scénáře).
+- Rozšířeny testy `testy/mapa.test.mjs` o kompletní kontroly v2 (oblasti, okraje, polygon hook, sloty, křižovatky, obě úrovně a stavy cest, `onSelect`, výměna motivu).
+- Ověřeno: `node --check platno/mapa/mapa.mjs`, `npm test` **38/38**, `node znalosti/znalosti.mjs over`.
+- Zpráva s novým commitem odeslána do `adel-4x` (úkol `M-643e23a206e3` vyřízen).
+**Rozhodnuto:** Adam schválil rozšíření modulu mapy na verzi 2.
+**Rozdělané:** úkol `M-f7808d130443` (opakování bodů 6 a 7 chatu po restartu session) zůstává odložený dle dřívějšího pokynu Adama.
+**Další krok:** vyčkat na převzetí mapy v2 a zpětnou vazbu z `adel-4x`, případně se vrátit ke zkoušce chatu (`M-f7808d130443`) nebo výběru fáze L3.
+**Otázky na Adama:** —
+
+---
+
 ## 2026-12-28 — Sdílený nástroj `nastroje/nahled.mjs` pro dočasné náhledové servery (LAN + Tailscale)
 
 **Kdo pracoval:** Antigravity, Gemini, vysoké úsilí, session `laborator-gemini-thinkcentre` (ThinkCentre Linux).

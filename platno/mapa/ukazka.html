@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adel 4X · Ukázka modulu mapy (Laboratoř)</title>
+  <title>Adel 4X · Ukázka modulu mapy v2 (Laboratoř)</title>
   <style>
     * { box-sizing: border-box; }
     :root {
@@ -151,6 +151,10 @@
       background: #dbece5;
       color: #194d3d;
     }
+    .badge.full {
+      background: #fde5c2;
+      color: #8a3e05;
+    }
     .badge.broken {
       background: #fadbd6;
       color: #8f1d12;
@@ -179,11 +183,12 @@
 </head>
 <body>
   <header>
-    <h1>ADEL <span>4X · MAPA</span></h1>
+    <h1>ADEL <span>4X · MAPA v2</span></h1>
     <div class="toolbar">
       <select id="scenario" aria-label="Scénář">
-        <option value="city">První město (5 míst + objížďka)</option>
-        <option value="minimal">2 uzly (PRVNI_MESTO.md)</option>
+        <option value="v2">Živé město v2 (oblasti, křižovatky, cesty)</option>
+        <option value="v1-city">v1: První město (5 míst + objížďka)</option>
+        <option value="v1-minimal">v1: 2 uzly (PRVNI_MESTO.md)</option>
       </select>
       <select id="theme" aria-label="Motiv">
         <option value="cartographic">Kartografický motiv</option>
@@ -205,7 +210,11 @@
           <button id="toggle-bridge" type="button" class="danger">Porucha mostu</button>
           <button id="toggle-detour" type="button" class="secondary">Objížďka: zap</button>
         </div>
-        <label class="meta" for="hero-select" id="lbl-hero">Poloha hrdiny (heroAt):</label>
+        <div class="row" id="v2-extra-row">
+          <button id="toggle-planned" type="button" class="secondary">Stavba: zap</button>
+          <button id="toggle-null-flow" type="button" class="secondary">Tah 0 (flow=null)</button>
+        </div>
+        <label class="meta" for="hero-select" id="lbl-hero">Poloha hrdiny:</label>
         <select id="hero-select"></select>
       </div>
 
@@ -225,6 +234,11 @@
 
     const LABELS = {
       cs: {
+        hill: "Rudný vrch",
+        "old-town": "Staré město",
+        smithy: "Kovářská čtvrť",
+        riverside: "Podříčí",
+        fields: "Jižní pole",
         mine: "Důl",
         warehouse: "Sklad",
         forge: "Kovárna",
@@ -232,6 +246,11 @@
         housing: "Bydlení",
       },
       en: {
+        hill: "Ore Hill",
+        "old-town": "Old Town",
+        smithy: "Smithy Quarter",
+        riverside: "Riverside",
+        fields: "South Fields",
         mine: "Mine",
         warehouse: "Warehouse",
         forge: "Forge",
@@ -241,18 +260,128 @@
     };
 
     const state = {
-      scenario: "city",
+      scenario: "v2",
       lang: "cs",
       theme: "cartographic",
       bridgeOpen: true,
       detourEnabled: true,
+      plannedEnabled: true,
+      turnZero: false,
       selected: "bridge",
-      heroAt: "forge",
+      heroAt: "smithy",
     };
 
     function buildSampleView() {
       const names = LABELS[state.lang];
-      if (state.scenario === "minimal") {
+      if (state.scenario === "v2") {
+        const f = (n) => (state.turnZero ? null : n);
+        const roads = [
+          {
+            id: "bridge",
+            from: "west",
+            to: "east",
+            level: "main",
+            open: state.bridgeOpen,
+            flow: state.bridgeOpen ? f(54) : f(0),
+            capacity: 80,
+            planned: false,
+          },
+          {
+            id: "hill-road",
+            from: "hill",
+            to: "west",
+            level: "side",
+            open: true,
+            flow: f(14),
+            capacity: 36,
+            planned: false,
+          },
+          {
+            id: "town-road",
+            from: "old-town",
+            to: "west",
+            level: "side",
+            open: true,
+            flow: state.bridgeOpen ? f(24) : f(12),
+            capacity: 36,
+            planned: false,
+          },
+          {
+            id: "smithy-road",
+            from: "smithy",
+            to: "east",
+            level: "side",
+            open: true,
+            flow: f(20),
+            capacity: 36,
+            planned: false,
+          },
+          {
+            id: "riverside-road",
+            from: "riverside",
+            to: "east",
+            level: "side",
+            open: true,
+            flow: f(36),
+            capacity: 36,
+            planned: false,
+          },
+          {
+            id: "field-road",
+            from: "fields",
+            to: "east",
+            level: "side",
+            open: true,
+            flow: f(28),
+            capacity: 36,
+            planned: false,
+          },
+        ];
+
+        if (state.detourEnabled) {
+          roads.push({
+            id: "detour-ferry",
+            from: "west",
+            to: "east",
+            level: "side",
+            open: true,
+            flow: state.bridgeOpen ? f(0) : f(36),
+            capacity: 36,
+            planned: false,
+          });
+        }
+        if (state.plannedEnabled) {
+          roads.push({
+            id: "north-bypass",
+            from: "west",
+            to: "east",
+            level: "main",
+            open: true,
+            flow: null,
+            capacity: 80,
+            planned: true,
+          });
+        }
+
+        return {
+          lang: state.lang,
+          areas: [
+            { id: "hill", kind: "mining", x: 3, y: 14, label: names.hill, hero: state.heroAt === "hill", slots: ["mine", null] },
+            { id: "old-town", kind: "civil", x: 10, y: 96, label: names["old-town"], hero: state.heroAt === "old-town", slots: ["housing", "building", null] },
+            { id: "smithy", kind: "industrial", x: 66, y: 6, label: names.smithy, hero: state.heroAt === "smithy", slots: ["forge", null, null] },
+            { id: "riverside", kind: "industrial", x: 100, y: 48, label: names.riverside, hero: state.heroAt === "riverside", slots: ["mill", "forge", null] },
+            { id: "fields", kind: "field", x: 76, y: 98, label: names.fields, hero: state.heroAt === "fields", slots: ["farm", null] },
+          ],
+          junctions: [
+            { id: "west", x: 27, y: 50 },
+            { id: "east", x: 64, y: 50 },
+          ],
+          roads,
+          selected: state.selected,
+        };
+      }
+
+      if (state.scenario === "v1-minimal") {
         return {
           lang: state.lang,
           sites: [
@@ -283,40 +412,11 @@
           capacity: 6,
           flow: state.bridgeOpen ? 6 : 0,
         },
-        {
-          id: "road-ore",
-          from: "warehouse",
-          to: "forge",
-          open: true,
-          capacity: 6,
-          flow: state.bridgeOpen ? 6 : state.detourEnabled ? 4 : 2,
-        },
-        {
-          id: "road-tools",
-          from: "forge",
-          to: "farm",
-          open: true,
-          capacity: 5,
-          flow: state.bridgeOpen ? 4 : state.detourEnabled ? 3 : 1,
-        },
-        {
-          id: "road-food",
-          from: "farm",
-          to: "housing",
-          open: true,
-          capacity: 8,
-          flow: state.bridgeOpen ? 7 : state.detourEnabled ? 6 : 4,
-        },
-        {
-          id: "road-workers",
-          from: "housing",
-          to: "mine",
-          open: true,
-          capacity: 6,
-          flow: 5,
-        },
+        { id: "road-ore", from: "warehouse", to: "forge", open: true, capacity: 6, flow: state.bridgeOpen ? 6 : 4 },
+        { id: "road-tools", from: "forge", to: "farm", open: true, capacity: 5, flow: state.bridgeOpen ? 4 : 3 },
+        { id: "road-food", from: "farm", to: "housing", open: true, capacity: 8, flow: state.bridgeOpen ? 7 : 6 },
+        { id: "road-workers", from: "housing", to: "mine", open: true, capacity: 6, flow: 5 },
       ];
-
       if (state.detourEnabled) {
         links.push({
           id: "detour-ferry",
@@ -349,6 +449,9 @@
     const langBtn = document.getElementById("lang");
     const bridgeBtn = document.getElementById("toggle-bridge");
     const detourBtn = document.getElementById("toggle-detour");
+    const plannedBtn = document.getElementById("toggle-planned");
+    const nullFlowBtn = document.getElementById("toggle-null-flow");
+    const v2ExtraRow = document.getElementById("v2-extra-row");
     const heroSelect = document.getElementById("hero-select");
     const selectionInfo = document.getElementById("selection-info");
 
@@ -359,10 +462,15 @@
 
     function sync() {
       const view = buildSampleView();
-      const siteIds = new Set(view.sites.map((s) => s.id));
-      if (state.heroAt && !siteIds.has(state.heroAt)) {
-        state.heroAt = view.sites[0]?.id ?? null;
-        view.heroAt = state.heroAt;
+      const heroTargets = view.areas ?? view.sites ?? [];
+      const heroIds = new Set(heroTargets.map((s) => s.id));
+      if (state.heroAt && !heroIds.has(state.heroAt)) {
+        state.heroAt = heroTargets[0]?.id ?? null;
+        if (view.areas) {
+          for (const a of view.areas) a.hero = a.id === state.heroAt;
+        } else {
+          view.heroAt = state.heroAt;
+        }
       }
 
       renderMap(view);
@@ -372,7 +480,7 @@
       noneOpt.value = "";
       noneOpt.textContent = state.lang === "en" ? "(no hero)" : "(bez hrdiny)";
       heroSelect.appendChild(noneOpt);
-      for (const s of view.sites) {
+      for (const s of heroTargets) {
         const opt = document.createElement("option");
         opt.value = s.id;
         opt.textContent = `${s.label} (${s.id})`;
@@ -386,16 +494,56 @@
       document.getElementById("h-selected").textContent =
         state.lang === "en" ? "Selection (onSelect)" : "Výběr (onSelect)";
       document.getElementById("lbl-hero").textContent =
-        state.lang === "en" ? "Hero position (heroAt):" : "Poloha hrdiny (heroAt):";
+        state.lang === "en" ? "Hero position:" : "Poloha hrdiny:";
       bridgeBtn.textContent = state.bridgeOpen
         ? (state.lang === "en" ? "Break bridge" : "Porucha mostu")
         : (state.lang === "en" ? "Repair bridge" : "Opravit most");
       bridgeBtn.classList.toggle("danger", state.bridgeOpen);
 
-      detourBtn.hidden = state.scenario === "minimal";
+      detourBtn.hidden = state.scenario === "v1-minimal";
       detourBtn.textContent = state.detourEnabled
         ? (state.lang === "en" ? "Detour: on" : "Objížďka: zap")
         : (state.lang === "en" ? "Detour: off" : "Objížďka: vyp");
+
+      v2ExtraRow.hidden = state.scenario !== "v2";
+      plannedBtn.textContent = state.plannedEnabled
+        ? (state.lang === "en" ? "Planned road: on" : "Stavba: zap")
+        : (state.lang === "en" ? "Planned road: off" : "Stavba: vyp");
+      nullFlowBtn.textContent = state.turnZero
+        ? (state.lang === "en" ? "Flow: active" : "Tok: aktivní")
+        : (state.lang === "en" ? "Turn 0 (flow=null)" : "Tah 0 (flow=null)");
+
+      if (view.areas) {
+        const area = view.areas.find((a) => a.id === state.selected);
+        const junction = view.junctions.find((j) => j.id === state.selected);
+        const road = view.roads.find((r) => r.id === state.selected);
+        if (area) {
+          selectionInfo.innerHTML =
+            `<strong>${area.label}</strong> <code>${area.id}</code><br>` +
+            `kind: <code>${area.kind}</code> · slots: <code>[${area.slots.map((s) => s ?? "null").join(", ")}]</code>` +
+            (area.hero ? `<br><span class="badge">${state.lang === "en" ? "Hero here" : "Je zde hrdina"}</span>` : "");
+        } else if (junction) {
+          selectionInfo.innerHTML =
+            `<strong>${state.lang === "en" ? "Junction" : "Křižovatka"}</strong> <code>${junction.id}</code><br>` +
+            `x=${junction.x} %, y=${junction.y} %`;
+        } else if (road) {
+          const isFull = road.open && !road.planned && road.flow !== null && road.flow >= road.capacity;
+          const cls = !road.open ? " broken" : isFull ? " full" : "";
+          const stateText = road.planned
+            ? (state.lang === "en" ? "Planned" : "Ve stavbě")
+            : !road.open
+              ? (state.lang === "en" ? "Broken" : "Přerušená")
+              : isFull
+                ? (state.lang === "en" ? "Full" : "Plná")
+                : (state.lang === "en" ? "Open" : "Volná");
+          selectionInfo.innerHTML =
+            `<strong>${road.id}</strong> (<code>${road.from} – ${road.to}</code> · <code>${road.level}</code>)<br>` +
+            `<span class="badge${cls}">${stateText}</span> flow ${road.flow ?? "·"} / ${road.capacity}`;
+        } else {
+          selectionInfo.textContent = state.lang === "en" ? "Tap an area, junction, or road." : "Klepni na oblast, křižovatku nebo cestu.";
+        }
+        return;
+      }
 
       const site = view.sites.find((s) => s.id === state.selected);
       const link = view.links.find((l) => l.id === state.selected);
@@ -433,6 +581,14 @@
     });
     detourBtn.addEventListener("click", () => {
       state.detourEnabled = !state.detourEnabled;
+      sync();
+    });
+    plannedBtn.addEventListener("click", () => {
+      state.plannedEnabled = !state.plannedEnabled;
+      sync();
+    });
+    nullFlowBtn.addEventListener("click", () => {
+      state.turnZero = !state.turnZero;
       sync();
     });
     heroSelect.addEventListener("change", () => {

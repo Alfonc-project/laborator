@@ -7,6 +7,7 @@ import {
   VIEWBOX_HEIGHT,
   PAD_X,
   PAD_Y,
+  areaOutlinePath,
   normalizeView,
   buildMapMarkup,
   mountMap,
@@ -268,6 +269,127 @@ test("mountMap podporuje opakovaný render, onSelect pro místo i spoj, ignoruje
   render.destroy();
   assert.equal(host.innerHTML, "");
   assert.equal(svg.listeners.get("pointerdown")?.size ?? 0, 0);
+});
+
+const SAMPLE_V2 = Object.freeze({
+  lang: "cs",
+  areas: [
+    { id: "hill", kind: "mining", x: 3, y: 14, label: "Rudný vrch", hero: false, slots: ["mine", null] },
+    { id: "old-town", kind: "civil", x: 10, y: 96, label: "Staré město", hero: false, slots: ["housing", "building", null] },
+    { id: "smithy", kind: "industrial", x: 66, y: 6, label: "Kovářská", hero: true, slots: ["forge", null, null] },
+    { id: "riverside", kind: "industrial", x: 100, y: 48, label: "Podříčí", hero: false, slots: ["mill", null] },
+    { id: "fields", kind: "field", x: 76, y: 98, label: "Jižní pole", hero: false, slots: ["farm", null] },
+  ],
+  junctions: [
+    { id: "west", x: 27, y: 50 },
+    { id: "east", x: 64, y: 50 },
+  ],
+  roads: [
+    { id: "bridge", from: "west", to: "east", level: "main", open: false, flow: 0, capacity: 80, planned: false },
+    { id: "detour", from: "west", to: "east", level: "side", open: true, flow: 36, capacity: 36, planned: false },
+    { id: "bypass", from: "west", to: "east", level: "main", open: true, flow: null, capacity: 80, planned: true },
+    { id: "hill-road", from: "hill", to: "west", level: "side", open: true, flow: null, capacity: 36, planned: false },
+    { id: "riverside-road", from: "riverside", to: "east", level: "side", open: true, flow: 18, capacity: 36, planned: false },
+  ],
+  selected: "detour",
+});
+
+test("v2: normalizeView a buildMapMarkup vykreslí oblasti se sloty, křižovatky, obě úrovně cest a stavy", () => {
+  const snapshot = JSON.stringify(SAMPLE_V2);
+  const model = normalizeView(SAMPLE_V2);
+  assert.equal(JSON.stringify(SAMPLE_V2), snapshot);
+  assert.equal(model.version, 2);
+  assert.equal(model.areas.length, 5);
+  assert.equal(model.junctions.length, 2);
+  assert.equal(model.roads.length, 5);
+
+  // Edge areas (x=100, y=98) stay clamped inside the viewBox.
+  for (const a of model.areas) {
+    assert.ok(a.box.x >= 0 && a.box.x + a.box.w <= VIEWBOX_WIDTH, `Oblast ${a.id} přetéká vodorovně`);
+    assert.ok(a.box.y >= 0 && a.box.y + a.box.h <= VIEWBOX_HEIGHT, `Oblast ${a.id} přetéká svisle`);
+    assert.ok(a.outlinePath.startsWith("M ") && a.outlinePath.endsWith(" Z"));
+  }
+
+  // Polygon hook works cleanly for future polygon area outlines.
+  const polyPath = areaOutlinePath({ polygon: [[10, 10], [40, 10], [30, 40]] }, model.areas[0].box);
+  assert.ok(polyPath.startsWith("M ") && polyPath.includes(" L ") && polyPath.endsWith(" Z"));
+
+  // Parallel roads between west and east have distinct paths and proper state flags.
+  const bridge = model.roads.find((r) => r.id === "bridge");
+  const detour = model.roads.find((r) => r.id === "detour");
+  const bypass = model.roads.find((r) => r.id === "bypass");
+  const hillRoad = model.roads.find((r) => r.id === "hill-road");
+  assert.equal(bridge.level, "main");
+  assert.equal(bridge.open, false);
+  assert.equal(detour.level, "side");
+  assert.equal(detour.full, true);
+  assert.equal(bypass.planned, true);
+  assert.equal(hillRoad.flow, null);
+  assert.notEqual(bridge.geometry.d, detour.geometry.d);
+  assert.notEqual(detour.geometry.d, bypass.geometry.d);
+
+  const svgCs = buildMapMarkup(model, DEFAULT_THEME);
+  // All 4 area kinds and area shapes as <path>.
+  for (const kind of ["mining", "civil", "industrial", "field"]) {
+    assert.ok(svgCs.includes(`data-entity="area" data-kind="${kind}"`), `Chybí druh oblasti ${kind}`);
+  }
+  assert.ok(svgCs.includes('class="adel-map-area-shape"'));
+  // Filled slots (including mill), building slot, and empty slot.
+  for (const bKind of ["mine", "forge", "farm", "mill", "housing", "building"]) {
+    assert.ok(svgCs.includes(`data-slot-kind="${bKind}"`), `Chybí slot ${bKind}`);
+  }
+  assert.ok(svgCs.includes('data-slot-state="empty"'));
+  assert.ok(svgCs.includes('data-hero-at="smithy"'));
+  // Junctions are selectable without text captions.
+  assert.ok(svgCs.includes('data-select-id="west" data-entity="junction"'));
+  assert.ok(svgCs.includes('data-select-id="east" data-entity="junction"'));
+  // Roads distinguish main vs side widths, full vs open vs closed vs planned, and null flow.
+  assert.ok(svgCs.includes('data-select-id="bridge" data-entity="road" data-level="main" data-state="closed"'));
+  assert.ok(svgCs.includes('data-select-id="detour" data-entity="road" data-level="side" data-state="full"'));
+  assert.ok(svgCs.includes('data-select-id="bypass" data-entity="road" data-level="main" data-state="planned"'));
+  assert.ok(svgCs.includes(">36/36<"));
+  assert.ok(svgCs.includes(">·/36<"));
+  assert.ok(svgCs.includes("… ve stavbě"));
+  assert.ok(svgCs.includes('stroke-width="22"'), "Hlavní cesta musí být širší");
+  assert.ok(svgCs.includes('stroke-width="13"'), "Vedlejší cesta musí být užší");
+
+  // English labels and schematic dark theme work cleanly too.
+  const modelEn = normalizeView({ ...SAMPLE_V2, lang: "en" });
+  const svgEnDark = buildMapMarkup(modelEn, SCHEMATIC_THEME);
+  assert.ok(svgEnDark.includes("… planned"));
+  assert.ok(svgEnDark.includes("Junction west"));
+});
+
+test("v2: mountMap vybírá oblast, křižovatku i cestu a zachová stav při přepnutí motivu", () => {
+  const doc = createFakeDocument();
+  const host = doc.createElement("div");
+  const picked = [];
+
+  const render = mountMap(host, (id) => picked.push(id));
+  render(SAMPLE_V2);
+
+  const root = host.children[0];
+  const svg = root.findFirst((el) => el.tagName === "svg");
+  const world = root.findFirst((el) => el.getAttribute("data-layer") === "world");
+  const legend = root.findFirst((el) => el.className === "adel-map-legend");
+
+  assert.ok(legend.innerHTML.includes("Plná"));
+  assert.ok(legend.innerHTML.includes("Ve stavbě"));
+
+  for (const id of ["riverside", "west", "detour"]) {
+    const node = doc.createElement("g");
+    node.setAttribute("data-select-id", id);
+    svg.dispatch("pointerdown", { pointerId: 1, pointerType: "touch", clientX: 50, clientY: 50, target: node });
+    svg.dispatch("pointerup", { pointerId: 1, pointerType: "touch", clientX: 50, clientY: 50, target: node });
+  }
+  assert.deepEqual(picked, ["riverside", "west", "detour"]);
+
+  render.setTheme(SCHEMATIC_THEME);
+  assert.equal(root.getAttribute("data-theme"), "schematic");
+  assert.ok(world.innerHTML.includes('data-select-id="riverside"'));
+  assert.ok(world.innerHTML.includes('data-hero-at="smithy"'));
+
+  render.destroy();
 });
 
 test("server plátna servíruje živou ukázku mapy (/mapa -> /mapa/ a /mapa/mapa.mjs)", async () => {
